@@ -1,6 +1,6 @@
 # 推薦文章
 
-更新日期：2026-12-17 16:56:29Z
+更新日期：2026-12-19 11:50:19Z
 
 - [120GHz-240GHz-毫米波雷達技術應用與FMCW原理](https://wellstsai.com/single-page-conclusion/120GHz-240GHz-%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E6%8A%80%E8%A1%93%E6%87%89%E7%94%A8%E8%88%87FMCW%E5%8E%9F%E7%90%86.html)
 - [12400F-DDR4與DDR5效能評測-對決7500F](https://wellstsai.com/single-page-conclusion/12400F-DDR4%E8%88%87DDR5%E6%95%88%E8%83%BD%E8%A9%95%E6%B8%AC-%E5%B0%8D%E6%B1%BA7500F.html)
@@ -101,6 +101,7 @@
 - [Google-Antigravity-AI-IDE-代理開發-Gemini-3-功能與競爭優勢](https://wellstsai.com/single-page-conclusion/Google-Antigravity-AI-IDE-%E4%BB%A3%E7%90%86%E9%96%8B%E7%99%BC-Gemini-3-%E5%8A%9F%E8%83%BD%E8%88%87%E7%AB%B6%E7%88%AD%E5%84%AA%E5%8B%A2.html)
 - [Grok Code Fast 1 深度分析](https://wellstsai.com/single-page-conclusion/Grok%20Code%20Fast%201%20%E6%B7%B1%E5%BA%A6%E5%88%86%E6%9E%90.html)
 - [Hermes-AI代理架構全覽-代理迴圈-上下文壓縮-閘道與記憶系統](https://wellstsai.com/single-page-conclusion/Hermes-AI%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%85%A8%E8%A6%BD-%E4%BB%A3%E7%90%86%E8%BF%B4%E5%9C%88-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A3%93%E7%B8%AE-%E9%96%98%E9%81%93%E8%88%87%E8%A8%98%E6%86%B6%E7%B3%BB%E7%B5%B1.html)
+- [How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate](https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html)
 - [IP-KVM終極全景指南-遠端硬體控制設備挑選](https://wellstsai.com/single-page-conclusion/IP-KVM%E7%B5%82%E6%A5%B5%E5%85%A8%E6%99%AF%E6%8C%87%E5%8D%97-%E9%81%A0%E7%AB%AF%E7%A1%AC%E9%AB%94%E6%8E%A7%E5%88%B6%E8%A8%AD%E5%82%99%E6%8C%91%E9%81%B8.html)
 - [IQ取樣詳解-消除雷達相位歧義性的關鍵](https://wellstsai.com/single-page-conclusion/IQ%E5%8F%96%E6%A8%A3%E8%A9%B3%E8%A7%A3-%E6%B6%88%E9%99%A4%E9%9B%B7%E9%81%94%E7%9B%B8%E4%BD%8D%E6%AD%A7%E7%BE%A9%E6%80%A7%E7%9A%84%E9%97%9C%E9%8D%B5.html)
 - [Immich-v2-0-0-自架相片管理-功能-部署與安全](https://wellstsai.com/single-page-conclusion/Immich-v2-0-0-%E8%87%AA%E6%9E%B6%E7%9B%B8%E7%89%87%E7%AE%A1%E7%90%86-%E5%8A%9F%E8%83%BD-%E9%83%A8%E7%BD%B2%E8%88%87%E5%AE%89%E5%85%A8.html)
@@ -157,6 +158,7 @@
 - [Taiwan-Economic-Stripping-Analysis-Report](https://wellstsai.com/single-page-conclusion/Taiwan-Economic-Stripping-Analysis-Report.html)
 - [Techno-Frontier-2025-電解電容創新技術戰略分析](https://wellstsai.com/single-page-conclusion/Techno-Frontier-2025-%E9%9B%BB%E8%A7%A3%E9%9B%BB%E5%AE%B9%E5%89%B5%E6%96%B0%E6%8A%80%E8%A1%93%E6%88%B0%E7%95%A5%E5%88%86%E6%9E%90.html)
 - [TypeScript之父Anders-Hejlsberg訪談-10倍Go效能與AI重塑開發](https://wellstsai.com/single-page-conclusion/TypeScript%E4%B9%8B%E7%88%B6Anders-Hejlsberg%E8%A8%AA%E8%AB%87-10%E5%80%8DGo%E6%95%88%E8%83%BD%E8%88%87AI%E9%87%8D%E5%A1%91%E9%96%8B%E7%99%BC.html)
+- [UART通訊原理-動畫看懂TX-RX接線-訊框與鮑率](https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html)
 - [UGREEN-500W-充電器評測-240W EPR與散熱功耗實測](https://wellstsai.com/single-page-conclusion/UGREEN-500W-%E5%85%85%E9%9B%BB%E5%99%A8%E8%A9%95%E6%B8%AC-240W%20EPR%E8%88%87%E6%95%A3%E7%86%B1%E5%8A%9F%E8%80%97%E5%AF%A6%E6%B8%AC.html)
 - [USB-C-統一介面的技術演進與未來](https://wellstsai.com/single-page-conclusion/USB-C-%E7%B5%B1%E4%B8%80%E4%BB%8B%E9%9D%A2%E7%9A%84%E6%8A%80%E8%A1%93%E6%BC%94%E9%80%B2%E8%88%87%E6%9C%AA%E4%BE%86.html)
 - [USB-C為何長久存在-替代模式的技術優勢](https://wellstsai.com/single-page-conclusion/USB-C%E7%82%BA%E4%BD%95%E9%95%B7%E4%B9%85%E5%AD%98%E5%9C%A8-%E6%9B%BF%E4%BB%A3%E6%A8%A1%E5%BC%8F%E7%9A%84%E6%8A%80%E8%A1%93%E5%84%AA%E5%8B%A2.html)
