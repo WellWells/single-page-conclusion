@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-TW" class="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="介紹毫米波（mmWave）雷達技術的基礎原理。說明其作為主動式感測器的優勢，以及在汽車和工業領域的關鍵應用，並探討未來的高頻發展趨勢。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="毫米波雷達-原理與應用概覽">
+    <meta name="twitter:description" content="介紹毫米波（mmWave）雷達技術的基礎原理。說明其作為主動式感測器的優勢，以及在汽車和工業領域的關鍵應用，並探討未來的高頻發展趨勢。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="毫米波雷達-原理與應用概覽">
+    <meta property="og:description" content="介紹毫米波（mmWave）雷達技術的基礎原理。說明其作為主動式感測器的優勢，以及在汽車和工業領域的關鍵應用，並探討未來的高頻發展趨勢。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="2025-11-05T17:39:02+08:00">
+    <meta property="article:modified_time" content="2025-11-05T17:39:02+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"毫米波雷達-原理與應用概覽","description":"介紹毫米波（mmWave）雷達技術的基礎原理。說明其作為主動式感測器的優勢，以及在汽車和工業領域的關鍵應用，並探討未來的高頻發展趨勢。","image":"https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.png","datePublished":"2025-11-05T17:39:02+08:00","dateModified":"2025-11-05T17:39:02+08:00","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94-%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8%E6%A6%82%E8%A6%BD.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>毫米波雷達技術 原理與應用</title>
+    
+    <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.fixed{position:fixed}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.mx-auto{margin-left:auto;margin-right:auto}.my-12{margin-bottom:3rem;margin-top:3rem}.my-16{margin-bottom:4rem;margin-top:4rem}.my-6{margin-bottom:1.5rem;margin-top:1.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:.5rem}.ml-4{margin-left:1rem}.mr-4{margin-right:1rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.table{display:table}.h-20{height:5rem}.h-auto{height:auto}.w-full{width:100%}.min-w-max{min-width:max-content}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.list-inside{list-style-position:inside}.list-decimal{list-style-type:decimal}.space-y-16>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(4rem*var(--tw-space-y-reverse));margin-top:calc(4rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-bottom-width:calc(1px*var(--tw-divide-y-reverse));border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)))}.divide-slate-800>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(30 41 59/var(--tw-divide-opacity,1))}.overflow-x-auto{overflow-x:auto}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-cyan-400{--tw-border-opacity:1;border-color:rgb(34 211 238/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/70{background-color:rgba(30,41,59,.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-cyan-400{--tw-gradient-from:#22d3ee var(--tw-gradient-from-position);--tw-gradient-to:rgba(34,211,238,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.bg-clip-text{background-clip:text}.object-cover{object-fit:cover}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-12{padding-bottom:3rem;padding-top:3rem}.pb-2{padding-bottom:.5rem}.pl-4{padding-left:1rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-wider{letter-spacing:.05em}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-slate-800\/60:hover{background-color:rgba(30,41,59,.6)}.hover\:text-cyan-400:hover{--tw-text-opacity:1;color:rgb(34 211 238/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:my-16{margin-bottom:4rem;margin-top:4rem}.sm\:p-8{padding:2rem}.sm\:text-5xl{font-size:3rem;line-height:1}}</style>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
+
+    <style>
+        /* 應用字體並啟用平滑捲動 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            /* slate-900 */
+            color: #e2e8f0;
+            /* slate-300 */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 確保 Emojis 不會繼承特殊的字體粗細或樣式 */
+        h1,
+        h2,
+        h3,
+        p {
+            /* Emoji 應使用瀏覽器預設樣式 */
+        }
+    </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+
+<body class="antialiased">
+
+    
+    <div class="container mx-auto px-4 py-12 max-w-5xl">
+
+        
+        <header class="text-center my-12 sm:my-16">
+            <h1 class="text-4xl sm:text-5xl font-bold text-white pb-2">
+                <span class-="align-middle">📡</span>
+                <span class="align-middle text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 ml-2">
+                    毫米波雷達技術：原理與應用
+                </span>
+            </h1>
+            <p class="text-lg text-slate-400 mt-4 max-w-3xl mx-auto">
+                探索從 24 GHz 到 300 GHz 的高頻感測技術，及其在汽車、工業與科研領域的革命性影響。
+            </p>
+        </header>
+
+        
+        <section id="summary" class="my-16">
+            <div class="bg-slate-800/70 border border-slate-700 rounded-xl shadow-lg p-6 sm:p-8 max-w-4xl mx-auto backdrop-blur-sm">
+                <h2 class="text-2xl font-semibold text-white mb-4">核心摘要 💡</h2>
+                <p class="text-slate-300 leading-relaxed">
+                    本文件探討了毫米波（mmWave）雷達技術的基礎知識、核心優勢與關鍵應用。雷達作為一種<strong>主動式感測器</strong>，具備不受天氣、光照等環境因素影響的強大穩健性，並能直接測量目標速度。
+                </p>
+                <p class="text-slate-300 leading-relaxed mt-4">
+                    隨著技術演進，應用頻段（如 24 GHz, 77
+                    GHz）不斷擴展，特別是在汽車自動駕駛和工業自動化領域。未來的趨勢正朝向<strong>更高頻率</strong>發展，以獲取更大的絕對頻寬和更小的元件尺寸，進一步提升感測器效能。
+                </p>
+            </div>
+        </section>
+
+        
+        <main class="space-y-16 mt-16">
+
+            
+            <section id="principles">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-cyan-400 pl-4">
+                    🛰️ 雷達基本原理：主動式偵測
+                </h2>
+                <p class="text-base text-slate-300 leading-relaxed mb-4">
+                    雷達（RADAR）是「<strong>R</strong>adio <strong>D</strong>etection <strong>a</strong>nd
+                    <strong>R</strong>anging」的縮寫，意為「無線電偵測與測距」。它是一種<strong>主動式</strong>感測技術，工作原理如下：
+                </p>
+                <ol class="list-decimal list-inside text-slate-300 space-y-2 mb-6 pl-4">
+                    <li>感測器發射一道電磁波（訊號）。</li>
+                    <li>該電磁波撞擊到偵測範圍內的目標（如車輛、行人）後被反射。</li>
+                    <li>感測器接收反射回來的訊號。</li>
+                </ol>
+                <p class="text-base text-slate-300 leading-relaxed mb-4">
+                    通過比較發射訊號與接收訊號之間的差異（例如時間延遲、頻率偏移），雷達系統可以精確計算出目標的<strong>距離</strong>、<strong>相對徑向速度</strong>以及<strong>方向（角度）</strong>。這種主動比較的方式使其極度穩健，不易受其他電子裝置的干擾。
+                </p>
+
+                
+                <figure class="my-6">
+                    <img width="1198" height="484" decoding="async" src="images/mmwave-radar-overview/active-sensing.png" alt="雷達主動感測原理示意圖" class="rounded-lg shadow-xl w-full h-auto object-cover border border-slate-700">
+                    <figcaption class="text-center text-sm text-slate-500 mt-2">
+                        Fig 1.1：雷達作為主動感測器，通過發射與接收電磁波來偵測目標。
+                    </figcaption>
+                </figure>
+            </section>
+
+            
+            <section id="history">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-cyan-400 pl-4">
+                    📜 歷史演進：從早期發明到現代應用
+                </h2>
+                <p class="text-base text-slate-300 leading-relaxed mb-4">
+                    雷達的原理並不新穎。早在 1904 年，德國發明家 Christian Hülsmeyer
+                    就為他的「telemobiloscope」（一種偵測遠處移動物體的設備）申請了專利。然而，直到第二次世界大戰前夕，雷達的軍事價值才被發掘，並迅速發展。
+                </p>
+                <p class="text-base text-slate-300 leading-relaxed">
+                    早期雷達受限於技術，多使用微波以下的低頻率。直到 1970 年代，受<strong>自動駕駛</strong>和<strong>汽車雷達</strong>願景的推動，高於 30 GHz
+                    的<strong>毫米波（mmWave）</strong>頻段才開始被強力驅動發展。如今，毫米波雷達已廣泛應用於自動化、安全技術及汽車領域。
+                </p>
+            </section>
+
+            
+            <section id="bands">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-cyan-400 pl-4">
+                    📊 關鍵頻段與應用領域
+                </h2>
+                <p class="text-base text-slate-300 leading-relaxed mb-4">
+                    毫米波範圍通常指 <strong>30 GHz 到 300 GHz</strong> 的頻率，對應波長為 10 毫米到 1 毫米。全球的頻譜使用受到嚴格監管，以防止不同服務間的干擾。
+                </p>
+                <p class="text-base text-slate-300 leading-relaxed mb-6">
+                    其中，有幾個頻段被稱為 <strong>ISM</strong>（Industrial, Scientific, and
+                    Medical）無線電頻段，允許電氣設備在符合規範下無需許可即可使用，極大促進了應用的普及。
+                </p>
+
+                
+                <h3 class="text-xl font-semibold text-white mb-4">📋 毫米波雷達重要頻段一覽</h3>
+                <div class="overflow-x-auto rounded-lg border border-slate-700 shadow-md">
+                    <table class="w-full min-w-max text-left text-sm">
+                        <thead class="bg-slate-800 text-xs text-slate-400 uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4">頻率範圍 (GHz)</th>
+                                <th class="p-4">可用頻寬</th>
+                                <th class="p-4">典型應用與說明</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800">
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium">24.0 – 24.25</td>
+                                <td class="p-4">250 MHz</td>
+                                <td class="p-4">ISM 頻段；舊有汽車雷達（<strong>現已淘汰</strong>）；工業感測器。</td>
+                            </tr>
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium">61.0 – 61.5</td>
+                                <td class="p-4">0.5 – 7 GHz</td>
+                                <td class="p-4">ISM 頻段（500 MHz）；工業雷達（依各國規定可有更大頻寬）。</td>
+                            </tr>
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium text-cyan-300">76.0 – 77.0</td>
+                                <td class="p-4 text-cyan-300">1 GHz</td>
+                                <td class="p-4 text-cyan-300"><strong>傳統汽車長距離雷達 (LRR)</strong>；製程自動化感測器。</td>
+                            </tr>
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium text-cyan-300">77.0 – 81.0</td>
+                                <td class="p-4 text-cyan-300">4 GHz</td>
+                                <td class="p-4 text-cyan-300"><strong>寬頻汽車短距離雷達 (SRR)</strong>；高解析度應用。</td>
+                            </tr>
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium">122 – 123</td>
+                                <td class="p-4">1 GHz</td>
+                                <td class="p-4">ISM 頻段；工業雷達；已有晶片組問世。</td>
+                            </tr>
+                            <tr class="bg-slate-900 hover:bg-slate-800/60 transition-colors">
+                                <td class="p-4 font-medium">244</td>
+                                <td class="p-4">2 GHz</td>
+                                <td class="p-4">ISM 頻段；目前主要用於<strong>學術研究</strong>。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            
+            <section id="trends">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-cyan-400 pl-4">
+                    🚀 未來趨勢：更高頻率的優勢
+                </h2>
+                <p class="text-base text-slate-300 leading-relaxed mb-4">
+                    近年來的趨勢是使用<strong>越來越高的載波頻率</strong>。這背後有兩大主要驅動力：
+                </p>
+                <ol class="list-decimal list-inside text-slate-300 space-y-2 mb-4 pl-4">
+                    <li><strong>更大的絕對頻寬：</strong>
+                        更高的頻率通常意味著更寬的可用頻譜。如第 4 章將提到的，大頻寬對雷達感測器的<strong>效能（尤其是距離解析度）</strong>有直接且正面的影響。
+                    </li>
+                    <li><strong>更小的元件尺寸：</strong>
+                        天線等被動元件的尺寸與波長成正比。更高的頻率（更短的波長）可以直接使<strong>天線更小</strong>，從而實現更小型化、更易於集成的感測器。
+                    </li>
+                </ol>
+            </section>
+
+            
+            <section id="conclusion">
+                <h2 class="text-3xl font-bold text-white mb-6 border-l-4 border-cyan-400 pl-4">
+                    🎯 總結
+                </h2>
+                <p class="text-base text-slate-300 leading-relaxed">
+                    毫米波雷達技術憑藉其獨特的穩健性和直接測速能力，已成為現代感測技術不可或缺的一環。從 24 GHz 的廣泛應用到 76-81 GHz 的汽車標準，再到 100 GHz
+                    以上的科研探索，對更高頻寬和更小尺寸的追求，正不斷推動雷達技術向前邁進。
+                </p>
+            </section>
+
+        </main>
+
+        
+        <div class="h-20"></div>
+
+    </div>
+
+    
+    <footer class="fixed bottom-0 left-0 right-0 bg-slate-900/90 border-t border-slate-800 backdrop-blur-sm p-4 text-center text-xs text-slate-500">
+        <span class="mr-4">
+            <a href="https://wellstsai.com/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400 transition-colors">
+                Generated by wellstsai.com
+            </a>
+        </span>
+        |
+        <span class="ml-4">
+            撰寫日期：2025-11-05
+        </span>
+    </footer>
+
+
+

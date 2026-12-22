@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="毫米波雷達偵測生命徵象面臨呼吸諧波干擾。本文提出 DR-MUSIC 演算法，整合 RLS 自適應濾波、相位差分與 MUSIC 頻譜估計，有效抑制強烈諧波，精確分離心跳訊號，錯誤率僅 1.69%。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="毫米波雷達生命徵象偵測-DR-MUSIC演算法原理與應用">
+    <meta name="twitter:description" content="毫米波雷達偵測生命徵象面臨呼吸諧波干擾。本文提出 DR-MUSIC 演算法，整合 RLS 自適應濾波、相位差分與 MUSIC 頻譜估計，有效抑制強烈諧波，精確分離心跳訊號，錯誤率僅 1.69%。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="毫米波雷達生命徵象偵測-DR-MUSIC演算法原理與應用">
+    <meta property="og:description" content="毫米波雷達偵測生命徵象面臨呼吸諧波干擾。本文提出 DR-MUSIC 演算法，整合 RLS 自適應濾波、相位差分與 MUSIC 頻譜估計，有效抑制強烈諧波，精確分離心跳訊號，錯誤率僅 1.69%。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="2025-11-02T00:08:43+08:00">
+    <meta property="article:modified_time" content="2025-11-02T00:08:43+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"毫米波雷達生命徵象偵測-DR-MUSIC演算法原理與應用","description":"毫米波雷達偵測生命徵象面臨呼吸諧波干擾。本文提出 DR-MUSIC 演算法，整合 RLS 自適應濾波、相位差分與 MUSIC 頻譜估計，有效抑制強烈諧波，精確分離心跳訊號，錯誤率僅 1.69%。","image":"https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.png","datePublished":"2025-11-02T00:08:43+08:00","dateModified":"2025-11-02T00:08:43+08:00","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/%E6%AF%AB%E7%B1%B3%E6%B3%A2%E9%9B%B7%E9%81%94%E7%94%9F%E5%91%BD%E5%BE%B5%E8%B1%A1%E5%81%B5%E6%B8%AC-DR-MUSIC%E6%BC%94%E7%AE%97%E6%B3%95%E5%8E%9F%E7%90%86%E8%88%87%E6%87%89%E7%94%A8.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>高精度毫米波雷達生命徵象偵測</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet"></noscript>
+
+    
+    <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.collapse{visibility:collapse}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-bottom:1rem;margin-top:1rem}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:.5rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.min-h-\[150px\]{min-height:150px}.min-h-screen{min-height:100vh}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-inside{list-style-position:inside}.list-outside{list-style-position:outside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(2rem*var(--tw-space-y-reverse));margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)))}.overflow-x-auto{overflow-x:auto}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/50{border-color:rgba(51,65,85,.5)}.bg-slate-700\/50{background-color:rgba(51,65,85,.5)}.bg-slate-800\/50{background-color:rgba(30,41,59,.5)}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/80{background-color:rgba(15,23,42,.8)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-sky-300{--tw-gradient-from:#7dd3fc var(--tw-gradient-from-position);--tw-gradient-to:rgba(125,211,252,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,23,42,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.bg-clip-text{background-clip:text}.object-contain{object-fit:contain}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-20{padding-bottom:5rem;padding-top:5rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pb-24{padding-bottom:6rem}.pl-5{padding-left:1.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-transparent{color:transparent}.overline{text-decoration-line:overline}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:text-sky-400:hover{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:p-8{padding:2rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width:1024px){.lg\:col-span-1{grid-column:span 1/span 1}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}</style>
+
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" xintegrity="sha384-KiWOvVjnN8qwZuGNOAiJdMVMhMmheZqBrmsZ2XPYKocsmRdCiqK95LhjOkdS+REh" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" xintegrity="sha384-hIoBPJpTUsD4KYDPQWKIaUmSAn5ZvyDQNnI/NaPmpUjss5DlbGEUPFSZOhvO7pU/" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js" xintegrity="sha384-43gviWU0YVjaDtb/GpPCzpSQ2assetmPsvzxTUuHf+wWjMYzMuxKmb5kUDAOyYj" crossorigin="anonymous"></script>
+
+    <style>
+        /* Custom Styles */
+        body {
+            font-family: 'Inter', 'Readex Pro', sans-serif;
+            background-color: #0f172a;
+            /* slate-900 */
+            background-image: linear-gradient(to bottom, #1e293b, #0f172a);
+            color: #e2e8f0;
+            /* slate-200 */
+        }
+
+        /* Gradient text class (top-light to bottom-dark) */
+        .gradient-text {
+            @apply bg-clip-text text-transparent bg-gradient-to-br from-sky-300 to-purple-400;
+        }
+
+        /* Keyword styling */
+        .keyword {
+            border-bottom: 2px dotted #60a5fa;
+            /* blue-400 */
+            cursor: help;
+            position: relative;
+        }
+
+        /* Tooltip container */
+        #tooltip {
+            position: absolute;
+            display: none;
+            padding: 1rem;
+            background-color: rgba(30, 41, 59, 0.95);
+            /* slate-800 with 95% opacity */
+            border: 1px solid #38bdf8;
+            /* sky-500 */
+            border-radius: 0.75rem;
+            /* 12px */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(8px);
+            z-index: 50;
+            pointer-events: none;
+            /* Allows mouse events to pass through */
+            transition: opacity 0.2s;
+            max-width: 320px;
+            /* Default max-width */
+        }
+
+        #tooltip h4 {
+            font-family: 'Readex Pro', sans-serif;
+            font-weight: 600;
+            color: #7dd3fc;
+            /* sky-300 */
+            font-size: 1.125rem;
+            /* text-lg */
+            margin-bottom: 0.5rem;
+        }
+
+        #tooltip p {
+            font-size: 0.875rem;
+            /* text-sm */
+            color: #cbd5e1;
+            /* slate-300 */
+            margin-bottom: 0.25rem;
+        }
+
+        #tooltip code {
+            background-color: #334155;
+            /* slate-700 */
+            color: #e2e8f0;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        /* Data card styling */
+        .data-card {
+            background-color: rgba(30, 41, 59, 0.6);
+            /* slate-800 with 60% opacity */
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            /* sky-500 with 30% opacity */
+            border-radius: 0.75rem;
+            /* 12px */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+
+        /* Table styling - Simple and Clean */
+        .styled-table {
+            width: 100%;
+            text-align: left;
+            border-collapse: collapse;
+        }
+
+        .styled-table thead {
+            border-bottom: 1px solid #475569;
+        }
+
+        .styled-table th {
+            padding: 1rem;
+            text-align: left;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .styled-table tbody {
+            background-color: transparent;
+        }
+
+        .styled-table td {
+            padding: 1rem;
+            text-align: left;
+            color: #e2e8f0;
+            border-bottom: 1px solid #475569;
+            transition: background-color 0.2s ease;
+        }
+
+        .styled-table tbody tr:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        .styled-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* KaTeX display mode */
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .katex {
+            font-size: 0.95em;
+            /* slightly smaller font for formulas */
+        }
+    </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+
+<body class="min-h-screen">
+
+    
+    <div id="tooltip"></div>
+
+    
+    <header class="text-center py-20 px-4 bg-gradient-to-b from-slate-900 to-transparent">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
+            <span class="gradient-text">高精度生命徵象偵測</span>方法 🛰️
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-4">
+            基於<span class="keyword" data-keyword="mmWave">毫米波雷達</span>與創新的 <span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span> 演算法
+        </p>
+    </header>
+
+    
+    <main class="container mx-auto px-4 pb-24">
+
+        
+        <section class="max-w-4xl mx-auto mb-16">
+            <div class="data-card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    📝 <span class="ml-2 gradient-text">論文核心摘要</span>
+                </h2>
+                <p class="text-lg text-slate-300 leading-relaxed">
+                    本研究提出一種高精度的<span class="keyword" data-keyword="Vital Signs">生命徵象</span>偵測方法，旨在解決<span class="keyword" data-keyword="mmWave">毫米波雷達</span>在估算心率時，受到人體微運動及<strong><span class="keyword" data-keyword="Respiratory Harmonics">呼吸諧波</span></strong>嚴重干擾的問題。我們首先使用<strong><span class="keyword" data-keyword="Median Filtering">中位數濾波</span></strong>消除<span class="keyword" data-keyword="Baseline Drift">基線漂移</span>，接著提出一種創新的 <strong><span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span></strong> 演算法，它結合了 <strong><span class="keyword" data-keyword="RLS">RLS</span></strong> 自適應濾波器與 <strong><span class="keyword" data-keyword="MUSIC">MUSIC</span></strong> 演算法，能有效抑制呼吸諧波並分離出微弱的心跳訊號。實驗證明，本方法在低<span class="keyword" data-keyword="SNR">SNR</span>環境下依然強健，<strong>錯誤率僅 1.69% 至
+                        2.61%</strong>，顯著優於現有技術。
+                </p>
+            </div>
+        </section>
+
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+
+            
+            <div class="data-card p-6 lg:col-span-1">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                    😟 <span class="ml-2 gradient-text">目前的挑戰</span>
+                </h3>
+                <p class="text-slate-300">
+                    傳統的<span class="keyword" data-keyword="ECG">ECG</span>或<span class="keyword" data-keyword="PPG">PPG</span>需要接觸皮膚，對特定病患（如燒燙傷患）不便。非接觸式的毫米波雷達雖好，但心跳訊號遠弱於呼吸訊號。
+                </p>
+                <p class="mt-2 text-slate-300">
+                    最大的難題是，<strong><span class="keyword" data-keyword="Respiratory Harmonics">呼吸諧波</span></strong>（如
+                    0.6Hz, 0.9Hz）常會蓋過或被誤判為真正的心跳頻率（通常 1Hz~1.6Hz），導致估算錯誤。
+                </p>
+            </div>
+
+            
+            <div class="data-card p-6 lg:col-span-2">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                    📡 <span class="ml-2 gradient-text">核心技術：<span class="keyword" data-keyword="FMCW">FMCW</span>
+                        雷達原理</span>
+                </h3>
+                <p class="text-slate-300 mb-4">
+                    本研究使用 <span class="keyword" data-keyword="FMCW">FMCW</span> 雷達（TI
+                    IWR1443BOOST），發射線性調頻連續波。雷達訊號經人體胸腔反射後，與原始訊號混波產生<strong><span class="keyword" data-keyword="IF Signal">中頻訊號 (IF)</span></strong>。
+                    <br>
+                    人體的呼吸與心跳會導致胸腔產生微小位移 $x(t)$，這個位移資訊 $x(t)$ 會被調變到 <span class="keyword" data-keyword="IF Signal">IF</span> 訊號的<strong>相位</strong> $\phi_b(t)$ 中。
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    
+                    <div class="bg-slate-700/50 rounded-lg p-4 flex flex-col items-center justify-center">
+                        <span class="text-xs font-medium">雷達系統方塊圖</span>
+                        <img width="1024" height="402" decoding="async" src="images/mmwave-vital-signs/fmcw-radar-diagram.png" alt="FMCW Radar Diagram" class="mt-2 rounded-lg object-contain">
+                    </div>
+                    
+                    <div class="bg-slate-700/50 rounded-lg p-4">
+                        <p class="text-slate-300 font-semibold mb-2">IF 訊號:</p>
+                        $S_{IF}(t) = A \exp\!\Big\{ j\big( 2\pi f_b t + \tfrac{4\pi}{\lambda_0}x(t) + \phi_0 \big)
+                        \Big\} + n(t)$
+                        <p class="text-slate-300 font-semibold mt-3 mb-2">目標距離與位移:</p>
+                        $\quad x(t)=x_r(t)+x_h(t).$
+                        <p class="text-slate-300 font-semibold mt-3 mb-2">相位中的生命訊息:</p>
+                        $\phi(t) = \frac{4\pi x(t)}{\lambda_0} + \phi_0$
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">
+                💡 <span class="gradient-text">我們的解決方案：訊號處理流程</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                
+                <div class="data-card p-6 flex flex-col">
+                    <div class="text-3xl font-bold gradient-text mb-2">01</div>
+                    <h4 class="text-lg font-semibold text-sky-300 mb-2">訊號前處理</h4>
+                    <p class="text-slate-300 text-sm">
+                        首先，移除靜止物體造成的靜態雜訊。然後，執行距離維度的 <span class="keyword" data-keyword="FFT">FFT</span> 來定位人體目標所在的「距離閘
+                        (distance gate)」。
+                    </p>
+                </div>
+
+                
+                <div class="data-card p-6 flex flex-col">
+                    <div class="text-3xl font-bold gradient-text mb-2">02</div>
+                    <h4 class="text-lg font-semibold text-sky-300 mb-2">相位提取與校正</h4>
+                    <p class="text-slate-300 text-sm">
+                        使用反正切 (atan2) 函數提取目標相位。接著，執行<strong><span class="keyword" data-keyword="Phase Unwinding">相位解纏繞</span></strong>來修正相位跳變。最後，使用<strong><span class="keyword" data-keyword="Median Filtering">中位數濾波</span></strong>去除人體微幅晃動造成的<strong><span class="keyword" data-keyword="Baseline Drift">基線漂移</span></strong>。
+                    </p>
+                </div>
+
+                
+                <div class="data-card p-6 flex flex-col">
+                    <div class="text-3xl font-bold gradient-text mb-2">03</div>
+                    <h4 class="text-lg font-semibold text-sky-300 mb-2">諧波抑制 (核心)</h4>
+                    <p class="text-slate-300 text-sm">
+                        導入本文創新的 <strong><span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span></strong>
+                        演算法。此步驟是高精度的關鍵，專門用來壓制強大的呼吸諧波，並放大微弱的心跳訊號。
+                    </p>
+                </div>
+
+                
+                <div class="data-card p-6 flex flex-col">
+                    <div class="text-3xl font-bold gradient-text mb-2">04</div>
+                    <h4 class="text-lg font-semibold text-sky-300 mb-2">頻率估算</h4>
+                    <p class="text-slate-300 text-sm">
+                        對 <span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span>
+                        處理後的訊號進行頻譜分析，並透過「頻譜峰值搜尋」來精確鎖定心跳頻率 $f_h$，最後換算為每分鐘心跳次數 (BPM)。
+                    </p>
+                    $hr_{mlen} = f_h \times 60$
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div class="data-card p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-8">
+                    🔬 <span class="gradient-text">前處理與相位提取 深度解析</span>
+                </h2>
+                <p class="text-center text-slate-300 max-w-3xl mx-auto mb-12">
+                    在進行核心的諧波抑制之前，必須先對原始雷達訊號進行精確的前處理與相位校正。這個階段是確保後續 $DR-MUSIC$ 演算法能有效運作的基石。
+                </p>
+
+                <div class="space-y-8 max-w-4xl mx-auto">
+
+                    
+                    <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-2xl font-semibold text-sky-300 mb-4">步驟一：回波訊號前處理</h4>
+                        <div class="space-y-6">
+                            
+                            <div>
+                                <h5 class="text-lg font-semibold text-slate-200 mb-2">1a. 靜態雜訊消除 (Eliminating static
+                                    clutter)</h5>
+                                <p class="text-slate-300 mb-4">
+                                    來自雷達硬體和環境中靜止物體（如牆壁、家具）的反射會產生強烈的靜態雜訊。我們使用「相位平均消除法」來解決此問題。
+                                    其原理是：靜止目標的延遲在每個接收脈衝上都是恆定的。透過平均所有接收脈衝產生一個參考脈衝，然後將每個脈衝與此參考脈衝相減，即可有效消除靜態雜訊。
+                                </p>
+                                <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                                    <p class="text-slate-300 text-sm mb-2 font-semibold">雜訊消除公式:</p>
+                                    $$Y(n) = X(n) - \overline{X}$$
+                                    <p class="text-xs text-slate-400 mt-2">其中 $Y(n)$ 是處理後的訊號，$X(n)$ 是原始訊號，$\overline{X}$
+                                        是相位的平均值。</p>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h5 class="text-lg font-semibold text-slate-200 mb-2">1b. 目標單位定位 (Target unit
+                                    positioning)</h5>
+                                <p class="text-slate-300 mb-4">
+                                    在消除雜訊後，我們需要精確找到人體目標所在的「距離閘 (distance gate)」。
+                                    方法是透過在距離維度上進行 <span class="keyword" data-keyword="FFT">FFT</span>，並在特定頻率範圍內累積每個距離閘的訊號能量。
+                                    累積能量最高的距離閘即為目標所在位置。
+                                </p>
+                                <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                                    <p class="text-slate-300 text-sm mb-2 font-semibold">能量累積公式:</p>
+                                    $$X_{acc}[n] = \sum_{k=1}^{M} |X[n,k]|$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-2xl font-semibold text-sky-300 mb-4">步驟二：目標相位提取與校正</h4>
+                        <div class="space-y-6">
+                            
+                            <div>
+                                <h5 class="text-lg font-semibold text-slate-200 mb-2">2a. 相位提取與解纏繞 (Phase unwinding)
+                                </h5>
+                                <p class="text-slate-300 mb-4">
+                                    我們使用反正切 (atan2) 函數來提取目標距離閘上的相位資訊，此相位 $\phi(t)$ 中包含了胸腔位移 $x(t)$ 的關鍵訊息。
+                                </p>
+                                <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                                    <p class="text-slate-300 text-sm mb-2 font-semibold">相位提取公式:</p>
+                                    $$\phi(t) = \arctan\left[\frac{B_Q(t)}{B_I(t)}\right] = \frac{4\pi x(t)}{\lambda_0}
+                                    + \phi_0$$
+                                </div>
+                                <p class="text-slate-300 my-4">
+                                    然而，atan2 函數的輸出被限制在 $(-\pi, \pi]$ 範圍內。當真實相位變化超過 $2\pi$ 時，會導致相位「跳變」，稱為相位纏繞 (Phase
+                                    Wrapping)。
+                                    因此，我們必須執行<strong><span class="keyword" data-keyword="Phase Unwinding">相位解纏繞</span></strong>：如果相鄰相位差超過 $\pi$，則減去
+                                    $2\pi$；如果小於 $-\pi$，則加上 $2\pi$，以此來還原連續的真實相位波形。
+                                </p>
+                            </div>
+                            
+                            <div>
+                                <h5 class="text-lg font-semibold text-slate-200 mb-2">2b. 基線漂移移除 (Baseline drift
+                                    removal)</h5>
+                                <p class="text-slate-300 mb-4">
+                                    即使受試者靜止，身體（如四肢）的輕微晃動也會導致訊號中出現緩慢變化的低頻趨勢，即<strong><span class="keyword" data-keyword="Baseline Drift">基線漂移</span></strong>。
+                                    這種漂移會掩蓋同屬低頻的生命徵象特徵。本文使用 <strong><span class="keyword" data-keyword="Median Filtering">中位數濾波</span></strong>
+                                    來估算這個趨勢訊號 $b(t)$，然後從原始訊號 $x(t)$ 中將其減去。
+                                </p>
+                                <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                                    <p class="text-slate-300 text-sm mb-2 font-semibold">基線校正公式:</p>
+                                    $$y(t) = x(t) - b(t)$$
+                                </div>
+                                <p class="text-slate-300 my-4">
+                                    $b(t)$ 的計算步驟包含：1. 定義滑動窗口；2. 計算窗口內資料的中位數；3. 邊界處理 (零填充)；4. 獲得平滑的趨勢訊號。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+        
+
+        
+        <section class="mb-16">
+            <div class="data-card p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-8">
+                    🌟 <span class="gradient-text">核心演算法：DR-MUSIC 深度解析</span>
+                </h2>
+                <p class="text-center text-slate-300 max-w-3xl mx-auto mb-12">
+                    <span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span> 是本論文的關鍵貢獻 (Differential Recursive
+                    Least Squares Multiple Signal Classification)。它結合了三種技術，專門用於在強雜訊下提取微弱訊號，其運作流程分為以下三個步驟：
+                </p>
+
+                <div class="space-y-8 max-w-4xl mx-auto">
+
+                    
+                    <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-2xl font-semibold text-sky-300 mb-4">步驟一：<span class="keyword" data-keyword="RLS">RLS</span> 自適應濾波 (諧波消除)</h4>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div>
+                                <p class="text-slate-300 mb-4">
+                                    首先，使用<strong><span class="keyword" data-keyword="RLS">遞迴最小二乘法</span></strong> (RLS)
+                                    自適應濾波器。此濾波器會動態學習呼吸訊號 $d(n)$（包含其強烈的諧波）的模式，並將其從原始混合訊號 $U(n)$ 中「減去」，得到誤差訊號
+                                    $e(n)$，也就是濾除諧波後的心跳訊號。
+                                </p>
+                                <p class="text-slate-300">
+                                    此過程會遞迴更新三個關鍵參數：
+                                </p>
+                                <ul class="list-disc list-outside text-slate-400 text-sm space-y-2 mt-2 pl-5">
+                                    <li>增益向量 (Gain Vector) $G(n)$</li>
+                                    <li>濾波器權重 (Filter Tap Weight) $W(n)$</li>
+                                    <li>自相關矩陣的反矩陣 (Inverse Autocorrelation) $P(n)$</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-slate-700/50 rounded-lg p-4 flex flex-col items-center justify-center text-slate-400 min-h-[150px]">
+                                <img width="1053" height="558" decoding="async" loading="lazy" src="images/mmwave-vital-signs/rls-diagram.png" alt="RLS Diagram" class="mt-2 rounded-lg object-contain">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                            <p class="text-slate-300 text-sm mb-2 font-semibold">核心遞迴公式:</p>
+                            <p class="text-sm text-slate-400 mb-2">(1) 更新增益向量 $G(n)$:</p>
+                            $$G(n)=\frac{\lambda^{-1}P(n-1)U(n)}{1+\lambda^{-1}U^{\top}(n)P(n-1)U(n)}$$
+                            <p class="text-sm text-slate-400 mt-3 mb-2">(2) 更新濾波器權重 $W(n)$:</p>
+                            $$W(n)=W(n-1)+G(n)[d(n)-U^{T}(n)W(n-1)]$$
+                            <p class="text-sm text-slate-400 mt-3 mb-2">(3) 更新反矩陣 $P(n)$:</p>
+                            $$P(n) = \lambda^{-1}P(n-1) - \lambda^{-1}G(n)U^{T}(n)P(n-1)$$
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-2xl font-semibold text-sky-300 mb-4">步驟二：相位差分 (心跳增強)</h4>
+                        <p class="text-slate-300 mb-4">
+                            即使消除了諧波，心跳訊號 $e(n)$ 仍然非常微弱。因此，我們接著執行「相位差分」操作（計算相鄰訊號的差異）。
+                        </p>
+                        <p class="text-slate-300">
+                            此操作類似一個高通濾波器，能有效<strong>抑制低頻雜訊</strong>（如殘餘的基線漂移），並<strong>顯著增強</strong>變化較快的高頻心跳訊號特徵，進一步提升<span class="keyword" data-keyword="SNR">SNR</span>。
+                        </p>
+                        <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                            <p class="text-slate-300 text-sm mb-2 font-semibold">差分後訊號模型:</p>
+                            <p class="text-slate-400 mb-2">處理後的訊號 $y(n)$ 可模型化為 $P$ 個複數正弦波與高斯白雜訊 $w(n)$ 的總和：</p>
+                            $$y(n)=\sum_{p=1}^{P}\alpha_{p}e^{j2\pi f_{p}n}+w(n)$$
+                        </div>
+                    </div>
+
+                    
+                    <div class="bg-slate-800/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-2xl font-semibold text-sky-300 mb-4">步驟三：<span class="keyword" data-keyword="MUSIC">MUSIC</span> 頻譜估計 (高解析度)</h4>
+                        <p class="text-slate-300 mb-4">
+                            最後，使用 <strong><span class="keyword" data-keyword="MUSIC">Multiple Signal
+                                    Classification</span></strong> 演算法對增強後的訊號 $y(n)$ 進行頻譜分析。
+                        </p>
+                        <p class="text-slate-300">
+                            <span class="keyword" data-keyword="MUSIC">MUSIC</span> 演算法的核心思想是利用訊號的自相關矩陣 $R_x$
+                            進行特徵分解，將其劃分為「訊號子空間」和「雜訊子空間」。由於這兩個子空間是正交的 (Orthogonal)，我們可以透過搜尋哪個頻率 $f$ 的向量 $v(f)$ 與雜訊子空間
+                            $q_m$ "最接近" 正交，來找出訊號的精確頻率。
+                        </p>
+                        <p class="text-slate-300 mt-2">
+                            相較於 <span class="keyword" data-keyword="FFT">FFT</span>，<span class="keyword" data-keyword="MUSIC">MUSIC</span> 能提供<strong>極高解析度</strong>的頻譜，即使訊號很短或 <span class="keyword" data-keyword="SNR">SNR</span> 很低，也能精確分辨出心跳的頻率峰值。
+                        </p>
+                        <div class="mt-4 bg-slate-900/50 p-4 rounded-md overflow-x-auto">
+                            <p class="text-slate-300 text-sm mb-2 font-semibold">MUSIC 頻譜估計函數:</p>
+                            <p class="text-slate-400 mb-2">我們尋找能使分母最小（即頻譜 $R_{phd}$ 產生峰值）的頻率 $f$：</p>
+                            $$R_{phd}(e^{j2\pi
+                            f})=\frac{1}{\sum_{m=P+1}^{M}\frac{1}{\lambda_{m}}|v^{H}(f_{p})q_{m}|^{2}}$$
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        
+        
+
+
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">
+                📊 <span class="gradient-text">實驗數據會說話</span>
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                
+                <div class="data-card p-6 lg:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-sky-300">演算法對比：DR-MUSIC vs. VMD</h3>
+                    <p class="text-slate-300 mb-4">
+                        我們將本方法與現有的 <span class="keyword" data-keyword="VMD">VMD</span> 演算法進行比較。在參考心率為 <strong>90 BPM
+                            (1.495 Hz)</strong> 的情況下：
+                    </p>
+                    <ul class="list-disc list-inside text-slate-300 space-y-2 mb-4">
+                        <li><span class="keyword" data-keyword="VMD">VMD</span> 演算法被諧波干擾，錯誤地估算出 <strong>80 BPM (1.32
+                                Hz)</strong>。</li>
+                        <li>我們的 <strong><span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span></strong>
+                            演算法成功抑制諧波，精確估算出 <strong>91 BPM (1.517 Hz)</strong>，誤差極小。</li>
+                    </ul>
+
+                </div>
+
+                
+                <div class="data-card p-6 lg:col-span-1">
+                    <h3 class="text-xl font-bold mb-4 text-sky-300">雷達參數設定</h3>
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>參數</th>
+                                <th>數值</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>起始頻率</td>
+                                <td>77 GHz</td>
+                            </tr>
+                            <tr>
+                                <td>調頻斜率</td>
+                                <td>65.998 MHz/μs</td>
+                            </tr>
+                            <tr>
+                                <td>訊號週期</td>
+                                <td>50 ms</td>
+                            </tr>
+                            <tr>
+                                <td>慢時間取樣點</td>
+                                <td>512</td>
+                            </tr>
+                            <tr>
+                                <td>頻寬</td>
+                                <td>3.959 GHz</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                
+                <div class="data-card p-6 lg:col-span-3">
+                    <h3 class="text-xl font-bold mb-4 text-sky-300">準確度實驗總結</h3>
+                    <p class="text-slate-300 mb-4">
+                        我們邀請 6 位受試者在 0.65m 距離進行多次測量，並在 0.5m, 1m, 1.5m 三種不同距離下進行測試。
+                    </p>
+                    <table class="styled-table">
+                        <thead>
+                            <tr>
+                                <th>實驗情境</th>
+                                <th>受試者</th>
+                                <th>距離</th>
+                                <th>平均錯誤率 (η)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>單一目標多次測量</td>
+                                <td>6 位 (Subject 1-6)</td>
+                                <td>0.65 m</td>
+                                <td class="font-semibold text-sky-300">1.69% ~ 2.61%</td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">不同距離測量</td>
+                                <td rowspan="3">1 位</td>
+                                <td>0.5 m</td>
+                                <td class="font-semibold text-sky-300">1.61%</td>
+                            </tr>
+                            <tr>
+                                <td>1.0 m</td>
+                                <td class="font-semibold text-sky-300">1.82%</td>
+                            </tr>
+                            <tr>
+                                <td>1.5 m</td>
+                                <td class="font-semibold text-sky-300">2.01%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-slate-300 mt-4">
+                        結果顯示，本方法在 1.5 公尺的距離內仍能保持 <strong>98% 以上的準確度</strong>，遠優於<span class="keyword" data-keyword="VMD">VMD</span>演算法（錯誤率 > 10%）。
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <section class="max-w-4xl mx-auto">
+            <div class="data-card p-6 md:p-8">
+                <h2 class="text-2xl font-bold mb-4 flex items-center">
+                    ✅ <span class="ml-2 gradient-text">結論與未來展望</span>
+                </h2>
+                <p class="text-lg text-slate-300 leading-relaxed">
+                    本研究成功展示了一種基於<span class="keyword" data-keyword="mmWave">毫米波雷達</span>的高精度心率估測方法。透過結合<span class="keyword" data-keyword="Median Filtering">中位數濾波</span>與創新的 <strong><span class="keyword" data-keyword="DR-MUSIC">DR-MUSIC</span></strong> 演算法，我們有效克服了呼吸諧波干擾的重大難題。
+                </p>
+                <p class="text-lg text-slate-300 leading-relaxed mt-4">
+                    未來的研究方向將包含：<strong>多人同時<span class="keyword" data-keyword="Vital Signs">生命徵象</span>偵測</strong>、將演算法實現為即時系統 (real-time)，並移植到嵌入式
+                    mmWave 雷達晶片中，以擴大其在醫療監護和健康監測領域的應用。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <footer class="fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-sm py-4 border-t border-slate-700/50">
+        <div class="container mx-auto px-4 text-center text-sm text-slate-500">
+            <p>
+                <a href="https://wellstsai.com/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">
+                    Generated by wellstsai.com
+                </a>
+                <span class="mx-2">|</span>
+                2025年11月02日
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. KaTeX Auto-rendering ---
+            // Render all math equations in the document body
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false },
+                        { left: '\\(', right: '\\)', display: false },
+                        { left: '\\[', right: '\\]', display: true }
+                    ],
+                    throwOnError: false
+                });
+            }
+
+            // --- 2. Tooltip Data Definition ---
+            const keywordData = {
+                "mmWave": {
+                    title: "毫米波雷達 (mmWave Radar)",
+                    description: "指使用 30GHz 至 300GHz 頻率的雷達技術。",
+                    details: "優點：波長短（毫米級）、解析度高、體積小、能穿透特定非金屬材料（如衣物）。"
+                },
+                "Vital Signs": {
+                    title: "生命徵象 (Vital Signs)",
+                    description: "指用來衡量生物體基本功能的指標。",
+                    details: "主要包括心率、呼吸頻率、體溫和血壓。"
+                },
+                "Respiratory Harmonics": {
+                    title: "呼吸諧波 (Respiratory Harmonics)",
+                    description: "呼吸訊號的倍頻成分。",
+                    details: "如果呼吸基頻為 $f_r$（如 0.3Hz），其諧波就是 $2f_r, 3f_r, 4f_r...$（如 0.6Hz, 0.9Hz...）。這些諧波常與心跳頻率（約 1-1.6Hz）重疊，造成嚴重干擾。"
+                },
+                "DR-MUSIC": {
+                    title: "DR-MUSIC 演算法",
+                    description: "本論文提出的差分遞迴最小二乘法多重訊號分類演算法。",
+                    details: "D (Differential): 相位差分，用於增強訊號。<br>R (Recursive): RLS，用於自適應濾波。<br>MUSIC: 高解析度頻譜估計。"
+                },
+                "RLS": {
+                    title: "遞迴最小二乘法 (RLS)",
+                    description: "一種自適應濾波器演算法 (Adaptive Filter)。",
+                    details: "它能動態調整濾波器參數，以最小化輸出誤差（最小平方法）。在此用於學習並消除呼吸諧波雜訊。"
+                },
+                "MUSIC": {
+                    title: "多重訊號分類 (MUSIC)",
+                    description: "一種高解析度的頻譜估計演算法。",
+                    details: "利用訊號子空間和雜訊子空間的正交性來估測頻率。即使在低 SNR 或短資料下，其解析度也遠高於 FFT。"
+                },
+                "FMCW": {
+                    title: "調頻連續波 (FMCW)",
+                    description: "一種雷達技術，發射頻率隨時間線性變化的連續波。",
+                    details: "透過比較發射和接收訊號的頻率差，可以精確計算目標的距離；透過相位差，可以計算微小位移。"
+                },
+                "IF Signal": {
+                    title: "中頻訊號 (IF Signal)",
+                    description: "由發射訊號和接收訊號混波 (Mixing) 後產生的訊號。",
+                    details: "其頻率 $f_b$ 與目標距離 $d_0$ 成正比，其相位 $\\phi_b(t)$ 則包含了目標的微小位移 $x(t)$。"
+                },
+                "Median Filtering": {
+                    title: "中位數濾波 (Median Filtering)",
+                    description: "一種非線性濾波技術。",
+                    details: "它將一個滑動窗口內資料的中位數作為該點的輸出。在此用於平滑訊號，有效去除因人體緩慢晃動造成的基線漂移。"
+                },
+                "Phase Unwinding": {
+                    title: "相位解纏繞 (Phase Unwinding)",
+                    description: "一種訊號處理技術，用於還原被包裹的相位。",
+                    details: "反正切函數 (atan2) 的輸出被限制在 $(-\\pi, \\pi]$ 範圍。當真實相位變化超過 $2\\pi$ 時，會發生「跳變」。解纏繞就是修正這些跳變，恢復連續的真實相位。"
+                },
+                "Baseline Drift": {
+                    title: "基線漂移 (Baseline Drift)",
+                    description: "指訊號的基線（直流或極低頻成分）隨時間緩慢變化。",
+                    details: "在此主要由受試者身體的無意識微幅晃動引起，會干擾低頻的呼吸和心跳訊號分析。"
+                },
+                "VMD": {
+                    title: "變分模態分解 (VMD)",
+                    description: "一種自適應的訊號分解方法。",
+                    details: "可將複雜訊號分解為多個具有特定中心頻率的本徵模態函數 (IMF)。是本論文用來比較的現有演算法之一。"
+                },
+                "SNR": {
+                    title: "訊雜比 (Signal-to-Noise Ratio)",
+                    description: "訊號功率與雜訊功率的比值。",
+                    details: "SNR 越高，訊號品質越好。低 SNR（如 0dB 或 -3dB）表示雜訊與訊號一樣強，甚至更強。"
+                },
+                "FFT": {
+                    title: "快速傅立葉變換 (Fast Fourier Transform)",
+                    description: "一種高效計算離散傅立葉變換 (DFT) 的演算法。",
+                    details: "用於將時域訊號轉換為頻域訊號，以分析訊號的頻率成分。"
+                },
+                "ECG": {
+                    title: "心電圖 (Electrocardiography)",
+                    description: "記錄心臟電氣活動的技術。",
+                    details: "是最準確的心率測量金標準 (Gold Standard) 之一，但需要將電極貼片貼在皮膚上。"
+                },
+                "PPG": {
+                    title: "光體積描記法 (Photoplethysmography)",
+                    description: "利用光學感測器檢測血容量變化的技術。",
+                    details: "常見於智慧手錶和血氧夾，透過光線反射/穿透來估算心率。也屬於接觸式測量。"
+                }
+            };
+
+            // --- 3. Tooltip DOM and Event Handlers ---
+            const tooltip = document.getElementById('tooltip');
+            const keywords = document.querySelectorAll('.keyword');
+
+            const showTooltip = (e) => {
+                const keyword = e.target.getAttribute('data-keyword');
+                const data = keywordData[keyword];
+
+                if (!data) return;
+
+                // Set content
+                tooltip.innerHTML = `
+                    <h4>${data.title}</h4>
+                    <p>${data.description}</p>
+                    ${data.details ? `<p class="mt-2 text-slate-400 text-xs">${data.details}</p>` : ''}
+                `;
+
+                // CRITICAL: Re-render KaTeX for the dynamic content
+                if (window.renderMathInElement) {
+                    renderMathInElement(tooltip, {
+                        delimiters: [
+                            { left: '$$', right: '$$', display: true },
+                            { left: '$', right: '$', display: false }
+                        ],
+                        throwOnError: false
+                    });
+                }
+
+                // Show tooltip
+                tooltip.style.display = 'block';
+                moveTooltip(e); // Initial position
+            };
+
+            const moveTooltip = (e) => {
+                if (tooltip.style.display !== 'block') return;
+
+                const tooltipRect = tooltip.getBoundingClientRect();
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                const scrollY = window.scrollY;
+                const scrollX = window.scrollX;
+
+                const margin = 15; // Margin from cursor and viewport edge
+
+                // --- RWD Logic ---
+                // Check if screen is narrow
+                if (viewportWidth < 450) {
+                    // On narrow screens, make it 90vw wide and position it
+                    tooltip.style.maxWidth = '90vw';
+                    let x = (viewportWidth * 0.05) + scrollX; // 5% margin
+                    let y = e.pageY + margin;
+
+                    // Recalculate rect after width change
+                    const newRect = tooltip.getBoundingClientRect();
+
+                    // If it overflows bottom, place it above cursor
+                    if (e.clientY + newRect.height + margin > viewportHeight) {
+                        y = e.pageY - newRect.height - margin;
+                    }
+                    tooltip.style.transform = `translate(${x}px, ${y}px)`;
+
+                } else {
+                    // --- Standard Desktop Logic ---
+                    tooltip.style.maxWidth = '320px'; // Reset to default max-width
+                    let x = e.pageX + margin;
+                    let y = e.pageY + margin;
+
+                    // Check horizontal overflow (right edge)
+                    if (e.clientX + tooltipRect.width + margin > viewportWidth) {
+                        x = e.pageX - tooltipRect.width - margin;
+                    }
+
+                    // Check vertical overflow (bottom edge)
+                    if (e.clientY + tooltipRect.height + margin > viewportHeight) {
+                        y = e.pageY - tooltipRect.height - margin;
+                    }
+
+                    tooltip.style.transform = `translate(${x}px, ${y}px)`;
+                }
+            };
+
+            const hideTooltip = () => {
+                tooltip.style.display = 'none';
+            };
+
+            // Attach listeners to all keywords
+            keywords.forEach(el => {
+                el.addEventListener('mouseenter', showTooltip);
+                el.addEventListener('mousemove', moveTooltip);
+                el.addEventListener('mouseleave', hideTooltip);
+
+                // Add touch support for mobile (show on tap)
+                el.addEventListener('touchstart', (e) => {
+                    e.preventDefault(); // Prevent mouse events
+                    // Use the first touch point
+                    const touch = e.touches[0] || e.changedTouches[0];
+                    // Manually set pageX/pageY for moveTooltip
+                    touch.pageX = touch.clientX + window.scrollX;
+                    touch.pageY = touch.clientY + window.scrollY;
+
+                    showTooltip(touch);
+
+                    // Hide after a delay
+                    setTimeout(hideTooltip, 4000);
+                }, { passive: false }); // Use passive: false to allow preventDefault
+            });
+
+            // Hide on document click (for mobile)
+            document.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('keyword')) {
+                    hideTooltip();
+                }
+            });
+
+        });
+    </script>
+
+
+

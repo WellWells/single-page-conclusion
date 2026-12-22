@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="wellstsai 整理的技術文章，主題涵蓋射頻與雷達、UWB、天線、半導體、嵌入式硬體、軟體開發和 AI，也有理財與生活題材。可搜尋全文，也可依月份瀏覽。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="wellstsai 文章庫｜射頻雷達、晶片、軟體與 AI 技術文章">
+    <meta name="twitter:description" content="wellstsai 整理的技術文章，主題涵蓋射頻與雷達、UWB、天線、半導體、嵌入式硬體、軟體開發和 AI，也有理財與生活題材。可搜尋全文，也可依月份瀏覽。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/index.png">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="wellstsai 文章庫｜射頻雷達、晶片、軟體與 AI 技術文章">
+    <meta property="og:description" content="wellstsai 整理的技術文章，主題涵蓋射頻與雷達、UWB、天線、半導體、嵌入式硬體、軟體開發和 AI，也有理財與生活題材。可搜尋全文，也可依月份瀏覽。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/index.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>wellstsai 文章庫｜射頻雷達、晶片、軟體與 AI 技術文章</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🧩</text></svg>">
+
+    
+    <meta name="robots" content="index,follow">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#e3e8e8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#20282a" media="(prefers-color-scheme: dark)">
+    <link rel="alternate" type="application/rss+xml" title="wellstsai 文章庫" href="rss.xml">
+    
+    
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "wellstsai 文章庫",
+      "headline": "wellstsai 文章庫｜射頻雷達、晶片、軟體與 AI 技術文章",
+      "description": "wellstsai 整理的技術文章，主題涵蓋射頻與雷達、UWB、天線、半導體、嵌入式硬體、軟體開發和 AI，也有理財與生活題材。可搜尋全文，也可依月份瀏覽。",
+      "url": "https://wellstsai.com/single-page-conclusion/",
+      "inLanguage": "zh-Hant-TW",
+      "isPartOf": { "@type": "WebSite", "name": "wellstsai.com", "url": "https://wellstsai.com/" }
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+    
+    <style>
+        :root {
+            color-scheme: light dark;
+            --page: light-dark(#e3e8e8, #20282a);
+            --raised: light-dark(#f4f7f7, #2a3436);
+            --ink: light-dark(#152224, #e6ecec);
+            --muted: light-dark(#4a5a5d, #a3b2b4);
+            --line: light-dark(#c3cdce, #3a4648);
+            --edge: light-dark(#6d7f82, #74878a);
+            --link: light-dark(#0b4f6c, #9fd3ea);
+            --visited: light-dark(#6a4480, #c9acdc);
+        }
+
+        *, ::before, ::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font: 400 1rem/1.6 Barlow, 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;
+            font-variant-numeric: tabular-nums;
+        }
+
+        h1, h2, h3, p { margin: 0; }
+        button, input { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        a { color: var(--link); }
+
+        :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+        .wrap { max-width: 1160px; margin-inline: auto; padding: 2.5rem 1.5rem 4rem; }
+
+        .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+        .home { border-radius: 4px; padding: .375rem .875rem; background: var(--ink); color: var(--page); font-weight: 500; text-decoration: none; }
+        .home:hover { background: #f2c23c; color: #10191a; }
+        .intro { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; }
+        .top h1 { font-size: 2.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+        .lede { margin-top: .25rem; color: var(--muted); font-size: 1.0625rem; }
+
+        /* 主題列：仿頻率分配圖，每個主題佔一段，寬度代表篇數 */
+        .bands { border-radius: 4px; overflow: hidden; display: flex; flex-wrap: wrap; gap: 2px; margin-top: 1.75rem; }
+        .band { flex: var(--n) 1 max(6.5rem, var(--w)); display: flex; flex-direction: column; align-items: flex-start; height: 5.5rem; padding: .5rem .625rem; border: 0; background: var(--c); color: #10191a; text-align: left; line-height: 1.25; }
+        .band .name { font-weight: 700; }
+        .band .count { font-size: 1.5rem; font-weight: 500; }
+        .band:hover .name { text-decoration: underline; text-underline-offset: .2em; }
+        .band:focus-visible { outline: 3px solid #10191a; outline-offset: -5px; box-shadow: inset 0 0 0 2px #fff; }
+        .band[aria-pressed="true"] { box-shadow: inset 0 -6px #10191a; }
+        .band::after { content: ''; align-self: stretch; order: 1; width: calc(var(--hit, 0) * 100%); height: 4px; margin-top: auto; background: currentColor; }
+        .band .count { order: 2; }
+        .filtering .band:not([aria-pressed="true"]), .band[data-empty] { background: color-mix(in srgb, var(--c) 30%, var(--page)); color: var(--ink); }
+        [data-topic="射頻通訊"] { --c: #f2c23c; }
+        [data-topic="晶片硬體"] { --c: #f0905a; }
+        [data-topic="軟體系統"] { --c: #7db4e6; }
+        [data-topic="AI"] { --c: #ec8fa6; }
+        [data-topic="網路資安"] { --c: #5cc4b4; }
+        [data-topic="產業財經"] { --c: #a9c85a; }
+        [data-topic="科學工程"] { --c: #b7a3e0; }
+        [data-topic="生活健康"] { --c: #d8c3a0; }
+        [data-topic="職涯思考"] { --c: #a9bac2; }
+        .topic { border-radius: 4px; display: inline-block; padding: 0 .375rem; background: var(--c); color: #10191a; font-size: .8125rem; line-height: 1.5rem; }
+
+        /* 搜尋 */
+        .find { position: relative; display: block; margin-top: 1rem; }
+        .find input { width: 100%; height: 3.25rem; padding: 0 5rem 0 1rem; background: var(--raised); border: 1px solid var(--edge); border-radius: 4px; font-size: 1.0625rem; }
+        .find input::placeholder { color: var(--muted); opacity: 1; }
+        .find input::-webkit-search-cancel-button { display: none; }
+        .find button { position: absolute; right: .625rem; top: .625rem; height: 2rem; padding: 0 .75rem; background: none; border: 0; color: var(--link); }
+        [hidden] { display: none !important; }
+        .status { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .75rem; color: var(--muted); }
+        .status a { margin-left: auto; }
+        .status button { padding: 0; background: none; border: 0; color: var(--link); text-decoration: underline; }
+
+        /* 文章列表 */
+        .month-head { margin-top: 2rem; padding-bottom: .375rem; border-bottom: 2px solid var(--ink); font-size: 1.125rem; font-weight: 700; }
+        .row { position: relative; display: grid; grid-template-columns: 6rem minmax(0, 5fr) minmax(0, 7fr); gap: 0 1.5rem; padding: .875rem 0; border-bottom: 1px solid var(--line); }
+        .row:hover { background: var(--raised); }
+        .row time { display: block; color: var(--muted); }
+        .updated { display: block; color: var(--muted); font-size: .8125rem; }
+        .row h3 { font-size: 1.0625rem; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; }
+        .row a { text-decoration: none; }
+        .row a::after { content: ''; position: absolute; inset: 0; }
+        .row a:visited { color: var(--visited); }
+        .row:hover a { text-decoration: underline; text-underline-offset: .2em; }
+        .row p { color: var(--muted); font-size: .9375rem; }
+        .row.brief { grid-template-columns: 6rem 5.5rem minmax(0, 1fr); gap: 0 .5rem; padding-block: .375rem; }
+        .months { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1rem; } /* all.html */
+        .notice { padding: 2rem 0; color: var(--muted); }
+
+        footer { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; color: var(--muted); font-size: .9375rem; }
+
+        @media (max-width: 760px) {
+            .wrap { padding: 1.5rem 1rem 3rem; }
+            .top h1 { font-size: 1.75rem; }
+            .wide { display: none; }
+            .home { padding: .25rem .5rem; font-size: .875rem; }
+            .bands { margin-top: 1.25rem; }
+            .band { flex: 1 1 6.5rem; flex-direction: row; align-items: center; justify-content: space-between; height: 2.75rem; padding: 0 .5rem; font-size: .9375rem; }
+            .band::after { display: none; }
+            .band .count { font-size: .9375rem; }
+            .month-head { margin-top: 1.25rem; }
+            .row, .row.brief { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+            .meta { display: flex; align-items: center; gap: .5rem; }
+            .row time { font-size: .875rem; }
+        }
+
+        @media (forced-colors: active) {
+            .band, .topic { border: 1px solid CanvasText; }
+            .band[aria-pressed="true"] { outline: 3px solid Highlight; }
+        }
+    </style>
+    <noscript><style>.find { display: none; } .band { cursor: default; }</style></noscript>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+
+<body>
+    <div class="wrap">
+        <header class="top">
+            <h1>wellstsai 文章庫</h1>
+            <a class="home" href="https://wellstsai.com/">wellstsai.com<span class="wide"> 首頁</span></a>
+        </header>
+        <div class="intro">
+            <p class="lede">射頻與雷達、晶片、軟體和 AI，也有理財與生活題材。</p>
+            <p class="lede" id="last-updated">最後更新 2026/12/22</p>
+        </div>
+
+        <div id="bands" class="bands" role="group" aria-label="依主題篩選"><button type="button" class="band" data-topic="射頻通訊" data-count="60" aria-pressed="false" style="--n:60;--w:26.1%"><span class="name">射頻通訊</span><span class="count">60</span></button><button type="button" class="band" data-topic="晶片硬體" data-count="54" aria-pressed="false" style="--n:54;--w:23.5%"><span class="name">晶片硬體</span><span class="count">54</span></button><button type="button" class="band" data-topic="軟體系統" data-count="53" aria-pressed="false" style="--n:53;--w:23.1%"><span class="name">軟體系統</span><span class="count">53</span></button><button type="button" class="band" data-topic="AI" data-count="46" aria-pressed="false" style="--n:46;--w:20.0%"><span class="name">AI</span><span class="count">46</span></button><button type="button" class="band" data-topic="網路資安" data-count="41" aria-pressed="false" style="--n:41;--w:17.9%"><span class="name">網路資安</span><span class="count">41</span></button><button type="button" class="band" data-topic="產業財經" data-count="51" aria-pressed="false" style="--n:51;--w:22.2%"><span class="name">產業財經</span><span class="count">51</span></button><button type="button" class="band" data-topic="科學工程" data-count="34" aria-pressed="false" style="--n:34;--w:14.8%"><span class="name">科學工程</span><span class="count">34</span></button><button type="button" class="band" data-topic="生活健康" data-count="63" aria-pressed="false" style="--n:63;--w:27.5%"><span class="name">生活健康</span><span class="count">63</span></button><button type="button" class="band" data-topic="職涯思考" data-count="34" aria-pressed="false" style="--n:34;--w:14.8%"><span class="name">職涯思考</span><span class="count">34</span></button></div>
+
+        <search class="find">
+            <input type="search" id="search-input" placeholder="搜尋標題、描述或內文" aria-label="搜尋標題、描述或內文" autocomplete="off" spellcheck="false">
+            <button type="button" id="search-clear" hidden>清除</button>
+        </search>
+        <div class="status">
+            <p id="result-count" aria-live="polite">共 436 篇文章</p>
+            <button type="button" id="status-retry" hidden>重試</button>
+            <button type="button" id="status-reset" hidden>顯示全部主題</button>
+            <a href="all.html">全部文章列表</a>
+        </div>
+
+        
+        <main id="post-list" data-prerendered="40"><h2 class="month-head" id="m2026-12">2026 年 12 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-12-22">22 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="claude-opus-5-6-vs-fable-5-2-vs-gpt-6-3-astra.html" target="_blank" rel="noopener noreferrer">Claude Opus 5.6、Fable 5.2 與 GPT-6.3 Astra 跑分與價格比較</a></h3>
+            <p>比較 Claude Opus 5.6、Fable 5.2 與 Codex 的 GPT-6.3 Astra，列出 low 到 max 各級 Effort 的跑分、每題費用與時間，以及訂閱方案的限制和寫程式的選擇建議。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-12-19">19 日</time><span class="topic" data-topic="晶片硬體">晶片硬體</span><span class="updated"></span></div>
+            <h3><a href="How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html" target="_blank" rel="noopener noreferrer">How UART Works: An Animated Guide to TX, RX and Baud Rate</a></h3>
+            <p>See how UART sends the letter A. Animations explain why the line idles high, TX and RX wiring, 8N1 frames, baud rate and sampling, with a live simulator.</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-12-19">19 日</time><span class="topic" data-topic="晶片硬體">晶片硬體</span><span class="updated"></span></div>
+            <h3><a href="UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html" target="_blank" rel="noopener noreferrer">UART 通訊是什麼？動畫看懂 TX RX 接線、訊框與鮑率</a></h3>
+            <p>UART 是什麼？從字母 A 的波形逐步看懂 TX RX 接線、閒置為何是高電位、8N1 訊框、鮑率與取樣，並說明每個規定的原因，再用模擬器找出亂碼。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-12-17">17 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated"></span></div>
+            <h3><a href="UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.html" target="_blank" rel="noopener noreferrer">UWB超寬頻發展路線-硬體開發者的2026現況地圖</a></h3>
+            <p>超寬頻（UWB）從火花隙發報機到 IEEE 802.15.4ab 的發展年表，以及硬體開發會用到的 HRP 收發器架構、雙向測距時脈誤差、各地可用通道與 2026 年 UWB 晶片供應商。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-12-08">8 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="%E7%89%B9%E6%96%AF%E6%8B%89%E8%BC%94%E5%8A%A9%E9%A7%95%E9%A7%9B%E7%82%BA%E4%BD%95%E5%88%86%E6%89%B9%E9%96%8B%E9%80%9A-%E5%BE%9E%E4%B8%AD%E5%9C%8B%E8%BB%8A%E5%9E%8B%E5%90%8D%E5%96%AE%E7%9C%8B%E7%BE%8E%E5%9C%8B%E8%88%87%E6%AD%90%E7%9B%9F%E7%9A%84%E4%B8%8A%E8%B7%AF%E8%A6%8F%E5%89%87.html" target="_blank" rel="noopener noreferrer">特斯拉 FSD 輔助駕駛開放到哪裡？台灣審驗進度與中美歐上路規則</a></h3>
+            <p>特斯拉 FSD 在台灣能用到什麼程度？從美國市區道路測試、荷蘭核准到中國首批車型，說明台灣車主可用的國道輔助功能、路測計畫進度與市區功能開通條件。</p>
+        </article>
+    <h2 class="month-head" id="m2026-11">2026 年 11 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-11-24">24 日</time><span class="topic" data-topic="晶片硬體">晶片硬體</span><span class="updated">2026/11/25 更新</span></div>
+            <h3><a href="OLED%E8%9E%A2%E5%B9%95%E6%98%AF%E6%80%8E%E9%BA%BC%E5%81%9A%E7%9A%84-%E5%BE%9E%E7%99%BC%E5%85%89%E5%B1%A4%E5%88%B0%E5%8F%AF%E6%91%BA%E7%96%8A%E9%9D%A2%E6%9D%BF.html" target="_blank" rel="noopener noreferrer">OLED 螢幕是怎麼做的？動畫看懂蒸鍍、微影與封裝</a></h3>
+            <p>用 45 秒動畫看懂 OLED 螢幕製程，從電子與電洞在發光層復合、紅綠藍子像素的遮罩蒸鍍與微影蝕刻，到串疊元件的發光原理，以及薄膜封裝如何保護可彎折的面板。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-11-18">18 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E8%A2%AB%E6%83%B3%E5%BE%97%E5%A4%AA%E5%AE%8C%E7%BE%8E-%E5%BE%9E%E5%BD%B1%E7%89%87%E7%94%9F%E6%88%90%E5%88%B0%E7%89%A9%E7%90%86%E6%A8%A1%E6%93%AC%E7%9A%84%E8%83%BD%E5%8A%9B%E7%BC%BA%E5%8F%A3.html" target="_blank" rel="noopener noreferrer">世界模型是什麼-從科幻中的虛擬世界到現今技術的落差</a></h3>
+            <p>世界模型究竟是什麼？從電影裡的虛擬世界與推動杯子的生活例子出發，看懂影片生成、三維場景與潛空間三種做法，以及物件消失、物理互動不足等現今技術與想像的落差。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-11-03">3 日</time><span class="topic" data-topic="生活健康">生活健康</span><span class="updated"></span></div>
+            <h3><a href="japan-tax-refund-2026.html" target="_blank" rel="noopener noreferrer">2026日本退稅新制-先付後退流程-手續費比較與機場退稅</a></h3>
+            <p>日本 2026 年 11 月起改為先付後退：結帳付含稅價，出境前刷護照、海關確認後才退消費稅。整理新制流程、JPrefund 與 PIE VAT 等平台手續費比較、機場退稅點與 32 個常見問題。</p>
+        </article>
+    <h2 class="month-head" id="m2026-10">2026 年 10 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-10-13">13 日</time><span class="topic" data-topic="網路資安">網路資安</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%AD%E5%9C%8BeSIM%E6%8F%9B%E6%89%8B%E6%A9%9F%E7%82%BA%E4%BD%95%E8%A6%81%E8%B7%91%E7%87%9F%E6%A5%AD%E5%BB%B3-%E5%BE%9E%E8%98%87%E8%81%AF%E5%BD%B1%E5%8D%B0%E6%A9%9F-%E7%B4%85%E6%97%97%E6%B3%95%E5%88%B0Carterfone-%E7%9C%8B%E8%A3%9C%E5%8D%A1%E8%A9%90%E9%A8%99%E8%88%87%E5%90%84%E5%9C%8B%E8%A7%A3%E6%B3%95.html" target="_blank" rel="noopener noreferrer">中國eSIM換手機為何要跑營業廳-從蘇聯影印機-紅旗法到Carterfone-看補卡詐騙與各國解法</a></h3>
+            <p>中國大陸 eSIM 換手機必須本人持證臨櫃補卡。從蘇聯影印機管制、英國紅旗法到 Carterfone 案，對照補卡詐騙與號卡黑產，再看美、印、越三國不必跑門市的防詐做法。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-10-02">2 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="%E7%AC%AC%E4%B8%80%E6%AC%A1%E9%80%81TFDA-%E5%9C%8B%E7%94%A2%E9%86%AB%E7%99%82%E5%99%A8%E6%9D%90%E4%B8%8A%E5%B8%82%E5%85%A8%E6%B5%81%E7%A8%8B-%E9%86%AB%E7%99%82%E5%99%A8%E6%9D%90%E5%95%86-QMS-%E6%9F%A5%E9%A9%97%E7%99%BB%E8%A8%98%E7%9A%84%E8%A6%8F%E8%B2%BB%E8%88%87%E5%88%86%E5%B7%A5.html" target="_blank" rel="noopener noreferrer">第一次送TFDA-國產醫療器材上市全流程-醫療器材商-QMS-查驗登記的規費與分工</a></h3>
+            <p>第一次送 TFDA：成為醫療器材商、通過 QMS 取得製造許可、備齊臨床前與臨床證據，再申請查驗登記。逐條對照法規，整理各階段規費、兩家公司分工與待確認事項。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-10-01">1 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%AD%E5%9C%8B%E8%A1%8C%E5%8B%95%E9%9B%BB%E6%BA%90%E6%96%B0%E5%9C%8B%E6%A8%99GB-47372-2026-%E9%87%9D%E5%88%BA%E6%B8%AC%E8%A9%A6-%E6%99%BA%E6%85%A7%E9%99%8D%E5%A3%93%E8%88%87%E8%88%8A%E6%AC%BE%E8%83%BD%E5%90%A6%E4%B8%8A%E9%A3%9B%E6%A9%9F.html" target="_blank" rel="noopener noreferrer">中國行動電源新國標GB-47372-2026-針刺測試-智慧降壓與舊款能否上飛機</a></h3>
+            <p>GB 47372-2026 於 2027 年 4 月強制實施：電芯須過 4 mm 針刺與 300 次循環析鋰檢測，並分階降壓、記錄異常、印上電芯編碼。整理舊款 3C 能否登機與臺灣跟進的針刺新規。</p>
+        </article>
+    <h2 class="month-head" id="m2026-09">2026 年 9 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-09-22">22 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated"></span></div>
+            <h3><a href="%E6%84%9F%E6%87%89%E6%94%AF%E4%BB%98%E7%9A%84%E4%B8%80%E7%A7%92%E9%90%98-NFC%E5%A6%82%E4%BD%95%E9%9A%94%E7%A9%BA%E4%BE%9B%E9%9B%BB-%E8%B2%A0%E8%BC%89%E8%AA%BF%E8%AE%8A%E8%88%87EMV%E5%AF%86%E7%A2%BC%E5%AD%B8.html" target="_blank" rel="noopener noreferrer">感應支付的一秒鐘-NFC如何隔空供電-負載調變與EMV密碼學</a></h3>
+            <p>感應信用卡到螢幕顯示核准之間，13.56 MHz 磁場負責供電，128 個載波週期換 1 個位元，847.5 kHz 副載波以負載調變回傳，再由三層 RSA 憑證鏈與 ARQC 密文把關。以毫秒為軸拆解這一秒鐘。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-09-19">19 日</time><span class="topic" data-topic="網路資安">網路資安</span><span class="updated"></span></div>
+            <h3><a href="%E8%87%BA%E7%81%A3%E6%9C%83%E4%B8%8D%E6%9C%83%E5%87%BA%E7%8F%BE%E9%98%B2%E7%81%AB%E9%95%B7%E5%9F%8E-16%E6%A2%9D%E6%B5%B7%E7%BA%9C%E8%88%876%E5%80%8B%E7%99%BB%E9%99%B8%E9%BB%9E-DNS%E5%81%9C%E6%AD%A2%E8%A7%A3%E6%9E%90%E8%88%87%E5%B0%8F%E7%B4%85%E6%9B%B8%E5%B0%81%E9%8E%96.html" target="_blank" rel="noopener noreferrer">臺灣會不會出現防火長城-16條海纜與6個登陸點-DNS停止解析與小紅書封鎖</a></h3>
+            <p>臺灣沒有全流量檢測系統，卻在 2025 年前 11 個月停止解析 45,094 組涉詐網域。從 16 條國際海纜分散在 6 個登陸點、10.57 Tbps 頻寬的攤提成本，到詐欺犯罪危害防制條例究竟授權了哪一層，逐項檢視建置防火長城的四個前提。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-09-14">14 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="%E6%B6%88%E8%B2%BB%E9%9B%BB%E5%AD%90%E7%82%BA%E4%BD%95%E5%85%A8%E9%9D%A2%E6%BC%B2%E5%83%B9-HBM%E6%8E%92%E6%93%A0DRAM%E8%88%87NAND%E7%94%A2%E8%83%BD-%E8%A8%98%E6%86%B6%E9%AB%94%E4%B8%89%E5%B7%A8%E9%A0%AD%E5%8F%8D%E6%89%98%E6%8B%89%E6%96%AF%E8%A8%B4%E8%A8%9F.html" target="_blank" rel="noopener noreferrer">消費電子為何全面漲價-HBM排擠DRAM與NAND產能-記憶體三巨頭反托拉斯訴訟</a></h3>
+            <p>同一台 MacBook Pro 不到一年多付 400 美元，Xbox Series S 從 400 漲到 600 美元。AI 資料中心搶的是 HBM，排擠掉美光、三星、SK 海力士的 DRAM 與 NAND 產能，再加上反托拉斯集體訴訟與三到五年的建廠週期，說明這波漲價從何而來。</p>
+        </article>
+    <h2 class="month-head" id="m2026-08">2026 年 8 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-08-26">26 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="Uber%E5%90%8C%E4%B8%80%E8%B6%9F%E8%BB%8A%E4%B8%8D%E5%90%8C%E5%83%B9-%E5%89%8D%E7%BD%AE%E5%AE%9A%E5%83%B9%E9%BB%91%E7%AE%B1-%E6%BC%94%E7%AE%97%E6%B3%95%E5%B7%AE%E5%88%A5%E5%AE%9A%E5%83%B9%E8%88%87%E5%8F%B8%E6%A9%9F%E6%8A%BD%E6%88%90%E7%8E%87.html" target="_blank" rel="noopener noreferrer">Uber同一趟車不同價-前置定價黑箱-演算法差別定價與司機抽成率</a></h3>
+            <p>Uber 改採前置定價後，同一間辦公室叫同一趟車出現 20.6% 價差。從費率表退場、車資五年漲 83%，到一趟 70.52 美元行程司機只拿 27.31 美元的收據，說明演算法定價與抽成率爭議。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-08-16">16 日</time><span class="topic" data-topic="軟體系統">軟體系統</span><span class="updated"></span></div>
+            <h3><a href="SIMD%E6%98%AF%E4%BB%80%E9%BA%BC-%E7%94%A8%E9%87%8D%E5%8A%9B%E6%A8%A1%E6%93%AC%E7%90%86%E8%A7%A3%E5%90%91%E9%87%8F%E6%9A%AB%E5%AD%98%E5%99%A8-%E9%80%9A%E9%81%93%E8%88%87AoS-SoA%E8%A8%98%E6%86%B6%E9%AB%94%E5%B8%83%E5%B1%80.html" target="_blank" rel="noopener noreferrer">SIMD是什麼-用重力模擬理解向量暫存器-通道與AoS-SoA記憶體布局</a></h3>
+            <p>單指令多資料（SIMD）不靠額外執行緒也能加速運算。以 O(N²) 重力模擬為例，說明向量暫存器的通道切分與指令後綴，並比較結構陣列改為陣列結構後，快取行效率從 16.7% 到 100% 的差距。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-08-13">13 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="CLAUDE.md%E6%80%8E%E9%BA%BC%E5%AF%AB-12%E6%A2%9D%E8%AE%93AI%E7%B7%A8%E7%A2%BC%E4%BB%A3%E7%90%86%E5%B0%91%E7%8A%AF%E9%8C%AF%E7%9A%84%E8%A6%8F%E5%89%87.html" target="_blank" rel="noopener noreferrer">CLAUDE.md怎麼寫-12條讓AI編碼代理少犯錯的規則</a></h3>
+            <p>CLAUDE.md 會被載入每一輪對話，每一行都要付出上下文成本。從 500 行預算談起，整理自我改進迴圈、測試迴圈、嚴格型別、套件門檻、命名與結構、親手操作與截圖檢查、延遲上限、錯誤處理到架構查詢表共 12 條規則，並說明哪些流程該留給技能。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-08-06">6 日</time><span class="topic" data-topic="生活健康">生活健康</span><span class="updated"></span></div>
+            <h3><a href="%E6%97%A5%E6%9C%AC%E4%B8%8A%E7%B6%B2%E5%8D%A1%E6%80%8E%E9%BA%BC%E9%81%B8-POVO-KDDI-SoftBank%E5%8E%9F%E7%94%9F%E7%B7%9A%E8%B7%AF%E6%AF%94%E8%BC%83%E8%88%87%E6%89%8B%E6%A9%9F%E9%A0%BB%E6%AE%B5%E9%99%B7%E9%98%B1.html" target="_blank" rel="noopener noreferrer">日本上網卡怎麼選-POVO-KDDI-SoftBank原生線路比較與手機頻段陷阱</a></h3>
+            <p>日本旅遊上網卡完整比較：先認識 au、SoftBank、docomo、樂天四家電信與原生卡、漫遊的差別，再看 POVO、KDDI 原生吃到飽、SoftBank 總量型的排名理由，並用車道比喻說明手機頻段為何讓同一張卡在不同人手上網速天差地遠。</p>
+        </article>
+    <h2 class="month-head" id="m2026-07">2026 年 7 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-23">23 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="%E7%82%BA%E4%BB%80%E9%BA%BCAI%E9%9B%A2%E4%B8%8D%E9%96%8B%E5%8A%A0%E9%80%9F%E5%8D%A1-%E8%BC%9D%E9%81%94%E7%9A%84%E7%9C%9F%E6%AD%A3%E8%AD%B7%E5%9F%8E%E6%B2%B3%E4%B8%8D%E6%98%AF%E6%99%B6%E7%89%87%E8%80%8C%E6%98%AF%E6%99%82%E9%96%93.html" target="_blank" rel="noopener noreferrer">為什麼AI離不開加速卡-輝達的真正護城河不是晶片而是時間</a></h3>
+            <p>從普通電腦為何跑 AI 極慢談起，揭開瓶頸是記憶體頻寬而非 CPU 算力，循序走過 HBM、參數重用、CUDA 核心與 NVLink，並比較 AMD MI355X、華為昇騰與 Google TPU，點出輝達最深的護城河是二十年累積的軟體生態與時間。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-16">16 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="DiffusionGemma-%E6%96%87%E5%AD%97%E6%93%B4%E6%95%A3%E7%94%9F%E6%88%90%E5%8E%9F%E7%90%86%E8%88%87%E8%87%AA%E8%BF%B4%E6%AD%B8%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%A0%B9%E6%9C%AC%E5%B7%AE%E7%95%B0.html" target="_blank" rel="noopener noreferrer">DiffusionGemma-文字擴散生成原理與自迴歸模型的根本差異</a></h3>
+            <p>拆解 Google DeepMind 的 DiffusionGemma：以離散擴散取代逐字生成，一次平行產出 256 個詞元。從記憶體受限翻轉為運算受限、均勻狀態擴散對比遮罩擴散、雙向注意力到去噪步數取捨，並以 D3PM、LLaDA 論文佐證，對照 H100 實測表現。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-16">16 日</time><span class="topic" data-topic="生活健康">生活健康</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%80%E9%9B%86%E6%97%A5%E6%9C%AC%E5%8B%95%E7%95%AB%E5%A6%82%E4%BD%95%E8%AA%95%E7%94%9F-%E5%BE%9E%E4%BC%81%E5%8A%83%E5%88%B0%E6%92%AD%E5%87%BA%E7%9A%84%E5%AE%8C%E6%95%B4%E8%A3%BD%E4%BD%9C%E6%B5%81%E7%A8%8B.html" target="_blank" rel="noopener noreferrer">一集日本動畫如何誕生-從企劃到播出的完整製作流程</a></h3>
+            <p>拆解一集 24 分鐘日本動畫的完整製作流程：從企劃、製作委員會、分鏡、原畫到中割、上色、攝影與配音，說明為何一集要耗時近一年、動用上百位從業人員，並比較網飛獨播、季度番與長壽周更番三種製作模式的差異。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-14">14 日</time><span class="topic" data-topic="軟體系統">軟體系統</span><span class="updated"></span></div>
+            <h3><a href="React-Native-Expo%E5%85%A8%E7%AB%AF%E5%AF%A6%E6%88%B0-Clerk%E8%AA%8D%E8%AD%89-Neon%E8%B3%87%E6%96%99%E5%BA%AB-%E6%89%93%E9%80%A0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E8%B3%BC%E7%89%A9%E6%B8%85%E5%96%AEApp.html" target="_blank" rel="noopener noreferrer">React Native + Expo 全端實戰：Clerk 認證、Neon 資料庫，打造跨平台購物清單 App</a></h3>
+            <p>以 Expo 與 React Native 從零打造跨平台購物清單 App：涵蓋 Expo Router 檔案路由、NativeWind 樣式、Clerk 社群登入、Neon Postgres 搭配 Drizzle ORM、Zustand 樂觀更新、Sentry 回饋按鈕，以及 EAS 建置上架與每一層的驗證方式。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-05">5 日</time><span class="topic" data-topic="科學工程">科學工程</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%96%E7%95%8C%E7%9B%83%E8%B3%AD%E7%90%83%E6%95%B8%E5%AD%B8-%E8%B3%A0%E7%8E%87-%E6%8A%BD%E6%B0%B4-%E5%A5%97%E5%88%A9%E8%88%87%E5%81%87%E7%90%83%E5%85%A8%E8%A7%A3%E8%AE%80.html" target="_blank" rel="noopener noreferrer">世界盃賭球數學：賠率、抽水、套利與假球全解讀</a></h3>
+            <p>從Polymarket使用者賭西班牙勝維德角慘賠百萬美元談起，說明賭球賠率如何訂定、抽水機制如何穩賺不賠、跨平台套利為何近乎不可能，以及假球對賠率系統的危害。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-07-02">2 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="%E7%94%9F%E6%88%90%E5%BC%8FAI%E8%BC%94%E5%8A%A9%E7%A0%94%E7%A9%B6%E8%A8%88%E5%8A%83%E8%88%87%E8%AB%96%E6%96%87%E5%AF%AB%E4%BD%9C.html" target="_blank" rel="noopener noreferrer">生成式AI輔助研究計劃與論文寫作：心態、技巧與學術倫理</a></h3>
+            <p>一場關於運用生成式AI輔助撰寫研究計劃與論文的演講整理：主張AI是當前最重要的研究工具，應努力用、帶學生一起用，人始終主導並查證所有生成內容。涵蓋幻覺、破壞性創新、NotebookLM與Agentic AI、揭露與致謝寫法，以及虛假文獻、代寫勒索與AI審稿等學術倫理議題。</p>
+        </article>
+    <h2 class="month-head" id="m2026-06">2026 年 6 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-29">29 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated">2026/07/02 更新</span></div>
+            <h3><a href="%E5%A4%A9%E7%B7%9A%E5%9F%BA%E7%A4%8E%E5%AE%8C%E6%95%B4%E5%B0%8E%E8%AB%96-%E6%94%B6%E7%99%BC%E6%A9%9F%E6%9E%B6%E6%A7%8B-%E8%AA%BF%E8%AE%8A%E7%B7%A8%E7%A2%BC%E5%88%B0%E9%9B%BB%E7%A3%81%E8%BC%BB%E5%B0%84%E5%8E%9F%E7%90%86.html" target="_blank" rel="noopener noreferrer">天線基礎完整導論：收發機架構、調變編碼到電磁輻射原理</a></h3>
+            <p>從收發機系統的視角理解天線：涵蓋基頻編碼（FEC）與 ASK／PSK／QAM 調變、LO×混頻×濾波三人組、PA／LNA 與雜訊指數、反射散射繞射的波長判準與多路徑衰落，並深入電荷簡諧運動與自振頻率、偶極輻射機制與近遠場分界。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-29">29 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="Hermes-AI%E4%BB%A3%E7%90%86%E6%9E%B6%E6%A7%8B%E5%85%A8%E8%A6%BD-%E4%BB%A3%E7%90%86%E8%BF%B4%E5%9C%88-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%A3%93%E7%B8%AE-%E9%96%98%E9%81%93%E8%88%87%E8%A8%98%E6%86%B6%E7%B3%BB%E7%B5%B1.html" target="_blank" rel="noopener noreferrer">Hermes AI 代理架構全覽：代理迴圈、上下文壓縮、閘道與記憶系統如何運作</a></h3>
+            <p>從高層次視角看懂 Hermes 這套 AI 代理的設計：使用者送訊息到回應的代理迴圈、由 soul.md 與 memory.md 組成的上下文、字元數除以四的上下文壓縮估算、串接 Telegram 與 Slack 的閘道，以及 SQLite 全文逐字稿、外部記憶與每分鐘執行的排程工作。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-27">27 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="AI%E5%90%83%E6%8E%89%E4%BD%A0%E7%9A%84%E8%A8%98%E6%86%B6%E9%AB%94-DDR5%E6%BC%B2%E4%B8%89%E5%80%8D-%E8%A8%98%E6%86%B6%E9%AB%94%E7%BC%BA%E8%B2%A8%E5%A6%82%E4%BD%95%E8%BD%89%E5%AB%81%E6%89%8B%E6%A9%9F%E9%9B%BB%E8%85%A6%E8%88%87%E9%81%8A%E6%88%B2%E6%A9%9F.html" target="_blank" rel="noopener noreferrer">AI 吃掉你的記憶體：DDR5 一年漲三倍，記憶體缺貨如何轉嫁到你的手機、電腦與遊戲機</a></h3>
+            <p>DDR5 一年漲約三倍，連蘋果、Xbox、PS5 都在同一週同步調漲。從 OpenAI Stargate 月需 90 萬片晶圓、HBM「以一換三」的排擠效應、三大廠連 DDR5 都比 HBM 賺的獲利反轉，到三星 P4L 等新廠進度與紓緩時點，說明這場 AI 帶動的記憶體缺貨為何要到 2027 至 2028 年才見底。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-25">25 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="%E4%B8%AD%E5%9C%8B%E5%9F%8E%E6%8A%95%E5%82%B5%E7%99%BD%E8%A9%B1%E5%85%A8%E8%A7%A3-%E9%9A%B1%E6%80%A7%E5%82%B5%E5%8B%99%E6%80%8E%E9%BA%BC%E4%BE%86%E6%80%8E%E9%BA%BC%E7%88%86%E6%80%8E%E9%BA%BC%E6%95%91.html" target="_blank" rel="noopener noreferrer">中國城投債白話全解：隱性債務從哪來、怎麼爆、現在怎麼救</a></h3>
+            <p>地方政府靠城投公司當白手套帳外借錢，滾出巨額隱性債務。從1994分稅制、2008四萬億，到43、27、35號文與2024年12萬億「6+4+2」化債組合拳，並盤點化債對地方、債市與基建的未來影響。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-22">22 日</time><span class="topic" data-topic="晶片硬體">晶片硬體</span><span class="updated"></span></div>
+            <h3><a href="Apple-M1%E6%99%B6%E7%89%87%E8%A3%B8%E6%99%B6%E8%A7%A3%E6%A7%8B-160%E5%84%84%E9%9B%BB%E6%99%B6%E9%AB%94%E7%9A%84SoC%E5%B8%83%E5%B1%80%E5%85%A8%E5%9C%96.html" target="_blank" rel="noopener noreferrer">Apple M1 晶片裸晶解構：160 億電晶體的 SoC 布局全圖</a></h3>
+            <p>從 Fritzchens Fritz 的高解析裸晶照出發，逐區標記 Apple M1 的功能版圖：台積電 N5 製程、160 億顆電晶體、128 位元記憶體介面、Thunderbolt 與 PCIe 共用的 SerDes、ANS 儲存控制器，以及 GPU、CPU 與神經網路引擎的配置。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-19">19 日</time><span class="topic" data-topic="職涯思考">職涯思考</span><span class="updated"></span></div>
+            <h3><a href="%E4%BA%94%E5%80%8B%E6%AD%A3%E5%9C%A8%E6%82%84%E6%82%84%E6%8B%96%E5%9E%AE%E4%BD%A0%E8%81%B7%E6%B6%AF%E7%9A%84%E9%9A%B1%E5%BD%A2%E7%BF%92%E6%85%A3-%E5%8D%87%E9%81%B7%E5%85%B6%E5%AF%A6%E6%98%AF%E5%88%A5%E4%BA%BA%E6%80%8E%E9%BA%BC%E7%9C%8B%E4%BD%A0%E6%B1%BA%E5%AE%9A%E7%9A%84.html" target="_blank" rel="noopener noreferrer">五個正在悄悄拖垮你職涯的隱形習慣：升遷其實是別人怎麼看你決定的</a></h3>
+            <p>升遷不只看你多努力，更看別人怎麼看你。拆解五個拖垮職涯的隱形習慣：道歉式開場、句尾自我削弱、氣泡音、開會沉默、隱形貢獻，並附 PREP 框架與臺灣口語修正範例。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-17">17 日</time><span class="topic" data-topic="科學工程">科學工程</span><span class="updated"></span></div>
+            <h3><a href="%E6%B5%B7%E6%B4%8B%E5%86%B7%E6%96%91%E4%B9%8B%E8%AC%8E-AMOC%E5%A4%A7%E8%A5%BF%E6%B4%8B%E7%BF%BB%E8%BD%89%E7%92%B0%E6%B5%81%E7%82%BA%E4%BD%95%E5%8F%AF%E8%83%BD%E5%B4%A9%E6%BD%B0.html" target="_blank" rel="noopener noreferrer">海洋冷斑之謎：AMOC 大西洋翻轉環流為何可能崩潰</a></h3>
+            <p>北大西洋有一塊逆勢變冷的海域，科學家稱為「冷斑」。從博斯普魯斯海峽的鹽度洋流、格陵蘭冰芯到 AMOC 觀測陣列，追溯七個關鍵發現，理解這條跨赤道輸送熱量的環流為何可能因融冰而走向崩潰臨界點。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-16">16 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="%E6%9C%AC%E5%9C%B0%E9%81%8B%E8%A1%8C%E5%A4%A7%E5%9E%8B%E8%AA%9E%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E4%BA%94%E5%A4%A7%E5%B7%A5%E5%85%B7-llama-cpp-Ollama-LM-Studio-vLLM-MLX.html" target="_blank" rel="noopener noreferrer">本地運行大型語言模型的五大工具：llama.cpp、Ollama、LM Studio、vLLM／SGLang 與 MLX-LM</a></h3>
+            <p>比較五款在本地端運行大型語言模型的工具：llama.cpp、Ollama、LM Studio、vLLM／SGLang 與 MLX-LM，說明各自的適用情境、技術原理與硬體需求，協助挑選最適合的本地推論方案。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-13">13 日</time><span class="topic" data-topic="產業財經">產業財經</span><span class="updated"></span></div>
+            <h3><a href="SpaceX%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%A4%A7IPO%E6%8B%9B%E8%82%A1%E6%9B%B8%E8%A7%A3%E5%AF%86-%E6%98%9F%E9%8F%88AI%E8%88%87%E9%A6%AC%E6%96%AF%E5%85%8B%E6%8E%A7%E5%88%B6%E6%AC%8A%E5%B8%83%E5%B1%80.html" target="_blank" rel="noopener noreferrer">SpaceX 史上最大 IPO 招股書解密：1.77 兆估值、星鏈、xAI 與馬斯克控制權布局</a></h3>
+            <p>SpaceX 以代號 SPCX 完成美股史上最大 IPO，估值約 1.77 兆美元。從招股書拆解太空、星鏈與 xAI 三大業務、200 億美元過橋貸款與 Twitter 債務繼承鏈，以及馬斯克用 B 類股與激勵計劃掌控董事會的控制權布局。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-12">12 日</time><span class="topic" data-topic="AI">AI</span><span class="updated"></span></div>
+            <h3><a href="%E6%9D%8E%E9%A3%9B%E9%A3%9B-%E7%A9%BA%E9%96%93%E6%99%BA%E6%85%A7%E8%88%87%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%8D%81%E5%84%84%E7%BE%8E%E5%85%83%E8%B3%AD%E6%B3%A8.html" target="_blank" rel="noopener noreferrer">李飛飛-空間智慧與世界模型的十億美元賭注</a></h3>
+            <p>李飛飛創辦世界實驗室，押注空間智慧（Spatial Intelligence）與大型世界模型。文章拆解世界模型的三種分類——渲染器、規劃器與模擬器，並談機器人、物理智慧與 AI 教育的未來。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-09">9 日</time><span class="topic" data-topic="晶片硬體">晶片硬體</span><span class="updated"></span></div>
+            <h3><a href="IP-KVM%E7%B5%82%E6%A5%B5%E5%85%A8%E6%99%AF%E6%8C%87%E5%8D%97-%E9%81%A0%E7%AB%AF%E7%A1%AC%E9%AB%94%E6%8E%A7%E5%88%B6%E8%A8%AD%E5%82%99%E6%8C%91%E9%81%B8.html" target="_blank" rel="noopener noreferrer">IP-KVM終極全景指南-遠端硬體控制設備挑選</a></h3>
+            <p>本文全面盤點12款 IP KVM（基於網際網路協定的鍵盤滑鼠顯示器切換器）遠端控制設備。探討獨立於作業系統之外的硬體級控制優勢、資安防禦守則，並對照 PiKVM、JetKVM 等熱門機型的規格與性價比，提供機房線材管理與預算配置的實務建議。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-06-09">9 日</time><span class="topic" data-topic="軟體系統">軟體系統</span><span class="updated"></span></div>
+            <h3><a href="%E8%98%8B%E6%9E%9CWWDC-2026-%E4%BA%BA%E5%B7%A5%E6%99%BA%E6%85%A7%E8%88%87%E7%B3%BB%E7%B5%B1%E9%80%B2%E5%8C%96%E9%87%8D%E9%BB%9E%E6%8E%A2%E8%A8%8E.html" target="_blank" rel="noopener noreferrer">WWDC 2026 核心重點：Siri 人工智慧、系統進化與時代交替</a></h3>
+            <p>蘋果 WWDC 2026 核心重點：涵蓋 Siri 與人工智慧整合、iOS 27 效能最佳化、私有雲端運算及作業系統升級，帶領開發者洞悉生態系最新變革。</p>
+        </article>
+    <h2 class="month-head" id="m2026-05">2026 年 5 月</h2>
+        <article class="row">
+            <div class="meta"><time datetime="2026-05-27">27 日</time><span class="topic" data-topic="軟體系統">軟體系統</span><span class="updated"></span></div>
+            <h3><a href="Docker%E5%AE%B9%E5%99%A8%E6%8A%80%E8%A1%93-%E8%A7%A3%E6%B1%BA%E7%9B%B8%E4%BE%9D%E6%80%A7%E5%9C%B0%E7%8D%84%E8%88%87%E8%99%9B%E6%93%AC%E5%8C%96%E5%B0%8D%E6%AF%94.html" target="_blank" rel="noopener noreferrer">Docker容器技術-解決相依性地獄與虛擬化對比</a></h3>
+            <p>探討 Docker 容器技術如何解決伺服器環境的相依性地獄。文章對比虛擬機器與容器的核心架構差異，解密 Linux 核心機制（Namespaces 與 Cgroups），並說明跨平台運作原理、Open Container Initiative (OCI) 規範與 Podman 安全優勢。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-05-27">27 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated"></span></div>
+            <h3><a href="%E8%97%8D%E7%89%995.1%E5%AE%9A%E5%90%91%E6%8A%80%E8%A1%93%E8%88%87%E5%AF%A6%E9%AB%94%E5%B1%A4%E5%B0%81%E5%8C%85%E9%87%8D%E6%A7%8B%E5%B0%88%E8%AB%96.html" target="_blank" rel="noopener noreferrer">藍牙5.1定向技術與實體層封包重構專論</a></h3>
+            <p>本技術專論闡述藍牙 5.1 到達角（Angle of Arrival, AoA）與出發角相位理論，說明實體層引進定頻擴展訊號重構封包結構之設計，並進行射頻訊號量測驗證。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-05-27">27 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated"></span></div>
+            <h3><a href="%E8%97%8D%E7%89%99%E4%BF%A1%E6%A8%99-%E6%8A%80%E8%A1%93%E5%85%A8%E8%B2%8C%E8%88%87%E5%AF%A6%E5%8B%99%E6%87%89%E7%94%A8.html" target="_blank" rel="noopener noreferrer">藍牙信標技術全貌與實務應用</a></h3>
+            <p>探討藍牙信標技術，涵蓋 BLE（Bluetooth Low Energy）底層協定、硬體與封包結構。結合距離模擬，說明微定位於零售及資產追蹤的實務應用。</p>
+        </article>
+    
+        <article class="row">
+            <div class="meta"><time datetime="2026-05-23">23 日</time><span class="topic" data-topic="射頻通訊">射頻通訊</span><span class="updated"></span></div>
+            <h3><a href="5G%E8%A1%8C%E9%8A%B7%E8%A9%B1%E8%A1%93%E8%88%87%E7%89%A9%E7%90%86%E9%99%90%E5%88%B6-NSA%E9%9D%9E%E7%8D%A8%E7%AB%8B%E7%B5%84%E7%B6%B2%E8%88%87%E5%9F%BA%E5%9C%B0%E5%8F%B0%E7%9C%9F%E7%9B%B8.html" target="_blank" rel="noopener noreferrer">5G行銷話術與物理限制：打破基地台迷思與NSA非獨立組網真相</a></h3>
+            <p>從電磁波物理限制與 NSA (Non-Standalone) 架構揭開 5G 基地台布建與行銷話術。檢視毫米波衰減、自駕車邊緣運算與手機耗電真相，回歸真實通訊科學。</p>
+        </article>
+    </main>
+        
+        <div id="scroll-sentinel" aria-hidden="true"></div>
+
+        <footer>
+            <a href="rss.xml">RSS</a>
+            <span>Generated by <a href="https://wellstsai.com/">wellstsai.com</a></span>
+        </footer>
+    </div>
+
+    
+    <template id="card-template">
+        <article class="row">
+            <div class="meta"><time datetime="{{date}}">{{label}}</time><span class="topic" data-topic="{{topic}}">{{topic}}</span><span class="updated">{{updated}}</span></div>
+            <h3><a href="{{href}}" target="_blank" rel="noopener noreferrer">{{title}}</a></h3>
+            <p>{{description}}</p>
+        </article>
+    </template>
+    <script id="card-renderer">
+        // 產生列表與圖表的 HTML。部署腳本會在 Node 執行同一段程式，不可使用 DOM。
+        const escapeText = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+        // posts.json 的 topic 只能使用這裡的名稱；顏色在樣式表的 [data-topic]
+        const TOPICS = ['射頻通訊', '晶片硬體', '軟體系統', 'AI', '網路資安', '產業財經', '科學工程', '生活健康', '職涯思考'];
+
+        // 台灣日期 YYYY-MM-DD；日期無效時回傳空字串
+        function dateOf(post, field = 'created') {
+            const time = Date.parse(post[field]);
+            return Number.isNaN(time) ? '' : new Date(time + 8 * 3600 * 1000).toISOString().slice(0, 10);
+        }
+
+        // 全站最後更新日期，取所有文章中最新的一天
+        function lastUpdated(posts) {
+            const latest = posts.map((post) => dateOf(post, 'updated')).sort().pop();
+            return latest ? `最後更新 ${latest.replaceAll('-', '/')}` : '';
+        }
+
+        const monthOf = (post) => dateOf(post).slice(0, 7);
+        const monthName = (month) => `${month.slice(0, 4)} 年 ${Number(month.slice(5, 7))} 月`;
+
+        // grouped：依月份分組並加標題；否則（搜尋結果）每列顯示完整日期
+        function renderRows(template, posts, grouped, previous) {
+            let month = previous ? monthOf(previous) : null;
+            return posts.map((post) => {
+                const date = dateOf(post);
+                let heading = '';
+                if (grouped && date && monthOf(post) !== month) heading = `<h2 class="month-head" id="m${monthOf(post)}">${monthName(date)}</h2>`;
+                if (!grouped && month === null) heading = '<h2 class="month-head">搜尋結果</h2>';
+                month = monthOf(post);
+                const values = {
+                    href: encodeURIComponent(post.file),
+                    title: post.title,
+                    description: post.description,
+                    date,
+                    topic: post.topic,
+                    // 發布當天之後才修改過的文章，另外標出更新日期
+                    updated: dateOf(post, 'updated') > date ? `${dateOf(post, 'updated').replaceAll('-', '/')} 更新` : '',
+                    label: grouped ? date && `${Number(date.slice(8))} 日` : date.replaceAll('-', '/'),
+                };
+                return heading + template.replace(/\{\{(\w+)\}\}/g, (_, key) => escapeText(values[key]));
+            }).join('');
+        }
+
+        // 主題列：依 TOPICS 的順序排成約兩排，寬度與篇數成比例；沒有文章的主題不顯示
+        function renderBands(posts) {
+            return TOPICS.map((topic) => {
+                const count = posts.filter((post) => post.topic === topic).length;
+                return count && `<button type="button" class="band" data-topic="${topic}" data-count="${count}" aria-pressed="false" style="--n:${count};--w:${(count / posts.length * 190).toFixed(1)}%">` +
+                    `<span class="name">${topic}</span><span class="count">${count}</span></button>`;
+            }).filter(Boolean).join('');
+        }
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const BATCH_SIZE = 40; // 每批插入的文章數，與 scripts/prerender-index.js 的 COUNT 相同
+            const postList = document.getElementById('post-list');
+            const searchInput = document.getElementById('search-input');
+            const searchClear = document.getElementById('search-clear');
+            const sentinel = document.getElementById('scroll-sentinel');
+            const resultCount = document.getElementById('result-count');
+            const statusRetry = document.getElementById('status-retry');
+            const statusReset = document.getElementById('status-reset');
+            const bands = document.getElementById('bands');
+            const cardTemplate = document.getElementById('card-template').innerHTML;
+
+            let allPosts = null; // 已排序的全部文章；posts.json 下載後才有值
+            let baseList = null; // 全部文章或搜尋結果，尚未套用主題篩選
+            let currentList = null; // 套用主題後實際顯示的清單；null 表示畫面仍是部署時預先產生的內容
+            let grouped = true; // 全部文章依月份分組；搜尋結果不分組
+            let activeTopic = null; // 選取的主題
+            let listPending = false; // 搜尋正在等文章列表
+            let bodyPending = false; // 搜尋正在等內文結果
+            let renderedCount = Number(postList.dataset.prerendered) || 0;
+            let searchRun = 0; // 每次輸入或清除都遞增，讓還在等待下載的舊查詢失效
+
+            /* ---------- 資料載入 ---------- */
+
+            // 同一時間只下載一次；失敗後清掉紀錄，下次呼叫會重試
+            const once = (load) => {
+                let pending = null;
+                const run = () => {
+                    pending = pending || load().catch((error) => {
+                        pending = null;
+                        throw error;
+                    });
+                    return pending;
+                };
+                run.reset = () => { pending = null; };
+                return run;
+            };
+
+            const fetchOk = async (url, options) => {
+                const response = await fetch(url, options);
+                if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+                return response;
+            };
+
+            let postsCache = 'default';
+            const loadPosts = once(async () => {
+                const posts = (await (await fetchOk('./posts.json', { cache: postsCache })).json())
+                    .filter((post) => post.file !== 'index.html');
+                posts.forEach((post) => {
+                    post._ts = Date.parse(post.created) || 0;
+                    post._text = `${post.title}\n${post.description}`.normalize('NFKC').toLowerCase();
+                });
+                // 建立日期由新到舊，其次標題字母序
+                posts.sort((a, b) => (b._ts - a._ts) || a.title.localeCompare(b.title));
+                allPosts = posts;
+                document.getElementById('last-updated').textContent = lastUpdated(posts);
+                return posts;
+            });
+
+            // 網址帶格式版本，索引格式更新後不會沿用快取中的舊程式
+            const loadSearchCore = (format) => new Promise((resolve, reject) => {
+                if (window.SearchCore && window.SearchCore.FORMAT === format) return resolve();
+                const script = document.createElement('script');
+                script.src = `./search-core.js?v=${format}`;
+                script.onload = () => window.SearchCore.FORMAT === format
+                    ? resolve()
+                    : reject(new Error('搜尋程式與索引格式不符'));
+                script.onerror = () => reject(new Error('search-core.js 載入失敗'));
+                document.head.append(script);
+            });
+
+            let searchIndex = null; // { version, files, shards }
+            const openIndex = async (cache) => {
+                const docs = await (await fetchOk('./search/docs.json', { cache })).json();
+                await loadSearchCore(docs.format);
+                searchIndex = { version: docs.version, files: docs.files, shards: new Map() };
+                return searchIndex;
+            };
+            const loadIndex = once(() => openIndex('default'));
+
+            const getShard = (index, name) => {
+                if (!index.shards.has(name)) {
+                    const pending = (async () => {
+                        const url = `./search/${name}.txt?v=${index.version}`;
+                        let shard = null;
+                        // 剛部署完時快取可能新舊混用，版本不符就略過快取再取一次
+                        for (const cache of ['default', 'reload']) {
+                            shard = SearchCore.parseShard(await (await fetchOk(url, { cache })).text());
+                            if (shard.version === index.version) return shard.entries;
+                        }
+                        throw new Error('搜尋索引版本不一致');
+                    })();
+                    index.shards.set(name, pending);
+                    pending.catch(() => index.shards.delete(name));
+                }
+                return index.shards.get(name);
+            };
+
+            // 回傳內文符合的檔名 Set
+            const searchBody = async (query) => {
+                await loadIndex();
+                const find = async (index) => {
+                    const ids = await SearchCore.search(query, (name) => getShard(index, name));
+                    return new Set([...ids].map((id) => index.files[id]));
+                };
+                try {
+                    return await find(searchIndex);
+                } catch (error) {
+                    // 頁面開著時網站可能已更新，重新取得目錄後再試一次
+                    return find(await openIndex('reload'));
+                }
+            };
+
+            /* ---------- 畫面 ---------- */
+
+            const showMessage = (text) => {
+                const p = document.createElement('p');
+                p.className = 'notice';
+                p.textContent = text;
+                postList.replaceChildren(p);
+            };
+
+            // 狀態列：note 附註目前進度或錯誤，retry 有值時顯示重試
+            let status = { note: '', retry: null };
+            const showStatus = (text, retry = null) => {
+                resultCount.textContent = text;
+                if (!retry && document.activeElement === statusRetry) searchInput.focus(); // 按鈕消失前先移走焦點
+                statusRetry.hidden = !retry;
+                statusRetry.onclick = retry;
+                statusReset.hidden = !activeTopic;
+            };
+
+            const showCount = () => {
+                const total = grouped ? `共 ${baseList.length} 篇文章` : `找到 ${baseList.length} 篇文章`;
+                const topic = activeTopic ? `，其中「${activeTopic}」${currentList.length} 篇` : '';
+                showStatus(total + topic + status.note, status.retry);
+                if (currentList.length > 0) return;
+                if (bodyPending) showMessage('正在搜尋內文…');
+                else if (status.retry) showMessage('標題與描述沒有符合的文章。');
+                else showMessage(activeTopic ? '這個主題沒有符合的文章。' : '找不到符合的文章，換個關鍵字試試。');
+            };
+            const setStatus = (note = '', retry = null) => {
+                status = { note, retry };
+                showCount();
+            };
+
+            // 搜尋時改顯示各主題符合的篇數，沒有符合的主題轉淡
+            const updateBands = () => {
+                if (!bands.firstElementChild) bands.innerHTML = renderBands(allPosts);
+                for (const band of bands.children) {
+                    const { topic, count } = band.dataset;
+                    const shown = grouped ? Number(count) : baseList.filter((post) => post.topic === topic).length;
+                    band.querySelector('.count').textContent = shown;
+                    band.toggleAttribute('data-empty', shown === 0);
+                    band.style.setProperty('--hit', grouped ? 0 : shown / count); // 該主題有多少比例符合
+                }
+                markTopic();
+            };
+
+            const markTopic = () => {
+                bands.classList.toggle('filtering', activeTopic !== null);
+                for (const band of bands.children) band.setAttribute('aria-pressed', band.dataset.topic === activeTopic);
+            };
+
+            const hasMore = () => currentList === null || renderedCount < currentList.length;
+
+            // 重新觀察哨兵會立即回報目前狀態，大螢幕一批填不滿時才會接著補下一批
+            const watchSentinel = () => {
+                sentinelObserver.unobserve(sentinel);
+                if (hasMore()) sentinelObserver.observe(sentinel);
+            };
+
+            const appendBatch = () => {
+                const slice = currentList.slice(renderedCount, renderedCount + BATCH_SIZE);
+                postList.insertAdjacentHTML('beforeend', renderRows(cardTemplate, slice, grouped, currentList[renderedCount - 1]));
+                renderedCount += slice.length;
+                watchSentinel();
+            };
+
+            const inTopic = (posts) => activeTopic ? posts.filter((post) => post.topic === activeTopic) : posts;
+
+            const renderPosts = (posts, isGrouped) => {
+                baseList = posts;
+                grouped = isGrouped;
+                currentList = inTopic(posts);
+                renderedCount = 0;
+                postList.replaceChildren();
+                appendBatch();
+                updateBands();
+            };
+
+            // 接手預先產生的列表；若與 posts.json 的最新文章不一致（剛更新過）就整份重畫
+            const adoptPrerendered = () => {
+                const links = [...postList.querySelectorAll('a')];
+                const same = links.length > 0 && links.every((link, i) =>
+                    allPosts[i] && link.getAttribute('href') === encodeURIComponent(allPosts[i].file));
+                if (!same) {
+                    bands.replaceChildren();
+                    return renderPosts(allPosts, true);
+                }
+                baseList = currentList = allPosts;
+                renderedCount = links.length;
+                watchSentinel();
+            };
+
+            const showAll = async () => {
+                const run = searchRun;
+                try {
+                    await loadPosts();
+                } catch (error) {
+                    console.error('無法讀取文章列表:', error);
+                    if (run !== searchRun) return;
+                    if (currentList === null) clearTopic(); // 畫面仍是未篩選的列表，選取狀態要一致
+                    if (!postList.querySelector('a')) showMessage('無法載入文章列表，請稍後再試。');
+                    showStatus('文章列表載入失敗', showAll);
+                    return;
+                }
+                if (run !== searchRun) return;
+                if (currentList === null && !activeTopic) adoptPrerendered();
+                else renderPosts(allPosts, true);
+                setStatus();
+            };
+
+            const clearTopic = () => {
+                activeTopic = null;
+                markTopic();
+            };
+
+            const selectTopic = (topic) => {
+                activeTopic = topic === activeTopic ? null : topic;
+                markTopic();
+                if (listPending) return; // 文章列表載入後會套用
+                if (baseList === null) return showAll();
+                renderPosts(baseList, grouped);
+                showCount();
+            };
+            statusReset.addEventListener('click', () => {
+                const band = bands.querySelector('[aria-pressed="true"]');
+                selectTopic(null);
+                if (band) band.focus();
+            });
+            bands.addEventListener('click', (event) => {
+                const band = event.target.closest('.band');
+                if (band) selectTopic(band.dataset.topic);
+            });
+
+            const sentinelObserver = new IntersectionObserver((entries) => {
+                if (!entries.some((entry) => entry.isIntersecting)) return;
+                if (currentList !== null) appendBatch();
+                else if (!searchInput.value.trim()) {
+                    sentinelObserver.unobserve(sentinel);
+                    showAll();
+                }
+            }, { rootMargin: '600px 0px' });
+
+            /* ---------- 搜尋 ---------- */
+
+            // 先列出標題與描述符合的文章，內文結果下載後接在後面
+            const runSearch = async (rawValue) => {
+                const run = ++searchRun;
+                const query = rawValue.trim();
+                listPending = bodyPending = false;
+                if (!query) return showAll();
+
+                const retry = () => runSearch(query);
+                listPending = true;
+                showStatus('搜尋中…');
+                try {
+                    await loadPosts();
+                } catch (error) {
+                    console.error('無法讀取文章列表:', error);
+                    if (run !== searchRun) return;
+                    listPending = false;
+                    if (currentList === null) clearTopic();
+                    showStatus('文章列表載入失敗', retry);
+                    return;
+                }
+                if (run !== searchRun) return;
+                listPending = false;
+                bodyPending = true;
+
+                const words = query.normalize('NFKC').toLowerCase().split(/\s+/);
+                const hits = allPosts.filter((post) => words.every((word) => post._text.includes(word)));
+                renderPosts(hits, false);
+                setStatus('，正在搜尋內文…');
+
+                let files;
+                try {
+                    files = await searchBody(query);
+                } catch (error) {
+                    console.error('內文搜尋失敗:', error);
+                    if (run !== searchRun) return;
+                    bodyPending = false;
+                    setStatus('（內文索引載入失敗，僅搜尋標題與描述）', retry);
+                    return;
+                }
+                if (run !== searchRun) return;
+
+                // 列表與索引的文章不一致，代表其中一份是較舊的快取：兩份都更新一次後重查
+                const indexed = new Set(searchIndex.files);
+                const inSync = indexed.size === allPosts.length && allPosts.every((post) => indexed.has(post.file));
+                if (!inSync && postsCache === 'default') {
+                    postsCache = 'reload';
+                    loadPosts.reset();
+                    await openIndex('reload').catch(() => {});
+                    if (run !== searchRun) return;
+                    return runSearch(query);
+                }
+
+                bodyPending = false;
+                const shown = new Set(hits);
+                const more = allPosts.filter((post) => files.has(post.file) && !shown.has(post));
+                if (currentList.length === 0) {
+                    renderPosts(hits.concat(more), false);
+                } else if (more.length > 0) {
+                    baseList = hits.concat(more);
+                    currentList = inTopic(baseList);
+                    watchSentinel();
+                    updateBands();
+                }
+                setStatus();
+            };
+
+            let searchTimer = null;
+            const onSearchInput = () => {
+                const value = searchInput.value;
+                searchClear.hidden = value.length === 0;
+                clearTimeout(searchTimer);
+                searchRun++; // 內容已改變，等待中的舊查詢不得再更新畫面
+                searchTimer = setTimeout(() => runSearch(value), 200);
+            };
+
+            searchInput.addEventListener('input', (event) => {
+                if (!event.isComposing) onSearchInput(); // 注音、拼音組字中不搜尋
+            });
+            searchInput.addEventListener('compositionend', onSearchInput);
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                searchClear.hidden = true;
+                clearTimeout(searchTimer);
+                runSearch('');
+                searchInput.focus();
+            });
+            // 聚焦搜尋框時先準備文章列表與索引目錄（約 90 KB），內文分片等到查詢才下載
+            searchInput.addEventListener('focus', () => {
+                loadPosts().catch(() => {});
+                loadIndex().catch(() => {});
+            }, { once: true });
+
+            /* ---------- 啟動 ---------- */
+
+            if (searchInput.value.trim()) onSearchInput(); // 重新整理或返回時，瀏覽器可能保留查詢字串
+            else if (renderedCount > 0) watchSentinel();
+            else showAll(); // 未經部署處理的原始檔：直接載入列表
+        });
+    </script>
+
+
+
