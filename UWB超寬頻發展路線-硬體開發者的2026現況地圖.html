@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="超寬頻（UWB）從火花隙發報機到 IEEE 802.15.4ab 的發展年表，以及硬體開發會用到的 HRP 收發器架構、雙向測距時脈誤差、各地可用通道與 2026 年 UWB 晶片供應商。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UWB超寬頻發展路線-硬體開發者的2026現況地圖">
+    <meta name="twitter:description" content="超寬頻（UWB）從火花隙發報機到 IEEE 802.15.4ab 的發展年表，以及硬體開發會用到的 HRP 收發器架構、雙向測距時脈誤差、各地可用通道與 2026 年 UWB 晶片供應商。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="UWB超寬頻發展路線-硬體開發者的2026現況地圖">
+    <meta property="og:description" content="超寬頻（UWB）從火花隙發報機到 IEEE 802.15.4ab 的發展年表，以及硬體開發會用到的 HRP 收發器架構、雙向測距時脈誤差、各地可用通道與 2026 年 UWB 晶片供應商。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="2026-12-17T20:12:11+08:00">
+    <meta property="article:modified_time" content="2026-12-17T20:12:11+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"UWB超寬頻發展路線-硬體開發者的2026現況地圖","description":"超寬頻（UWB）從火花隙發報機到 IEEE 802.15.4ab 的發展年表，以及硬體開發會用到的 HRP 收發器架構、雙向測距時脈誤差、各地可用通道與 2026 年 UWB 晶片供應商。","image":"https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.png","datePublished":"2026-12-17T20:12:11+08:00","dateModified":"2026-12-17T20:12:11+08:00","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/UWB%E8%B6%85%E5%AF%AC%E9%A0%BB%E7%99%BC%E5%B1%95%E8%B7%AF%E7%B7%9A-%E7%A1%AC%E9%AB%94%E9%96%8B%E7%99%BC%E8%80%85%E7%9A%842026%E7%8F%BE%E6%B3%81%E5%9C%B0%E5%9C%96.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UWB超寬頻發展路線-硬體開發者的2026現況地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+  <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.m-0{margin:0}.my-5{margin-bottom:1.25rem;margin-top:1.25rem}.mb-0{margin-bottom:0}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.resize{resize:both}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-6{gap:1.5rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.border-t{border-top-width:1px}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-\[\#0F1A26\]{--tw-bg-opacity:1;background-color:rgb(15 26 38/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-12{padding-bottom:3rem;padding-top:3rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[color\:var\(--ink2\)\]{color:var(--ink2)}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:p-6{padding:1.5rem}.md\:p-7{padding:1.75rem}.md\:p-9{padding:2.25rem}}</style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root{
+      --bench:#E6EAEE; --sheet:#F6F8F9; --ink:#0E1621; --ink2:#46515F; --ink3:#6B7684;
+      --rule:#C3CBD3; --rule2:#D7DDE3;
+      --trace:#3A2BC4; --trace-soft:#E4E1FA;
+      --ch5:#0A7A9E; --ch5-soft:#D7EEF5;
+      --ok:#22774C; --ok-soft:#DCEFE4; --part:#A8670C; --part-soft:#F6E9D3; --bad:#B8322F; --bad-soft:#F6DCDA;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bench);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.85;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background-image:linear-gradient(var(--rule2) 1px,transparent 1px),linear-gradient(90deg,var(--rule2) 1px,transparent 1px);
+      background-size:48px 48px;opacity:.45}
+    .disp{font-family:"Bricolage Grotesque","Noto Sans TC",sans-serif;font-optical-sizing:auto}
+    .num{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+    .prose-col{max-width:none}
+    a{color:var(--trace);text-underline-offset:3px}
+    h2.sec{font-family:"Bricolage Grotesque","Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.2;letter-spacing:-.01em;margin:0 0 .4em}
+    h3.sub{font-weight:700;font-size:1.2rem;margin:1.8em 0 .5em}
+    .lede{color:var(--ink2);font-size:1.06rem}
+    main .prose-col p,main .qa p{margin:0 0 1em}
+    main .prose-col .katex-display{margin:.6em 0 1.2em}
+    section.block{padding:88px 0 24px;scroll-margin-top:20px}
+    .tapno{display:inline-flex;align-items:center;gap:10px;color:var(--ink3);font-size:.88rem;margin-bottom:10px}
+    .tapno i{display:inline-block;width:3px;background:var(--trace);border-radius:2px}
+
+    /* panels: three deliberate tiers, not one card style */
+    .sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:14px}
+    .inset{background:#fff;border:1px solid var(--rule2);border-radius:8px}
+    .scope{background:#0F1A26;color:#D8E2EC;border-radius:18px;border:1px solid #22313F}
+
+    /* hero */
+    .hero{padding:56px 0 30px}
+    .hero h1{font-family:"Bricolage Grotesque","Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(2.3rem,6.4vw,4.6rem);line-height:1.04;letter-spacing:-.02em;margin:0}
+    .hero h1 .lat{display:block;font-size:.5em;font-weight:600;color:var(--ink2);letter-spacing:0;margin-top:.35em}
+    #pulseCanvas{width:100%;height:260px;display:block}
+    .bwbtn{border:1px solid #33475A;color:#B8C6D3;border-radius:999px;padding:4px 12px;font-size:.85rem;background:transparent;cursor:pointer}
+    .bwbtn[aria-pressed="true"]{background:#E9ECFF;color:#1B1460;border-color:#E9ECFF}
+    .readout{border-top:1px solid #22313F}
+    .readout div{padding:12px 16px}
+    .readout .v{font-size:1.45rem;color:#fff}
+    .readout .k{font-size:.8rem;color:#8EA0B2}
+
+    /* summary */
+    .keypts li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--rule2)}
+    .keypts li:first-child{border-top:0}
+    .keypts b.dot{width:10px;height:10px;border-radius:50%;background:var(--trace);margin-top:11px}
+
+    /* timeline */
+    .tl{position:relative;padding-left:0}
+    .tl-row{display:grid;grid-template-columns:96px 1fr;gap:18px;position:relative}
+    .tl-yr{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;text-align:right;padding-top:12px;color:var(--ink)}
+    .tl-item{border-left:2px solid var(--rule);padding:10px 0 16px 22px;position:relative}
+    .tl-item::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink3)}
+    .tl-item.now::before{border-color:var(--trace);background:var(--trace)}
+    .tl-item h4{font-weight:700;margin:0 0 2px;font-size:1.05rem}
+    .tl-item p{margin:0;color:var(--ink2);font-size:.98rem}
+    .chipf{border:1px solid var(--rule);background:var(--sheet);border-radius:999px;padding:5px 14px;font-size:.9rem;cursor:pointer;color:var(--ink2)}
+    .chipf[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .era{font-size:.82rem;color:var(--ink3);margin:28px 0 6px 114px}
+
+    /* block diagram */
+    .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+    .blk{flex:1 1 120px;min-width:118px;padding:12px 12px 10px;border:1px solid var(--rule);background:#fff;position:relative;font-size:.9rem}
+    .blk+.blk{border-left:0}
+    .blk b{display:block;font-size:.98rem}
+    .blk span{color:var(--ink3);font-size:.82rem;line-height:1.5;display:block;margin-top:3px}
+    .blk.hl{background:var(--trace-soft)}
+    .blk:first-child{border-radius:10px 0 0 10px}.blk:last-child{border-radius:0 10px 10px 0}
+    @media (max-width:760px){.blk{flex-basis:46%}.blk+.blk{border-left:1px solid var(--rule)}.blk,.blk:first-child,.blk:last-child{border-radius:6px;margin:3px}}
+
+    /* tables */
+    table.dt{width:100%;border-collapse:collapse;font-size:.93rem}
+    table.dt th{text-align:left;font-weight:700;padding:10px 12px;border-bottom:2px solid var(--ink);white-space:nowrap}
+    table.dt td{padding:10px 12px;border-bottom:1px solid var(--rule2);vertical-align:top}
+    table.dt tbody tr:hover{background:#EEF1F7}
+    .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+    /* sliders */
+    input[type=range]{width:100%;accent-color:var(--trace)}
+    .ctl label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--ink2)}
+    .ctl label .num{color:var(--ink)}
+    .bar{height:14px;border-radius:7px;background:var(--rule2);overflow:hidden}
+    .bar i{display:block;height:100%;border-radius:7px;transition:width .25s}
+
+    /* band ruler */
+    .ruler{position:relative;height:auto}
+    .band-row{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;margin:6px 0}
+    .band-row .lbl{font-size:.9rem;font-weight:500;text-align:right}
+    .track{position:relative;height:26px;background:#fff;border:1px solid var(--rule2);border-radius:5px}
+    .seg{position:absolute;top:3px;bottom:3px;border-radius:3px}
+    .seg.solid{background:var(--ink)}
+    .seg.mit{background:repeating-linear-gradient(135deg,var(--ink3) 0 3px,transparent 3px 7px);border:1px solid var(--ink3)}
+    .chbar{position:absolute;top:0;bottom:0;border-radius:3px;opacity:.9}
+    .axis{position:relative;height:20px;margin-left:120px}
+    .axis span{position:absolute;transform:translateX(-50%);font-size:.75rem;color:var(--ink3)}
+    .regbtn{border:1px solid var(--rule);background:#fff;border-radius:8px;padding:6px 12px;font-size:.9rem;cursor:pointer}
+    .regbtn[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .pass{display:inline-block;border-radius:6px;padding:2px 9px;font-size:.85rem;margin:2px}
+    .pass.y{background:var(--ok-soft);color:var(--ok)}.pass.n{background:#ECEEF1;color:#8A939D;text-decoration:line-through}
+    @media (max-width:640px){.band-row{grid-template-columns:70px 1fr}.axis{margin-left:80px}.band-row .lbl{font-size:.8rem}.axis span.odd{display:none}}
+
+    /* suppliers */
+    .sup{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+    .supc{padding:14px 16px;border-radius:10px;background:#fff;border:1px solid var(--rule2);border-top:3px solid var(--ink3)}
+    .supc h4{margin:0;font-weight:700;font-size:1rem}
+    .supc .parts{font-family:"Geist Mono",monospace;font-size:.84rem;color:var(--trace);margin:4px 0 6px;line-height:1.55}
+    .supc p{font-size:.88rem;color:var(--ink2);margin:0;line-height:1.65}
+    .supc .seg-tag{font-size:.75rem;color:var(--ink3)}
+    .supc[data-seg="phone"]{border-top-color:#3A2BC4}.supc[data-seg="auto"]{border-top-color:#B8322F}
+    .supc[data-seg="iot"]{border-top-color:#0A7A9E}.supc[data-seg="cn"]{border-top-color:#A8670C}.supc[data-seg="tw"]{border-top-color:#0E1621}.supc[data-seg="eco"]{border-top-color:#22774C}.supc[data-seg="radar"]{border-top-color:#6B4FA0}.supc[data-seg="hist"]{border-top-color:#8A939D}
+
+    /* scorecard */
+    .topic{border-top:1px solid var(--rule)}
+    .topic summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 4px;align-items:start}
+    .topic summary::-webkit-details-marker{display:none}
+    .topic summary .ttl{font-weight:500}
+    .topic .topic-cat{font-size:.82rem;font-weight:700;border-radius:999px;padding:3px 12px;white-space:nowrap}
+    .topic .topic-cat{background:#E4E7EB;color:#4B5563}
+    .topic .body{padding:0 4px 18px;color:var(--ink2);font-size:.97rem}
+    .topic[open] summary{color:var(--ink)}
+
+    /* Q&A */
+    .qa{border-left:3px solid var(--rule);padding:4px 0 4px 18px;margin:0 0 22px}
+    .qa .who{font-size:.85rem;color:var(--ink3)}
+    .qa .q{font-weight:700;margin:2px 0 6px}
+
+    /* checklist */
+    .chk{counter-reset:c}
+    .chk li{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:16px 0;border-top:1px solid var(--rule2)}
+    .chk li::before{counter-increment:c;content:counter(c);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.5rem;color:var(--trace);line-height:1.3}
+    .chk li b{display:block}
+
+    /* CIR progress rail: the one bold device */
+    #cir{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:10px 8px;background:rgba(246,248,249,.86);backdrop-filter:blur(6px);border:1px solid var(--rule);border-radius:12px}
+    #cir a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink3);font-size:.75rem;height:16px}
+    #cir a .t{opacity:0;transition:opacity .2s;white-space:nowrap}
+    #cir:hover a .t,#cir a.on .t{opacity:1}
+    #cir a i{display:block;height:4px;border-radius:2px;background:var(--rule);transition:background .2s,width .2s}
+    #cir a.on i{background:var(--trace)}
+    #cir a.on{color:var(--ink)}
+    #cir .cap{font-size:.68rem;color:var(--ink3);align-self:center;margin-bottom:2px}
+    @media (max-width:1180px){#cir{display:none}}
+
+    .note{font-size:.88rem;color:var(--ink3)}
+    .src{font-size:.82rem;color:var(--ink3);margin-top:10px}
+    .src a{color:var(--ink3)}
+    :focus-visible{outline:3px solid var(--trace);outline-offset:2px;border-radius:4px}
+    .katex{font-size:1.05em}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+<body>
+
+<nav id="cir" aria-label="章節導覽">
+  <span class="cap">章節</span>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>UWB 超寬頻<br>從火花隙到 802.15.4ab<span class="lat">寫給硬體開發者的 2026 年整理</span></h1>
+    <p class="lede prose-col" style="margin-top:22px">超寬頻（Ultra-Wideband，UWB）的源頭是火花隙發報機那種頻譜極寬的放電，現在則用在手機和車鑰匙的公分級安全測距。高通在 2024 年把 UWB 整合進連網晶片。2026 年，蘋果在 AirTag 換上第二代 UWB 晶片，Qorvo 併入 Skyworks，依 IEEE 802.15.4ab 草案設計的晶片也開始送樣。下面依序是發展年表、收發器架構、測距誤差、各地頻段、晶片供應商，以及開發前要決定的事。</p>
+
+    <div class="scope mt-8 overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
+        <p class="m-0 text-[15px] text-slate-300">同一種脈衝模型下，增加頻寬會縮短脈衝，讓接收端分辨出更小的時間差。</p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="選擇頻寬">
+          <button class="bwbtn" data-bw="2" aria-pressed="false">BLE 2 MHz</button>
+          <button class="bwbtn" data-bw="20" aria-pressed="false">Wi-Fi 20 MHz</button>
+          <button class="bwbtn" data-bw="160" aria-pressed="false">Wi-Fi 160 MHz</button>
+          <button class="bwbtn" data-bw="499.2" aria-pressed="true">UWB 499.2 MHz</button>
+          <button class="bwbtn" data-bw="1331.2" aria-pressed="false">UWB 寬通道 1331.2 MHz</button>
+        </div>
+      </div>
+      <canvas id="pulseCanvas" aria-label="不同頻寬下的脈衝包絡示意圖"></canvas>
+      <div class="readout grid grid-cols-1 sm:grid-cols-3">
+        <div><div class="v num" id="roPw">2.00 ns</div><div class="k">估計脈衝寬度（≈ 1 / B）</div></div>
+        <div><div class="v num" id="roRes">60.1 cm</div><div class="k">路徑長度解析度（≈ c / B）</div></div>
+        <div><div class="v num">29.98 cm</div><div class="k">光在 1 ns 內的傳播距離</div></div>
+      </div>
+    </div>
+    <p class="note mt-3">圖中用理想頻寬畫出 sinc 包絡，BLE 和 Wi-Fi 的實際波形各有不同。路徑長度解析度表示兩條路徑要相差多長，接收器才能分辨沿這兩條路徑傳來的訊號。實際測距時，接收器會估算首達路徑的訊號前緣何時到達，精度可達公分到十公分級。</p>
+  </div>
+</header>
+
+<main>
+<section class="block" id="s-key" data-cir="五個重點">
+  <div class="wrap">
+    <div class="sheet p-6 md:p-9">
+      <h2 class="sec">2026 年的五個重點</h2>
+      <ul class="keypts m-0 p-0 list-none">
+        <li><b class="dot"></b><div>2006 年 IEEE 802.15.3a 任務小組解散後，廠商把開發重心從高速資料傳輸轉向 <strong>802.15.4a/4z 的測距與安全測距</strong>。到了 2026 年，測距仍是 UWB 的主要用途。</div></li>
+        <li><b class="dot"></b><div>消費性 UWB 產品以<strong>手機</strong>為主。出貨量大的產品包括 iPhone、Pixel、Galaxy 和 2026 年的第二代 AirTag。車鑰匙也是成長最快的應用之一。</div></li>
+        <li><b class="dot"></b><div>高通在 2024 年推出的 <strong>FastConnect 7900</strong> 把 Wi-Fi 7、藍牙與 UWB 整合在同一顆晶片上。蘋果持續自行設計獨立的 UWB 晶片。</div></li>
+        <li><b class="dot"></b><div>802.15.4ab 草案的<strong>窄頻輔助多毫秒測距（NBA-MMS）</strong>用窄頻訊號協助 UWB 同步與控制。窄頻訊號可由 BLE 或專用無線電發送，例如 ST64UWB 使用 UNII-3／UNII-5。</div></li>
+        <li><b class="dot"></b><div>銷往多國的產品可優先選用<strong>通道 9</strong>。中國自 2025 年 8 月起只開放 7163–8812 MHz。日本的一般用途頻段不含通道 5，韓國的 6.0–7.2 GHz 限室內使用，另有工作週期限制。通道 5 還會和 Wi-Fi 6E/7 的 6 GHz 頻段重疊。</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="s-time" data-cir="發展年表">
+  <div class="wrap">
+    <div class="tapno"><i style="height:18px"></i>技術沿革</div>
+    <h2 class="sec">UWB 標準與產品年表</h2>
+    <p class="lede prose-col">早期的寬頻脈衝多用在軍事和雷達。2002 年 FCC 開放民用後，廠商開始嘗試用 UWB 高速傳輸資料。2007 年後，開發重心逐漸轉向測距與安全測距。</p>
+    <div class="flex flex-wrap gap-2 my-5" role="group" aria-label="篩選時間軸">
+      <button class="chipf" data-f="all" aria-pressed="true">全部</button>
+      <button class="chipf" data-f="std" aria-pressed="false">標準與法規</button>
+      <button class="chipf" data-f="prod" aria-pressed="false">產品與產業</button>
+    </div>
+    <div class="tl" id="timeline"></div>
+  </div>
+</section>
+
+<section class="block" id="s-hw" data-cir="收發器">
+  <div class="wrap">
+    <div class="tapno"><i style="height:16px"></i>晶片架構</div>
+    <h2 class="sec">HRP 與 LRP 的收發電路</h2>
+    <div class="prose-col">
+      <p>早期的脈衝無線電直接產生沒有載波的基頻脈衝。有些非同調接收器直接在射頻端偵測能量。這兩種做法都可以省去變頻用的射頻本地振盪器。現在手機和車鑰匙用的 IEEE 802.15.4 高脈衝重複頻率（HRP）UWB 晶片幾乎都採同調架構。發射端把脈衝調變到 6.5 GHz 或 8 GHz 的載波上。接收端用鎖相迴路（PLL）產生本地振盪訊號，經過 I/Q 降頻和高速取樣後，累積多個脈衝的訊號，得到通道脈衝響應（CIR）。目前多數晶片用同調接收做公分級測距和 STS 安全檢查。</p>
+      <p>低脈衝重複頻率（LRP）UWB 發送脈衝的間隔較長，單一脈衝的能量較高，適合用非同調接收器偵測能量。這樣可以簡化收發電路，也比較省電。Infineon 收購的 3db Access 就採用 LRP。802.15.4z 加強了 HRP 和 LRP 兩種實體層（PHY）的安全測距功能。手機、FiRa 和 CCC 數位車鑰匙都採用 HRP。</p>
+    </div>
+
+    <h3 class="sub">HRP UWB 接收器如何判定到達時間</h3>
+    <div class="chain" role="list">
+      <div class="blk" role="listitem"><b>寬頻天線</b><span>群延遲要穩定。AoA 需 2–3 支天線</span></div>
+      <div class="blk" role="listitem"><b>濾波器與 LNA</b><span>抑制 Wi-Fi 6E/7 和 5G 的帶外干擾</span></div>
+      <div class="blk" role="listitem"><b>混頻器與 PLL</b><span>通道 5　6489.6 MHz<br>通道 9　7987.2 MHz</span></div>
+      <div class="blk" role="listitem"><b>I/Q 取樣</b><span>ADC 以 499.2 MHz 碼片率為取樣基準</span></div>
+      <div class="blk hl" role="listitem"><b>計算 CIR</b><span>累積前導碼或 STS 的相關值以分辨多徑訊號</span></div>
+      <div class="blk hl" role="listitem"><b>偵測訊號前緣</b><span>找出最先到達的訊號</span></div>
+      <div class="blk" role="listitem"><b>記錄時間戳</b><span>DW1000 每格約 15.65 ps</span></div>
+    </div>
+    <p class="note mt-3">DW1000 的時間戳解析度為 1／（128 × 499.2 MHz），約 15.65 ps。光在 15.65 ps 內走約 4.7 mm。原廠標示的典型測距精度約 10 cm。實際誤差主要來自接收雜訊、首達路徑偵測、天線延遲、時脈和多徑。</p>
+
+    <h3 class="sub">UWB 通道規格與測距參數</h3>
+    <div class="tscroll inset">
+      <table class="dt">
+        <thead><tr><th>規格項目<th>數值或欄位<th>設計考量</thead>
+        <tbody>
+          <tr><td>通道 5 中心頻率／頻寬<td class="num">6489.6 MHz／499.2 MHz<td>通道 5 與 Wi-Fi 6E/7 的 6 GHz 頻段重疊。美國用 5925–7125 MHz，歐盟用 5945–6425 MHz。手機須考慮兩者共存時的干擾</tr>
+          <tr><td>通道 9 中心頻率／頻寬<td class="num">7987.2 MHz／499.2 MHz<td>美、歐、日、韓、中都將通道 9 列入一般用途頻段。FiRa 認證只強制要求支援這個通道</tr>
+          <tr><td>半波長（AoA 天線間距上限）<td class="num">ch5 ≈ 23.1 mm／ch9 ≈ 18.8 mm<td>兩支天線用 PDoA 測角時，間距一般不超過 λ/2，以免在全視角範圍內出現角度模糊。縮小視角或以多條基線判別角度時，可放寬間距</tr>
+          <tr><td>平均 EIRP 上限（FCC 室內與手持）<td class="num">−41.3 dBm/MHz<td>FCC 另訂峰值上限 0 dBm/50 MHz。中國新規的平均上限為 −41 dBm/MHz。發射功率受限，4ab 因此花數毫秒累積訊號能量，讓接收器能測得更遠</tr>
+          <tr><td>1 ns 時間誤差<td class="num">≈ 29.98 cm<td>天線延遲若未校正，每台裝置的測距結果都會有固定偏差</tr>
+          <tr><td>802.15.4z 安全欄位<td class="num">STS<td>接收器用 AES-128 產生的擾碼時間戳序列驗證到達時間。攻擊者很難預測波形來偽造更早的到達時間。實際防護效果取決於接收器的設計</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="s-twr" data-cir="時脈誤差">
+  <div class="wrap">
+    <div class="tapno"><i style="height:14px"></i>雙向測距模擬</div>
+    <h2 class="sec">兩端時脈頻差會造成多少測距誤差</h2>
+    <div class="prose-col">
+      <p>TDoA 定位要求所有基站的時脈同步。雙向測距（TWR）時，兩台裝置各用自己的石英晶體計時。用單邊雙向測距（SS-TWR）且未做頻偏補償時，兩端的頻差會影響訊號飛行時間（ToF）的估算。假設回覆延遲為 1 ms，兩端時脈每差 1 ppm，距離就會差約 15 cm。相差 20 ppm 時，誤差約 3 m。</p>
+      <p>SS-TWR 用往返時間扣掉回覆延遲，再除以二，估算單程飛行時間。式中， \(e_A\)、\(e_B\) 是兩端時脈的相對頻率誤差，\(T_{reply}\) 是回覆延遲。誤差近似式省略了較小的 \(\tau e_A\) 項。</p>
+      $$\hat{\tau}_{SS}=\frac{T_{round}-T_{reply}}{2},\qquad \hat{\tau}_{SS}-\tau\approx\frac{T_{reply}\,(e_A-e_B)}{2}$$
+      <p>雙邊雙向測距（DS-TWR）多交換一則訊息。用下式估算飛行時間時，即使兩端的回覆時間不同，時脈誤差也幾乎能互相抵消。這種算法稱為非對稱 DS-TWR。</p>
+      $$\hat{\tau}_{DS}=\frac{T_{round1}\,T_{round2}-T_{reply1}\,T_{reply2}}{T_{round1}+T_{round2}+T_{reply1}+T_{reply2}}$$
+    </div>
+
+    <div class="sheet p-5 md:p-7 mt-6">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="ctl space-y-4">
+          <div><label for="eA">發起端 A 的頻率誤差 <span class="num" id="eAv">+10 ppm</span></label><input id="eA" type="range" min="-40" max="40" step="1" value="10"></div>
+          <div><label for="eB">回覆端 B 的頻率誤差 <span class="num" id="eBv">−10 ppm</span></label><input id="eB" type="range" min="-40" max="40" step="1" value="-10"></div>
+          <div><label for="tr"><span>回覆所需時間 T<sub>reply</sub></span> <span class="num" id="trv">1.00 ms</span></label><input id="tr" type="range" min="0.1" max="5" step="0.05" value="1"></div>
+          <div><label for="dist">兩端實際距離 <span class="num" id="distv">10 m</span></label><input id="dist" type="range" min="1" max="100" step="1" value="10"></div>
+          <div><label for="cfo">SS-TWR 載波頻偏補償後的剩餘頻差 <span class="num" id="cfov">0.2 ppm</span></label><input id="cfo" type="range" min="-2" max="2" step="0.05" value="0.2"></div>
+        </div>
+        <div>
+          <div class="space-y-5" aria-live="polite">
+            <div>
+              <div class="flex justify-between text-[15px]"><span>SS-TWR 未補償頻偏的誤差</span><span class="num" id="oSS">—</span></div>
+              <div class="bar mt-1"><i id="bSS" style="background:var(--bad)"></i></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[15px]"><span>SS-TWR 補償載波頻偏後的誤差</span><span class="num" id="oCFO">—</span></div>
+              <div class="bar mt-1"><i id="bCFO" style="background:var(--part)"></i></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[15px]"><span>非對稱 DS-TWR 誤差</span><span class="num" id="oDS">—</span></div>
+              <div class="bar mt-1"><i id="bDS" style="background:var(--ok)"></i></div>
+            </div>
+          </div>
+          <p class="note mt-5" id="twrNote"></p>
+        </div>
+      </div>
+    </div>
+    <p class="prose-col mt-6">SS-TWR 只交換兩則訊息，比較省電，測距精度很依賴頻偏補償。UWB 收發器可用硬體估算載波頻偏，也能微調晶振。DS-TWR 多傳一則訊息，時脈誤差對測距結果的影響就小得多。FiRa 支援 DS-TWR，車鑰匙的公開技術資料也常列出這個模式。選用哪一種，要看每次測距占用多少空中時間、耗多少電，以及多久要更新一次距離。</p>
+  </div>
+</section>
+
+<section class="block" id="s-reg" data-cir="可用通道">
+  <div class="wrap">
+    <div class="tapno"><i style="height:12px"></i>各地頻段對照</div>
+    <h2 class="sec">各地可用的 HRP 通道</h2>
+    <p class="lede prose-col">中國工信部在 2008 年開放 4.2–4.8 GHz 和 6–9 GHz，2024 年發布新規，將 UWB 頻段縮小到 7163–8812 MHz。自 2025 年 8 月 1 日起，新申請型號核准的產品禁用通道 5，已取得核准的產品可繼續銷售到生命週期結束。下圖列出 6–10 GHz 的 HRP 通道，每個通道的名義頻寬為 499.2 MHz。選擇地區後，可查看哪些通道的整段頻寬都在當地的一般用途頻段內。</p>
+    <div class="flex flex-wrap gap-2 my-5" role="group" aria-label="選擇地區" id="regBtns"></div>
+    <div class="sheet p-4 md:p-6">
+      <div id="ruler"></div>
+      <div class="mt-4 flex flex-wrap items-center gap-3 text-[14px] text-[color:var(--ink2)]">
+        <span class="inline-flex items-center gap-2"><i style="display:inline-block;width:26px;height:10px;background:var(--ink);border-radius:2px"></i>一般用途頻段</span>
+        <span class="inline-flex items-center gap-2"><i style="display:inline-block;width:26px;height:10px;background:repeating-linear-gradient(135deg,#6B7684 0 3px,transparent 3px 7px);border:1px solid #6B7684;border-radius:2px"></i>須採用 DAA、LDC 等干擾減緩技術或符合其他條件</span>
+      </div>
+      <div class="mt-4" id="regOut"></div>
+    </div>
+    <p class="note mt-3">圖中以名義頻寬比對各地頻段，未列出低頻群組（通道 1–3）。法規測試要量測 −10 dB 發射頻寬和頻譜遮罩。功率、室內外使用限制和工作週期依各地法規原文為準。美國 FCC 於 2026 年 10 月 1 日發布 FCC 26-66 擬議規則，截至 2026 年 12 月仍在徵詢意見。首輪意見已於 12 月 2 日截止，答覆意見的期限為 2027 年 1 月 4 日。</p>
+  </div>
+</section>
+
+<section class="block" id="s-sup" data-cir="選型資料">
+  <div class="wrap">
+    <div class="tapno"><i style="height:11px"></i>供應商名錄</div>
+    <h2 class="sec">2026 年 12 月的 UWB 晶片供應商</h2>
+    <p class="lede prose-col">2013 年推出的 DW1000 曾是即時定位系統（RTLS）最常用的 UWB 晶片。Decawave 在 2020 年併入 Qorvo，Qorvo 在 2026 年 10 月併入 Skyworks。NXP、ST、Infineon、三星和高通都有車規或手機用晶片，中國大陸也有多家廠商量產 4z 晶片。Qorvo 已公告雙天線型號 DW3120、DW3220 停產，採用這兩款晶片的設計要先確認供貨時程。</p>
+    <div class="flex flex-wrap gap-2 my-5" role="group" aria-label="篩選供應商" id="supBtns">
+      <button class="chipf" data-s="all" aria-pressed="true">全部</button>
+      <button class="chipf" data-s="phone" aria-pressed="false">手機與穿戴</button>
+      <button class="chipf" data-s="auto" aria-pressed="false">汽車</button>
+      <button class="chipf" data-s="iot" aria-pressed="false">IoT 與定位系統</button>
+      <button class="chipf" data-s="cn" aria-pressed="false">中國大陸</button>
+      <button class="chipf" data-s="eco" aria-pressed="false">IP、模組與測試</button>
+      <button class="chipf" data-s="radar" aria-pressed="false">UWB 雷達</button>
+      <button class="chipf" data-s="tw" aria-pressed="false">臺灣</button>
+      <button class="chipf" data-s="hist" aria-pressed="false">併購與退場</button>
+    </div>
+    <div class="sup" id="supGrid"></div>
+    <p class="note mt-4">型號取自各公司公開資料。標示為送樣的產品，量產狀態仍待確認。選定零件或下單前，先向原廠或代理商確認供貨狀態和產品生命週期。</p>
+  </div>
+</section>
+
+<section class="block" id="s-overview" data-cir="應用與成本">
+  <div class="wrap">
+    <div class="tapno"><i style="height:9px"></i>產品設計</div>
+    <h2 class="sec">2026 年 UWB 應用、部署與成本</h2>
+    <p class="lede prose-col">手機要能指出標籤的方向，機構就得留出多支天線的空間。規劃室內定位系統時，隔間和遮蔽物會影響基站數量，佈線、同步和校正也得算進成本。</p>
+    <div class="sheet p-5 md:p-7 mt-5">
+      <div id="topics"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="s-qa" data-cir="定位技術">
+  <div class="wrap">
+    <div class="tapno"><i style="height:7px"></i>系統整合</div>
+    <h2 class="sec">UWB 定位系統的設計與應用</h2>
+    <h3 class="sub">藍牙、星閃、LoRa 與攝影機的定位方式</h3>
+    <div class="prose-col">
+      <div class="qa"><div class="q">BLE 配對與 UWB 測距</div><p>多數消費性 UWB 產品先用低功耗藍牙（BLE）尋找裝置、交換金鑰，再喚醒 UWB 測距。Apple 也允許裝置透過區域網路等其他帶外通道交換配對資料。依 802.15.4ab 草案，窄頻無線電可負責同步和控制，UWB 則花幾毫秒累積訊號能量來測距。窄頻輔助可用 BLE，也可用專用無線電，例如 ST64UWB 使用 UNII-3／UNII-5 頻段。藍牙 6.0 的 Channel Sounding 結合多頻點相位測距和往返計時（RTT），也能精準量測近距離。它的訊號頻寬比 UWB 窄得多，分辨多徑訊號的能力也不同。</div>
+      <div class="qa"><div class="q">星閃的 SLE 2.0 與 SLP 定位</div><p>星閃（NearLink）的 SLE 2.0 加入了窄頻定位，和藍牙 Channel Sounding 同屬窄頻測距。星閃聯盟公布的精度為亞公尺級。SLE 原稱低功耗接入，2025 年版標準稱為同步低功耗空口。星閃定位（SLP）採用自有協定。海思 SP31 在 UWB 通道 5、6、8、9 上用 DS-TWR 測距、PDoA 測角，原廠標示空曠環境下的測距精度為 ±10 cm。SP31 能否和 802.15.4z 裝置互通仍待確認。需要跨國互通和安全測距認證的產品，多採用 CCC、FiRa 和 Aliro 共用的 IEEE UWB 規格。</div>
+      <div class="qa"><div class="q">用 LoRa 和 UWB 追蹤資產</div><p>LoRa 適合長距離、低功耗的低速廣域連線。部分 2.4 GHz LoRa 晶片能用訊號飛行時間測距，精度為公尺級。資產追蹤系統常用 LoRa 估算資產在大範圍內的位置，近距離再用 UWB 做公分級測距。</div>
+      <div class="qa"><div class="q">攝影機與 UWB 標籤如何配合</div><p>工廠、倉庫和零售店常搭配使用攝影機和 UWB。攝影機可以拍攝大範圍影像，供系統分析行為。遮蔽物、視線死角和光線都會影響拍攝，也得考慮隱私。UWB 系統靠標籤識別碼和測距結果追蹤特定的人或物。車鑰匙與門禁系統還能用 UWB 確認持有憑證的裝置實際離門有多遠。</div>
+    </div>
+    <h3 class="sub">門禁、運動追蹤與人員定位</h3>
+    <div class="prose-col">
+      <div class="qa"><div class="q">車鑰匙與門禁如何驗證距離</div><p>中繼攻擊會把鑰匙訊號轉送到車邊。攻擊者可以偽造訊號強度，訊號傳播仍受光速限制，轉送會讓訊號更晚到達。距離縮短攻擊則設法讓接收器把到達時間判得過早。802.15.4z 的接收器每次測距都會比對難以預測的 STS 序列，降低攻擊者偽造到達時間的機會。2022 年 USENIX Security 的 Ghost Peak 研究在商用手機上示範了距離縮短攻擊。接收器如何判定到達時間，會直接影響安全測距的可靠性。CCC 數位鑰匙和 Aliro 門禁都用 UWB 安全測距，確認裝置和接收器之間的距離上限。藍牙 6.0 的 Channel Sounding 也加入往返計時等安全機制。</div>
+      <div class="qa"><div class="q">室內球場的球員動態追蹤</div><p>手球、籃球和冰球等室內運動的專業追蹤系統，會讓球員戴上 UWB 標籤，搭配場邊基站即時量測位置、速度和加速度。球場位置固定、視線良好，方便精確校正基站。</div>
+      <div class="qa"><div class="q">工地、礦坑與工廠的危險區定位</div><p>企業常把 UWB 標籤裝在安全帽或識別證上，判斷人員有沒有進入工地、礦坑或工廠的危險區。這是企業使用 UWB 的主要用途之一。商場統計人流時，通常只需要人數、分布和動線趨勢，多用影像分析或 Wi-Fi 探測。手機預設使用隨機 MAC 位址，因此用 Wi-Fi 估算人數時得排除重複計數，並搭配統計模型。</div>
+      <div class="qa"><div class="q">隧道、地鐵與礦井的地下定位</div><p>在收不到 GNSS 訊號的地下空間，定位系統通常把 UWB 測距結果和慣性量測單元（IMU）或視覺 SLAM 的資料合併，用量到的絕對距離限制位置估算的範圍，減少累積漂移。</div>
+    </div>
+    <h3 class="sub">UWB 測距實作</h3>
+    <div class="prose-col">
+      <div class="qa"><div class="q">評估板測試與天線延遲校正</div><p>先熟悉訊號與系統裡的摺積、頻譜和相關運算，再讀通訊原理中的調變、匹配濾波和雜訊。讀 Qorvo 的 DW3000 使用手冊時，可以搭配兩份應用筆記《APS011 Sources of Error in DW1000-Based Two-Way Ranging (TWR) Schemes》和《APS014 Antenna Delay Calibration of DW1000-Based Products and Systems》。兩份都以 DW1000 為例，原理也適用於 DW3000。接著用評估板做 SS/DS-TWR，量測誤差並校正天線延遲，再對照 802.15.4z 和 FiRa 規格。</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="s-chk" data-cir="設計檢查">
+  <div class="wrap">
+    <div class="tapno"><i style="height:6px"></i>硬體開發</div>
+    <h2 class="sec">2026 年 UWB 硬體設計檢查表</h2>
+    <ol class="chk list-none p-0 m-0 prose-col">
+      <li><div><b>預設用通道 9 並視需求支援通道 5</b>通道 9 的名義頻寬全都在美、歐、日、韓、中五個市場的一般用途頻段內。各地另有設備類型、使用場所和功率限制。通道 5 和 Wi-Fi 6E/7 的 6 GHz 頻段重疊。手機要支援通道 5，還得設計濾波電路並安排兩者的收發時段。</div></li>
+      <li><div><b>依測距和測角需求安排天線</b>只量距離，一支天線就夠了。量測一維到達角（AoA）需要兩支天線，二維則至少要三支，且不能排成一直線。要在全視角範圍內避免角度模糊，天線間距一般不超過半波長，還要校正相位。機構設計初期就得預留天線位置。雙天線設計若採用 DW3120／DW3220，須確認停產時程。</div></li>
+      <li><div><b>決定天線延遲的校正方式</b>每次量到的飛行時間都包含天線和走線的延遲。原廠要求每種設計至少校正一次。如果精度要求高或製程變異大，量產時還要逐板校正，並評估溫度變化造成的漂移。</div></li>
+      <li><div><b>晶振規格與測距方式</b>SS-TWR 的測距精度受限於晶振精度和頻偏補償效果。選用 DS-TWR 時，要多算一則訊息的傳輸時間和耗電量。</div></li>
+      <li><div><b>辨識非視距（NLOS）量測值</b>人體、金屬和牆面會讓首達路徑的訊號變弱，甚至消失。可用晶片回報的首達路徑功率和總接收功率之差判斷是否為 NLOS。演算法可降低這筆量測值的權重，或直接排除。</div></li>
+      <li><div><b>管理 STS 金鑰並驗證接收訊號</b>採用 802.15.4z HRP 安全測距時，要決定 STS 金鑰存在哪裡、接收端如何驗證 STS。車鑰匙等安全要求高的產品常把金鑰存在安全元件裡。Android 也支援由應用程式提供工作階段金鑰的 STS 模式。設計 IoT 裝置時，須確認晶片是否內建安全子系統。接收器能否可靠地偵測首達路徑，也會影響測距安全。</div></li>
+      <li><div><b>核對認證規格與韌體支援</b>產品要和手機互通，先查 FiRa 認證要求。數位車鑰匙依 CCC Digital Key 規格，門禁依 Aliro 規格。各規格對 MAC 層和裝置探索流程的要求不同，選晶片時就要確認韌體的通訊協定堆疊能否支援。</div></li>
+      <li><div><b>確認 802.15.4ab 的軟硬體需求</b>4ab 預計加入窄頻輔助、多毫秒測距和感測功能，並維持與 4z 裝置互通。新功能需要晶片和韌體配合。若要用窄頻輔助，射頻前端和天線都得涵蓋所用的窄頻頻段。近期要量產的產品，可優先評估已量產的 4z 晶片。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="s-end" data-cir="選型考量">
+  <div class="wrap">
+    <div class="sheet p-6 md:p-9 prose-col">
+      <h2 class="sec">安全測距與晶片選型</h2>
+      <p>UWB 在物理層精確量測訊號飛行時間，配合安全驗證，算出訊號來源與接收器之間可信的距離上限。車鑰匙、門禁和尋物裝置都已採用 UWB。晶片、天線和射頻設計的成本仍影響普及速度，2026 年的 iPhone 17e 就沒有搭載 UWB。802.15.4ab 有望擴大 UWB 雷達的用途，延長測距範圍。</p>
+      <p class="m-0">2026 年設計跨區銷售的產品，可先以通道 9 規劃射頻電路。選 SS-TWR 或 DS-TWR，要看頻偏補償效果、耗電量和更新率。依 4ab 草案設計的晶片已開始送樣，何時導入還得配合產品量產時程。</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-slate-300 bg-[#0F1A26] py-12 text-center mt-20">
+  <p class="text-[13px] text-slate-400 m-0">
+    Generated by <a href="https://wellstsai.com" target="_blank" class="underline hover:text-slate-200 text-slate-400">wellstsai.com</a>
+  </p>
+  <p class="text-[13px] text-slate-500 mt-1 mb-0">撰寫日期：2026 年 12 月 17 日</p>
+</footer>
+
+<script>
+/* ---------- hero pulse ---------- */
+(function(){
+  const cv=document.getElementById('pulseCanvas'),ctx=cv.getContext('2d');
+  let bw=499.2, shown=499.2, raf=null;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;draw();}
+  function draw(){
+    const W=cv.width,H=cv.height,d=devicePixelRatio;ctx.clearRect(0,0,W,H);
+    // graticule: 10 ns window
+    const span=10, x0=24*d, x1=W-24*d, y0=H*0.52, amp=H*0.36;
+    ctx.strokeStyle='rgba(140,160,180,.16)';ctx.lineWidth=1;
+    for(let i=0;i<=10;i++){const x=x0+(x1-x0)*i/10;ctx.beginPath();ctx.moveTo(x,14*d);ctx.lineTo(x,H-26*d);ctx.stroke();}
+    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y0);ctx.stroke();
+    ctx.fillStyle='rgba(160,178,196,.7)';ctx.font=(11*d)+'px "Geist Mono", monospace';
+    for(let i=0;i<=10;i+=2){ctx.fillText(i+' ns',x0+(x1-x0)*i/10-8*d,H-8*d);}
+    // envelope: sinc-like with main lobe ~ 1/B  (B in GHz -> ns)
+    const T=1/(shown/1000); // ns
+    const t0=span/2;
+    // carrier fill (visual only, scaled down)
+    ctx.strokeStyle='rgba(126,111,255,.35)';ctx.lineWidth=1*d;ctx.beginPath();
+    const fc=1.6; // visual carrier cycles per ns
+    for(let px=0;px<=x1-x0;px+=1){const t=span*px/(x1-x0);const u=(t-t0)/T;const env=Math.abs(u)<1e-6?1:Math.sin(Math.PI*u)/(Math.PI*u);const y=y0-amp*env*Math.cos(2*Math.PI*fc*(t-t0));px?ctx.lineTo(x0+px,y):ctx.moveTo(x0+px,y);}ctx.stroke();
+    // envelope
+    ctx.strokeStyle='#B9B2FF';ctx.lineWidth=2.4*d;ctx.beginPath();
+    for(let px=0;px<=x1-x0;px+=1){const t=span*px/(x1-x0);const u=(t-t0)/T;const env=Math.abs(u)<1e-6?1:Math.sin(Math.PI*u)/(Math.PI*u);const y=y0-amp*Math.abs(env);px?ctx.lineTo(x0+px,y):ctx.moveTo(x0+px,y);}ctx.stroke();
+    // width marker
+    const wpx=(x1-x0)*Math.min(T,span)/span, cx=(x0+x1)/2;
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.2*d;ctx.beginPath();ctx.moveTo(cx-wpx/2,y0+amp*0.18);ctx.lineTo(cx+wpx/2,y0+amp*0.18);ctx.stroke();
+    ctx.fillStyle='#fff';ctx.font=(12*d)+'px "Geist Mono", monospace';
+    const lab=T>=span?'> 10 ns（超出畫面）':T.toFixed(2)+' ns';ctx.fillText(lab,cx-ctx.measureText(lab).width/2,y0+amp*0.18+16*d);
+  }
+  function setBW(v){
+    bw=v;
+    document.getElementById('roPw').textContent=(v<10?(1000/v).toFixed(0):(1000/v).toFixed(2))+' ns';
+    const res=299.792458/v; // m
+    document.getElementById('roRes').textContent=res>=1?res.toFixed(1)+' m':(res*100).toFixed(1)+' cm';
+    if(reduce){shown=v;draw();return;}
+    cancelAnimationFrame(raf);const a=Math.log(shown),b=Math.log(v),t0=performance.now();
+    (function step(now){const k=Math.min(1,(now-t0)/450);const e=1-Math.pow(1-k,3);shown=Math.exp(a+(b-a)*e);draw();if(k<1)raf=requestAnimationFrame(step);})(t0);
+  }
+  document.querySelectorAll('.bwbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.bwbtn').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');setBW(parseFloat(b.dataset.bw));}));
+  addEventListener('resize',size);size();setBW(499.2);
+})();
+
+/* ---------- timeline ---------- */
+const TL=[
+ {y:'1901',t:'prod',h:'馬可尼首次跨大西洋傳送無線電訊號',p:'1901 年 12 月 12 日，紐芬蘭（今屬加拿大）收到英國康瓦耳發出的摩斯碼「S」。當時用的是火花隙發射機。火花隙每放電一次，就會產生一串很快衰減的振盪，頻譜很寬。這類發射機可視為寬頻脈衝無線電的前身。'},
+ {y:'1912',t:'prod',h:'鐵達尼號的火花隙求救電報',p:'鐵達尼號上的馬可尼公司報務員用火花隙發報機發出求救訊號，喀爾巴阡號趕來救起約 700 名生還者。火花隙造成嚴重的頻譜汙染，後來連續波發射機取代了它，通訊設備也就很少再用寬頻脈衝。'},
+ {y:'1960s',t:'std',h:'1960–80 年代的奈秒脈衝研究',p:'美國研究人員用奈秒級脈衝量測材料和天線的時域響應。這些研究讓寬頻脈衝再度受到重視，也衍生出脈衝雷達、穿牆偵測和成像等軍事用途。'},
+ {y:'1989–90',t:'std',h:'美國國防部採用 Ultra-Wideband 一詞',p:'約在 1989 年，美國國防部開始用 Ultra-Wideband 稱呼這類系統。1990 年 7 月，OSD/DARPA 超寬頻雷達審查小組提出技術評估報告，UWB 這個名稱逐漸普及。'},
+ {y:'2002',t:'std',h:'FCC 開放民用 UWB 頻段',p:'FCC 在 2002 年 2 月 14 日通過第一號報告與命令（FCC 02-48），同年 7 月生效，允許民用 UWB 免執照使用 3.1–10.6 GHz。室內和手持 UWB 裝置的平均 EIRP 上限為 −41.3 dBm/MHz。'},
+ {y:'2003–06',t:'std',h:'802.15.3a 小組表決解散',p:'802.15.3a 設定的傳輸速率目標至少為 110 Mbps，短距離要達到 480 Mbps。WiMedia 的 MB-OFDM 和 UWB Forum 的 DS-UWB 都沒拿到 75% 的同意票，任務小組在 2006 年 1 月投票決定解散。WiMedia 陣營的 Wireless USB 在 2005 年發布，市場反應不佳。後來短距離高速傳輸多用 Wi-Fi。2009 年正式發布的 802.11n 採用 MIMO，實體層理論最高速率達 600 Mbps。'},
+ {y:'2007',t:'std',h:'IEEE 核准支援測距的 802.15.4a',p:'IEEE 在 2004 年成立 802.15.4a 任務小組，2007 年核准修正案，新增 UWB 脈衝無線電和 2.4 GHz CSS 兩種替代 PHY，用於低速資料傳輸和精確測距。現行 HRP UWB 源自這項修正案。'},
+ {y:'2008',t:'std',h:'中國首次開放兩段 UWB 頻譜',p:'工信部在 2008 年 12 月發布通知（無〔2008〕354 號），開放 4.2–4.8 GHz 和 6–9 GHz。自 2011 年起，使用 4.2–4.8 GHz 須採用干擾減緩技術。'},
+ {y:'2013',t:'prod',h:'Decawave 發表 DW1000 收發器',p:'愛爾蘭公司 Decawave 在 11 月發表符合 802.15.4a 的 DW1000 單晶片收發器。後來許多 RTLS 產品和創客專案都採用以 DW1000 製成的模組。'},
+ {y:'2019',t:'prod',h:'iPhone 11 首次採用 U1 晶片',p:'FiRa 聯盟在 8 月成立，負責 UWB 裝置的互通與認證。蘋果把自行設計的 U1 晶片用在 iPhone 11 上，首次將 UWB 用於大眾市場的手機。'},
+ {y:'2020',t:'std',h:'802.15.4z 加入 STS 安全測距',p:'8 月發布的 4z 加入 STS 等安全測距機制，現在的手機和車鑰匙仍在使用。同年 Qorvo 收購 Decawave。三星 Galaxy Note20 Ultra 是首批支援 UWB 的 Android 手機之一。'},
+ {y:'2021',t:'prod',h:'AirTag 上市與 CCC Digital Key 3.0',p:'AirTag 在 4 月上市。CCC 在 7 月發布採用 UWB 的 Digital Key 3.0。搭載 Qorvo DW3720 的 Google Pixel 6 Pro 在 12 月啟用 UWB。從 Android 13 起，AOSP 內建 UWB 框架。'},
+ {y:'2023',t:'prod',h:'iPhone 15 改用第二代 UWB 晶片',p:'蘋果在 iPhone 15 系列採用第二代 UWB 晶片。Infineon 在 10 月收購開發 LRP UWB 的瑞士公司 3db Access。FiRa 和 CCC 在 11 月成立聯合工作小組，統一車鑰匙的 UWB 規格。'},
+ {y:'2024',t:'std',h:'高通把 UWB 整合進 FastConnect 7900',p:'高通在 2 月發表 FastConnect 7900，把 Wi-Fi 7、藍牙和 UWB 整合在同一顆晶片上。工信部在 4 月發布〔2024年〕77 號 UWB 新規。藍牙 6.0 加入 Channel Sounding，開始以窄頻技術和 UWB 競爭精準測距市場。'},
+ {y:'2025',t:'std',h:'中國縮小 UWB 型號核准的頻段範圍',p:'Euro NCAP 自 2025 年起，只對採用直接感測的兒童遺留偵測（CPD）給分。車內可用 UWB 雷達做直接感測。Google 在 5 月宣布 Find Hub 支援 UWB 近距尋物，首款支援的尋物標籤是 Moto Tag。中國自 8 月 1 日起，只受理 7163–8812 MHz 的 UWB 型號核准申請。'},
+ {y:'2026',t:'prod',now:true,h:'第二代 AirTag 與 4ab 晶片送樣',p:'1 月推出的第二代 AirTag 和 iPhone 17 採用相同的第二代 UWB 晶片。CSA 在 2 月 26 日發布 Aliro 1.0。ST 在 3 月推出依 4ab 草案設計的 ST64UWB 並開始送樣。Infineon 在 6 月發表第一代 AIROC UWB TSL100。Qorvo 在 8 月公告 DW3120／DW3220 停產。10 月 1 日 FCC 發布 FCC 26-66 擬議規則，10 月 5 日 Skyworks 完成與 Qorvo 的合併。802.15.4ab 仍待 IEEE 核准。'}
+];
+(function(){
+  const box=document.getElementById('timeline');
+  box.innerHTML=TL.map(e=>`<div class="tl-row" data-t="${e.t}"><div class="tl-yr">${e.y}</div><div class="tl-item ${e.now?'now':''}"><h4>${e.h}</h4><p>${e.p}</p></div></div>`).join('');
+  document.querySelectorAll('#s-time .chipf').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#s-time .chipf').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');
+    const f=b.dataset.f;box.querySelectorAll('.tl-row').forEach(r=>{const show=f==='all'||r.dataset.t===f;r.style.display=show?'':'none';});
+  }));
+})();
+
+/* ---------- TWR simulator ---------- */
+(function(){
+  const $=id=>document.getElementById(id), C=0.299792458; // m per ns
+  function fmt(m){const a=Math.abs(m);if(a<1e-12)return '≈ 0';return (m<0?'−':'+')+(a>=1?a.toFixed(2)+' m':a>=0.01?(a*100).toFixed(1)+' cm':a>=1e-5?(a*1000).toFixed(2)+' mm':a>=1e-8?(a*1e6).toFixed(2)+' µm':(a*1e9).toFixed(1)+' nm');}
+  function run(){
+    const eA=+$('eA').value*1e-6,eB=+$('eB').value*1e-6,Tr=+$('tr').value*1e6 /*ns*/,d=+$('dist').value,r=+$('cfo').value*1e-6;
+    $('eAv').textContent=($('eA').value>0?'+':'')+$('eA').value.replace('-','−')+' ppm';
+    $('eBv').textContent=($('eB').value>0?'+':'')+$('eB').value.replace('-','−')+' ppm';
+    $('trv').textContent=(+$('tr').value).toFixed(2)+' ms';$('distv').textContent=d+' m';$('cfov').textContent=(+$('cfo').value>0?'+':'')+(+$('cfo').value).toFixed(2).replace('-','−')+' ppm';
+    const tau=d/C, kA=1+eA, kB=1+eB;
+    const Rnd=(2*tau+Tr)*kA, Rep=Tr*kB;
+    const ss=(Rnd-Rep)/2*C-d;
+    const RepC=Tr*kA*(1+r); const ssc=(Rnd-RepC)/2*C-d;
+    const R1=(2*tau+Tr)*kA, P1=Tr*kB, R2=(2*tau+Tr)*kB, P2=Tr*kA;
+    const ds=(R1*R2-P1*P2)/(R1+R2+P1+P2)*C-d;
+    $('oSS').textContent=fmt(ss);$('oCFO').textContent=fmt(ssc);$('oDS').textContent=fmt(ds);
+    const sc=v=>Math.min(100,Math.max(1.5,Math.log10(1+Math.abs(v)*1000)/Math.log10(1+100*1000)*100));
+    $('bSS').style.width=sc(ss)+'%';$('bCFO').style.width=sc(ssc)+'%';$('bDS').style.width=sc(ds)+'%';
+    $('twrNote').textContent=`長條圖採對數刻度，滿格約 100 m。依目前設定，SS-TWR 未補償頻偏時，測距誤差約占實際距離的 ${(Math.abs(ss)/d*100).toFixed(0)}%。DS-TWR 的理論殘差約為 ${fmt(ds).replace(/^[+−]/,'')}。用距離乘上兩端時脈相對誤差的平均值，就能估算殘差的量級。模擬假設兩台裝置靜止、時脈固定且回覆時間相同，只計算時脈造成的誤差。時間戳量化、雜訊、天線延遲和多徑都未列入計算。`;
+  }
+  ['eA','eB','tr','dist','cfo'].forEach(i=>$(i).addEventListener('input',run));run();
+})();
+
+/* ---------- band ruler ---------- */
+(function(){
+  const FMIN=3000,FMAX=10700;
+  const CH=[{n:5,f:6489.6},{n:6,f:6988.8},{n:8,f:7488.0},{n:9,f:7987.2},{n:10,f:8486.4},{n:12,f:8985.6},{n:13,f:9484.8},{n:14,f:9984.0}];
+  const R={
+    US:{name:'美國 FCC',solid:[[3100,10600]],mit:[],note:'依 47 CFR Part 15 Subpart F，手持和室內裝置可用整個頻段，固定式戶外基礎設施禁用。FCC 在 2026 年 10 月提出擬議規則（FCC 26-66），計畫放寬部分限制。'},
+    EU:{name:'歐盟 CEPT/ETSI',solid:[[6000,8500]],mit:[[3100,4800],[8500,9000]],note:'歐盟的法規依據是執行決定 (EU) 2019/785 及其修正案 2024/1467，相關技術規範為 ECC/DEC/(06)04 和 ETSI EN 302 065。一般用途可用 6.0–8.5 GHz。在 3.1–4.8 GHz 採用低工作週期（LDC）或偵測迴避（DAA）可提高功率上限。8.5–9 GHz 的一般用途上限為 −65 dBm/MHz，採用 DAA 後可提高到 −41.3 dBm/MHz。'},
+    JP:{name:'日本 MIC',solid:[[7250,10250]],mit:[[3400,4800]],note:'依 ARIB STD-T91，室內可用 7.25–10.25 GHz。通道 8 的下緣為 7238.4 MHz，略低於 7250 MHz。戶外使用另有兩套條件，分別適用於 7.587–8.4 GHz 和 7.25–9 GHz。3.4–4.8 GHz 限室內使用，並須符合干擾減緩等條件。'},
+    KR:{name:'韓國',solid:[[7200,10200]],mit:[[4200,4800],[6000,7200]],note:'科技部免申報無線設備技術基準規定平均功率上限為 −41.3 dBm/MHz。4.2–4.8 GHz 須採用干擾迴避，偵測到 −61 dBm 以上的訊號時，須在 2 秒內將發射功率降至 −70 dBm/MHz 以下。通道 5 所在的 6.0–7.2 GHz 禁止戶外裝置使用，另有工作週期限制。7.2–10.2 GHz 沒有額外的頻段限制。'},
+    CN:{name:'中國 MIIT',solid:[[7163,8812]],mit:[],note:'工信部無〔2024年〕77 號自 2025 年 8 月 1 日起施行，取代 2008 年開放 4.2–4.8 GHz／6–9 GHz 的規定。新規的平均功率上限為 −41 dBm/MHz，−10 dB 頻寬至少須達 500 MHz。已取得核准的產品可繼續銷售和使用到生命週期結束。'}
+  };
+  const pct=f=>(f-FMIN)/(FMAX-FMIN)*100;
+  let cur='CN';
+  const btns=document.getElementById('regBtns');
+  btns.innerHTML=Object.entries(R).map(([k,v])=>`<button class="regbtn" data-r="${k}" aria-pressed="${k===cur}">${v.name}</button>`).join('');
+  function chRow(){return `<div class="band-row"><div class="lbl">HRP 通道頻寬</div><div class="track">${CH.map(c=>`<div class="chbar" title="通道 ${c.n}：${c.f} MHz" style="left:${pct(c.f-249.6)}%;width:${pct(c.f+249.6)-pct(c.f-249.6)}%;background:${c.n===9?'var(--trace)':c.n===5?'var(--ch5)':'#AAB3BD'}"></div>`).join('')}</div></div>`;}
+  function render(){
+    const rows=Object.entries(R).map(([k,v])=>`<div class="band-row" style="opacity:${k===cur?1:.35}"><div class="lbl">${v.name}</div><div class="track">${v.mit.map(s=>`<div class="seg mit" style="left:${pct(s[0])}%;width:${pct(s[1])-pct(s[0])}%"></div>`).join('')}${v.solid.map(s=>`<div class="seg solid" style="left:${pct(s[0])}%;width:${pct(s[1])-pct(s[0])}%"></div>`).join('')}</div></div>`).join('');
+    const ticks=[3,4,5,6,7,8,9,10].map(g=>`<span class="${g%2?'odd':''}" style="left:${pct(g*1000)}%">${g}${g===10?' GHz':''}</span>`).join('');
+    document.getElementById('ruler').innerHTML=chRow()+rows+`<div class="axis">${ticks}</div>`;
+    const v=R[cur];
+    const ok=CH.map(c=>{const lo=c.f-249.6,hi=c.f+249.6;const y=v.solid.some(s=>lo>=s[0]&&hi<=s[1]);return `<span class="pass ${y?'y':'n'}">ch${c.n}</span>`;}).join('');
+    document.getElementById('regOut').innerHTML=`<p class="m-0 text-[15px]"><strong>${v.name}</strong> 一般用途頻段可容納的通道（按整段頻寬判斷） ${ok}</p><p class="note mt-2 mb-0">${v.note}</p>`;
+    btns.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===cur));
+  }
+  btns.addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.r;render();}});
+  render();
+})();
+
+/* ---------- suppliers ---------- */
+const SUP=[
+ {seg:'phone',co:'Apple',parts:'U1 與第二代 UWB 晶片',d:'2019 年的 iPhone 11 首次採用 U1。2023 年，iPhone 15 和 Apple Watch Series 9 改用第二代晶片。2025–2026 年的 iPhone 17／18 Pro、iPhone Air、Watch Ultra 3／4，以及 2026 年 1 月的第二代 AirTag 都沿用這顆晶片。iPhone 16e、17e 沒有 UWB。'},
+ {seg:'phone',co:'Qualcomm',parts:'FastConnect 7900（WCN7880／7881）<br>FastConnect 8800',d:'2024 年推出的 FastConnect 7900 採 6 nm 製程，把 Wi-Fi 7、藍牙和 UWB 整合在同一顆晶片上，已通過 FiRa Core 3.0／4.0 認證。韓版 Galaxy S26+／S26 Ultra 手冊的 UWB 欄列出 WCN7881。各款手機是否啟用 UWB 由廠商決定，小米 15、OnePlus 13 都未啟用。8800 的規格列有 4z／4ab。'},
+ {seg:'phone',co:'NXP',parts:'SR100T、SR200T、SR200D',d:'Galaxy Note20 Ultra 和 S21 系列使用 SR100T。依韓版手冊，S23 Ultra 使用 SR200T，S24／S25 Ultra 使用 SR200D。小米 15S Pro 用 SR200 系列支援交通閘門通行和數位車鑰匙。'},
+ {seg:'phone',co:'Samsung',parts:'Exynos Connect U100',d:'2023 年發表的 U100 整合射頻、基頻、電源管理和 eFlash，支援 ToF、AoA 和安全測距。TechInsights 拆解 Pixel 10 Pro 後確認這款手機採用 U100。'},
+ {seg:'phone',co:'Qorvo（Skyworks）',parts:'DW3720、QM35725',d:'Pixel 6 Pro 使用 DW3720。拆解結果顯示，Pixel 8 Pro 和 9 Pro XL 都用 QM35725。韓版 Galaxy S24+ 列出的是 QM35725S。同品牌手機也常因機型和銷售地區不同而採用不同的 UWB 晶片。'},
+ {seg:'auto',co:'NXP',parts:'NCJ29D5、NCJ29D6A／B、NCJ29D8',d:'NCJ29D5（2019）是第一代車用 UWB 晶片。NCJ29D6（2023）加入短距雷達，可偵測車內是否有兒童遺留或有人入侵。BMW 用同一顆晶片做數位鑰匙和車內感測。NCJ29D8 仍在預量產階段，原廠標示相容 4z／4ab。'},
+ {seg:'auto',co:'Qorvo（Skyworks）',parts:'DW3300Q、QPF5100Q、QM35825',d:'DW3300Q 是車用 4z 收發器。QPF5100Q 是 AEC-Q100 Grade 2 車規 SoC，支援車鑰匙和雷達。QM35825（2025）通過 FiRa Core 3.0 認證，支援 CCC 車鑰匙。車規文件須另向原廠索取。'},
+ {seg:'auto',co:'Infineon',parts:'AIROC UWB TSL100（TSL111A／TSL111C）',d:'Infineon 在 2023 年 10 月收購瑞士 3db Access，2026 年 6 月發表第一代 UWB 晶片。TSL111A 符合 AEC-Q100 車規，TSL111C 用於消費性和工業產品。目前供應工程樣品，原廠計畫日後支援 4ab。'},
+ {seg:'auto',co:'STMicroelectronics',parts:'ST64UWB-A100、A500、C100',d:'2026 年 3 月發表的 ST64UWB 系列採用 18 nm FD-SOI 製程和 Cortex-M85，支援 4ab 窄頻輔助多毫秒測距。A100 用於車鑰匙，A500 加強雷達和 AI 運算，C100 用於門禁和工業設備。官網仍標示 Target／Preview，目前正在送樣。'},
+ {seg:'auto',co:'Samsung',parts:'Exynos Auto UA100、UA200',d:'三星的 UA100 支援 4z、STS 和 CCC Digital Key 3.0。UA200 加入車內雷達，能偵測呼吸和車內是否有兒童遺留。'},
+ {seg:'iot',co:'Qorvo（Skyworks）',parts:'DW1000、DW3110、DW3210、QM33110W、QM33120W',d:'DW1000（4a）仍在量產。DW3000 系列支援 4z 和通道 5／9。Qorvo 在 2026 年 8 月公告雙天線型號 DW3120、DW3220 停產（PCN 26-0105），最後下單日為 2027 年 2 月 28 日。新的測角設計可優先評估 QM33120W。'},
+ {seg:'iot',co:'NXP',parts:'SR040、SR150、SR250',d:'SR040 適用於鈕扣電池供電的標籤，SR150 用於基站和支援 AoA 的門禁。SR250（2024 年 9 月）把短距雷達、安全測距和 AoA 整合在同一顆晶片上，供智慧家庭和工業 IoT 裝置使用。'},
+ {seg:'iot',co:'SPARK Microsystems',parts:'SR1010／SR1020、SR1120',d:'這家加拿大公司用自有的脈衝無線電技術降低資料傳輸延遲和功耗。SR1120 用於音訊和遊戲周邊。晶片採用自有通訊協定，無法和 802.15.4z 手機及 FiRa 裝置互通，適合收發兩端都採用配套晶片的封閉系統。'},
+ {seg:'iot',co:'Microchip',parts:'ATA8350、ATA8352<br>ATA5350、ATA5352',d:'低功耗脈衝 UWB 收發器，MAC 層內建安全距離界定（distance bounding），也能做 TDoA 時間戳與點對點傳資料。ATA8352 涵蓋 6.2–8.3 GHz，ATA8350 為 6.2–7.8 GHz；ATA5350／5352 是車用版本。部分模式的參數與 802.15.4z LRP 相近，但前導碼與同步方式不同，不能直接當成 LRP 互通晶片。'},
+ {seg:'cn',co:'紐瑞芯（NewRadioTech）',parts:'NRT81750、大熊座 3.0（NRT83785、NRT83886）',d:'NRT81750 採用 1T3R 架構，支援 4z HRP。原廠公告這款晶片在 2023 年量產並通過 AEC-Q100。依原廠資料，大熊座 3.0 系列（2026）支援 4ab 草案的部分功能，可用於車用雷達、手機和 IoT 裝置。'},
+ {seg:'cn',co:'馳芯半導體（CXSemi）',parts:'CX310、CX500、CX320、CX520',d:'FiRa 產品名錄列有 CX310 和車用 CX500，其中 CX500 已通過 FiRa Core 3.0 認證。原廠資料列出第二代 CX320／CX520（2026）支援的部分 4ab 草案新增功能。這兩款是否量產仍待確認。'},
+ {seg:'cn',co:'優智聯',parts:'ZN2014、ZN2024',d:'ZN2024 採用 1T3R 架構，支援 4z BPRF／HPRF、CCC 3.0 和 CAN-FD。據產業報導，這款晶片已量產並取得 AEC-Q100 Grade 2。'},
+ {seg:'cn',co:'瀚巍微電子（MKSemi）',parts:'MK8000、MK8080',d:'MK8000 是整合式 4z SoC，已通過 FiRa 認證，並於 2024 年 8 月取得 AEC-Q100。第二代 MK8080 的測試晶片已完成投片。'},
+ {seg:'cn',co:'加特蘭（Calterah）',parts:'Dubhe 系列 CAL1106AQ、CAL1104AQ',d:'加特蘭原本做毫米波雷達。CAL1106AQ 採用 2T4R 架構，整合定位和雷達，符合 AEC-Q100 Grade 2，官網標示已量產。原廠依 802.15.4ab 草案開發相關功能，並在 2026 年 CES 和 R&S 共同展示 4ab 的藍牙輔助 MMS。'},
+ {seg:'cn',co:'華為海思',parts:'SP31（星閃 SLP 定位）',d:'SP31 在通道 5／6／8／9 上用 DS-TWR 測距、PDoA 測角。原廠標示空曠環境下的測距精度為 ±10 cm。規格書列出的通訊協定是星閃自有的 SLP，能否和 802.15.4z 裝置互通仍待確認。'},
+ {seg:'cn',co:'捷揚微（GiantSemi）',parts:'GT1000、GT1500 系列（GT1502／GT1505／GT1510）',d:'深圳公司。GT1000 為 1T3R 的 4z SoC；GT1500 在 MWC 2024 發表，1T4R、封裝約 9 mm²，通過 FiRa 認證並支援 CCC Digital Key 3.0。後續型號依接收通道數區分，GT1505 為 1T1R。'},
+ {seg:'cn',co:'卓勝微（Maxscend）',parts:'MXD2710',d:'以手機射頻前端為主業的上市公司。MXD2710 已通過 FiRa 認證（支援 HPRF 與 SS-TWR），2025 年報揭露其車規 UWB 產品進入量產。'},
+ {seg:'cn',co:'芯邦科技（Chipsbank）',parts:'CBU5000V210',d:'UWB、BLE 與 MCU 整合在同一顆 SoC，支援測距、測角與雷達感測，已通過 FiRa 認證並提供開發套件。'},
+ {seg:'cn',co:'歐思微（Osemitech）',parts:'OST-U1011、U1011A',d:'1T2R、Cortex-M33，除了 4z 測距也做雷達與私有高速資料傳輸。U1011A 於 2025 年 7 月通過 FiRa Core 3.0 認證。'},
+ {seg:'cn',co:'紫光展銳（UNISOC）',parts:'A7710 系列 UWB 數位鑰匙平台',d:'2024 年在合作夥伴大會發表，訴求數位鑰匙、活體偵測、踢腳開尾門與自動停車。公開資料以平台名稱為主，晶片規格與量產狀態待原廠確認。'},
+ {seg:'eco',co:'Ceva',parts:'RivieraWaves UWB 與後續的 Ceva-Waves UWB',d:'自行設計 SoC 的廠商可向 Ceva 取得 UWB PHY／MAC 矽智財授權。Ceva 在 2021 年推出 4z 版本，2026 年 3 月推出支援 4ab 的新一代 IP，支援的距離更長，傳輸率也更高。'},
+ {seg:'eco',co:'TES Electronic Solutions',parts:'TES_UWB、UWB-LDR Baseband IP',d:'德國的 IP 公司，提供 802.15.4a PHY 與 UWB MAC 矽智財，是 Ceva 以外可授權的 UWB IP 選項。'},
+ {seg:'eco',co:'imec',parts:'IR-UWB 收發器研究平台',d:'比利時研究機構，以技術授權方式提供 4z／4ab 射頻與基頻 IP。2026 年發表搭配窄頻接收器、把距離延伸約四倍的 4ab 研究晶片，沒有一般市售料號。'},
+ {seg:'radar',co:'Novelda',parts:'X4、X7',d:'挪威的單晶片 UWB 脈衝雷達先驅。X4 用於存在偵測與生命徵象感測，Lenovo 筆電曾採用；X7 加入第二個雷達通道，可做兒童遺留與座椅占用偵測。公司 2024 年 11 月破產，破產資產由 Vitalthings 收購，X4／X7 是否恢復一般供貨需另行確認。'},
+ {seg:'radar',co:'ARIA Sensing',parts:'Hydrogen v1p1',d:'義大利公司，多天線（MIMO）脈衝 UWB 雷達 SoC，可做 3D 感測。MWC 2026 與 Algorized 展示車內兒童遺留偵測，量產狀態待確認。'},
+ {seg:'radar',co:'UMAIN（韓國）',parts:'HST-C1R',d:'韓國的脈衝 UWB 雷達晶片，2017 年發表，用於人員偵測與車內感測模組；目前單晶片的供貨狀態未公開。'},
+ {seg:'hist',co:'定位晶片的併購',parts:'Decawave、BeSpoon、3db Access、Time Domain',d:'Decawave 2020 年併入 Qorvo；法國 BeSpoon 2020 年由 ST 向最大股東 TRUMPF 收購；瑞士 3db Access（LRP）2023 年併入 Infineon；美國 Time Domain（PulsON 系列）2016 年被 5D Robotics 收購，2018 年隨母公司併入 Humatics。'},
+ {seg:'hist',co:'高速傳輸時代的晶片商',parts:'Alereon、WiQuest、Staccato、Artimi、TZero、Intel',d:'802.15.3a 與 WiMedia／Wireless USB 時期的業者。WiQuest 2008 年結束營運，Staccato 與 Artimi 2008 年合併，TZero 2009 年結束營運，Intel 2008 年停止 UWB 晶片開發。Alereon 的 AL5100 等 WiMedia 晶片至今仍在官網供應。'},
+ {seg:'eco',co:'常見模組',parts:'Qorvo DWM3000、DWM3001C<br>Murata Type 2BP、2DK、2AB<br>Insight SiP ISP3080',d:'DWM3000 內含 DW3110，DWM3001C 另加 nRF52833。Murata 2BP 使用 NXP SR150，2DK 搭配 SR040 和 QN9090，2AB 搭配 QM33120W 和 nRF52840。ISP3080 使用 QM33110 和 nRF52833。'},
+ {seg:'eco',co:'開發板與車規模組',parts:'Ai-Thinker BU03、M5Stack Stamp UWB、Quectel AU30Q',d:'BU03 只標示 DW3000 系列，要拆開才能確認晶片型號。M5Stack Stamp UWB 使用 QM33120W。移遠 AU30Q 是車規數位鑰匙模組，內含 DW3300Q。'},
+ {seg:'eco',co:'測試儀器',parts:'R&S CMP200（＋CMP180）<br>Keysight M9415A VXT<br>LitePoint IQgig-UWB／UWB+',d:'FiRa 的驗證測試工具名單列有這三家的儀器。CMP200 搭配 CMP180 可驗證 4ab 的藍牙輔助 MMS。IQgig-UWB+ 可測試 4z 和 4ab。'},
+ {seg:'tw',co:'英業達',parts:'UWB 數位鑰匙方案（NXP NCJ29D6）',d:'英業達公開的設計採用 NCJ29D6、KW45 和 S32K146，支援數位鑰匙，也能用雷達偵測車內是否有兒童遺留。2024 年 12 月，英業達和 NXP 在桃園成立車用 UWB 實驗室。'},
+ {seg:'tw',co:'日月光投控、環旭電子',parts:'UWB SiP 模組',d:'年報列出的 SiP 技術採用四支天線和 1T3R 架構，支援 802.15.4z 和 Zigbee。兩家公司未公布模組內的晶片型號和客戶名稱。'},
+ {seg:'tw',co:'佳邦科技、華新科技',parts:'UWB 晶片天線',d:'佳邦的 UWB SMD 晶片天線有 ACL-5036、ACL-4516 等型號。華新科的產品分類列有 3–10 GHz UWB 天線。'},
+ {seg:'tw',co:'耕興、百佳泰',parts:'驗證與測試服務',d:'耕興的 TAF 認證範圍包括 ETSI EN 301 489-33 UWB 電磁相容測試。百佳泰可協助測試 Aliro 和 FiRa。臺灣廠商目前主要做模組整合、天線、系統設計和測試驗證。'}
+];
+(function(){
+  const g=document.getElementById('supGrid');
+  const segName={phone:'手機與穿戴',auto:'汽車',iot:'IoT 與定位系統',cn:'中國大陸',radar:'UWB 雷達',eco:'IP、模組與測試',tw:'臺灣',hist:'併購與退場'};
+  function render(f){const ord=Object.keys(segName);g.innerHTML=SUP.filter(s=>f==='all'||s.seg===f).sort((x,y)=>ord.indexOf(x.seg)-ord.indexOf(y.seg)).map(s=>`<div class="supc" data-seg="${s.seg}"><span class="seg-tag">${segName[s.seg]}</span><h4>${s.co}</h4><div class="parts">${s.parts}</div><p>${s.d}</p></div>`).join('');}
+  document.querySelectorAll('#supBtns .chipf').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#supBtns .chipf').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');render(b.dataset.s);}));
+  window.renderSup=render;render('all');
+})();
+
+/* ---------- industry overview ---------- */
+const CL=[
+ {k:'連網晶片',q:'高通與蘋果的 UWB 晶片設計',b:'高通在 2024 年 2 月發表 FastConnect 7900。這顆獨立的 6 nm 連網晶片整合 Wi-Fi 7、藍牙和 UWB，後續的 FastConnect 8800 也保留 UWB。韓版 Galaxy S26+／S26 Ultra 用 7900 支援 UWB。手機廠可依機型決定是否啟用，小米 15 和 OnePlus 13 都未啟用。蘋果一直自行設計獨立的 UWB 晶片，2026 年使用第二代。'},
+ {k:'消費電子',q:'手機與車輛、門鎖及標籤的配對',b:'2026 年出貨量較大的消費性 UWB 產品是手機、手錶和尋物標籤。手機可當車鑰匙、存放門禁憑證，也能尋找標籤。汽車和門鎖加裝 UWB，多半是為了和手機配對。'},
+ {k:'天線',q:'測距與測角各需要幾支天線',b:'雙向測距用一支天線就能做。用相位差測角或找方向時，需要多支天線組成陣列，手機的精確尋找功能就用到這種設計。除了晶片和天線的費用，還得算進機構空間的成本。iPhone 16e、17e 沒有 UWB，採用 Snapdragon 平台的手機也常未啟用這項功能。UWB 目前仍是中高階手機用來區分機型的功能之一。'},
+ {k:'產品用途',q:'車鑰匙、門禁、尋物與車內感測',b:'數位車鑰匙可用 CCC Digital Key 3.0，智慧門禁可用 Aliro 1.0。尋物裝置有 AirTag 和 Android 的 UWB 標籤。第四種主要用途是偵測車內是否有兒童遺留。Euro NCAP 推動這項偵測後，晶片廠也開始推出車用 UWB 雷達產品。'},
+ {k:'晶片供應',q:'802.15.4z 晶片供應與 4ab 送樣進度',b:'DW1000 仍在量產，新設計多採用 DW3000 和 QM33 系列。NXP、ST、Infineon、三星、高通和多家中國大陸廠商都已推出 4z 晶片。手機用的 UWB 晶片普遍支援 802.15.4z HRP 安全測距。依 4ab 草案設計的晶片在 2026 年開始送樣。'},
+ {k:'裝置互通',q:'2024–2026 年的尋物與門禁規格',b:'FiRa 認證的範圍持續擴大。Google 在 2025 年 5 月宣布 Find Hub 支援 UWB 尋物標籤。第二代 AirTag 在 2026 年 1 月上市，Aliro 1.0 在 2026 年 2 月發布。手機、標籤、門鎖和車輛原本多靠各家自有方案互通，現在逐漸採用共同規範。'},
+ {k:'基站',q:'如何估算二維 TDoA 的基站數量',b:'二維 TDoA 定位時，待測位置須同時在至少 3 個基站的涵蓋範圍內。實務上常用 4 個提高可靠度。估算數量時要看面積、格局和精度需求。相鄰區域可共用基站，總數大致隨面積或房間數呈線性增加。隔間和遮蔽物愈多，基站就得裝得愈密。工程費用主要花在佈線、時間同步和校正。'},
+ {k:'訊號傳播',q:'遮蔽物與發射功率如何限制定位',b:'人體、牆面和金屬會削弱最先到達的訊號。在大空間裡，發射功率低也會限制測距範圍。802.15.4ab 用數毫秒累積訊號能量，讓接收器能測得更遠。在視距良好的工廠、倉庫和球場，UWB 定位精度可達公分級，Wi-Fi 和藍牙 RSSI 定位通常為公尺級。'},
+ {k:'解鎖驗證',q:'無感解鎖如何防範中繼攻擊',b:'無感解鎖系統用安全測距防範中繼攻擊。接收器量測訊號飛行時間，再配合密碼學驗證，在物理層算出可信的距離上限。有些系統還要求使用者主動確認才會解鎖。'},
+ {k:'採購',q:'UWB 晶片的報價條件',b:'UWB 出貨量以手機和汽車為大宗，企業用 RTLS 的市場規模較小，需求穩定。2024–2026 年可選的晶片型號增加了。估算物料清單（BOM）成本時，可按採購量、封裝和供貨條件直接向供應商詢價。'}
+];
+(function(){
+  document.getElementById('topics').innerHTML=CL.map(c=>`<details class="topic"><summary><span class="ttl">${c.q}</span><span class="topic-cat">${c.k}</span></summary><div class="body">${c.b}</div></details>`).join('');
+})();
+
+/* ---------- CIR progress rail ---------- */
+(function(){
+  const rail=document.getElementById('cir');
+  const secs=[...document.querySelectorAll('section[data-cir]')];
+  secs.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+s.id;const w=Math.max(8,46*Math.exp(-i*0.28));a.innerHTML=`<span class="t">${s.dataset.cir}</span><i style="width:${w}px"></i>`;rail.appendChild(a);});
+  const links=[...rail.querySelectorAll('a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',j===i));}});},{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>io.observe(s));
+})();
+
+document.addEventListener('DOMContentLoaded',function(){
+  renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});
+});
+</script>
+
+

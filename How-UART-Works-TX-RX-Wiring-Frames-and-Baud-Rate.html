@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="See how UART sends the letter A. Animations explain why the line idles high, TX and RX wiring, 8N1 frames, baud rate and sampling, with a live simulator.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How UART Works: An Animated Guide to TX, RX and Baud Rate">
+    <meta name="twitter:description" content="See how UART sends the letter A. Animations explain why the line idles high, TX and RX wiring, 8N1 frames, baud rate and sampling, with a live simulator.">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="How UART Works: An Animated Guide to TX, RX and Baud Rate">
+    <meta property="og:description" content="See how UART sends the letter A. Animations explain why the line idles high, TX and RX wiring, 8N1 frames, baud rate and sampling, with a live simulator.">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="en_US">
+    <meta property="article:published_time" content="2026-12-19T15:20:30+08:00">
+    <meta property="article:modified_time" content="2026-12-19T15:20:30+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How UART Works: An Animated Guide to TX, RX and Baud Rate","description":"See how UART sends the letter A. Animations explain why the line idles high, TX and RX wiring, 8N1 frames, baud rate and sampling, with a live simulator.","image":"https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.png","datePublished":"2026-12-19T15:20:30+08:00","dateModified":"2026-12-19T15:20:30+08:00","inLanguage":"en","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How UART Works: An Animated Guide to TX, RX and Baud Rate</title>
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#14363f">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html">
+  <link rel="alternate" hreflang="en" href="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+  <link rel="alternate" hreflang="x-default" href="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"></noscript>
+  <script>document.documentElement.classList.add('js')</script>
+  <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.visible{visibility:visible}.invisible{visibility:hidden}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.\!m-0{margin:0!important}.m-0{margin:0}.my-6{margin-bottom:1.5rem;margin-top:1.5rem}.\!mb-0{margin-bottom:0!important}.mb-0{margin-bottom:0}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-auto{height:auto}.w-14{width:3.5rem}.w-36{width:9rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.min-w-\[6rem\]{min-width:6rem}.flex-1{flex:1 1 0%}.shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.grow{flex-grow:1}.basis-64{flex-basis:16rem}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-disc{list-style-type:disc}.flex-wrap{flex-wrap:wrap}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-x-auto{overflow-x:auto}.text-wrap{text-wrap:wrap}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-\[\#091c22\]{--tw-bg-opacity:1;background-color:rgb(9 28 34/var(--tw-bg-opacity,1))}.py-12{padding-bottom:3rem;padding-top:3rem}.pb-10{padding-bottom:2.5rem}.pl-5{padding-left:1.25rem}.pt-10{padding-top:2.5rem}.text-center{text-align:center}.text-right{text-align:right}.\!text-xl{font-size:1.25rem!important;line-height:1.75rem!important}.text-\[\.95rem\]{font-size:.95rem}.text-\[\.98rem\]{font-size:.98rem}.text-\[13px\]{font-size:13px}.text-lg{font-size:1.125rem;line-height:1.75rem}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.\!text-\[\#14303a\]{--tw-text-opacity:1!important;color:rgb(20 48 58/var(--tw-text-opacity,1))!important}.text-\[\#76dcec\]{--tw-text-opacity:1;color:rgb(118 220 236/var(--tw-text-opacity,1))}.text-\[\#8fb0b4\]{--tw-text-opacity:1;color:rgb(143 176 180/var(--tw-text-opacity,1))}.text-\[\#9dbdc0\]{--tw-text-opacity:1;color:rgb(157 189 192/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:pt-16{padding-top:4rem}}</style>
+  <style>
+    :root { color-scheme: dark; --ink: #eaf4f3; --body: #cfe0e0; --soft: #a3c0c3; --line: #2f5762; --screen: #08191f; --face: #cdd7d4; --face-ink: #14303a; --start: #ff9474; --data: #ffd257; --parity: #c9aeff; --stop: #76dcec; --num: Barlow, 'Noto Sans TC', sans-serif }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem }
+    html body { margin: 0; color: var(--body); background: #0c252d linear-gradient(176deg, #1b4954 0, #14363f 46rem, #0c252d 140rem) no-repeat; font: 400 17px/1.9 'Noto Sans TC', sans-serif; overflow-wrap: break-word }
+    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto }
+    body h1, body h2, body h3 { color: var(--ink); text-wrap: balance }
+    body h1 { font-size: clamp(2.35rem, 6.2vw, 4.4rem); line-height: 1.15; font-weight: 900; letter-spacing: -.02em; margin: 0 }
+    body h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.35; font-weight: 900; margin: 0 0 1.1rem }
+    body h3 { font-size: 1.22rem; line-height: 1.5; font-weight: 700; margin: 2.4rem 0 .6rem }
+    .art p { margin: 0 0 1.1rem }
+    .art a, .refs a { color: var(--stop); text-decoration: underline; text-underline-offset: .22em }
+    .art a:hover, .refs a:hover { color: #fff }
+    section.ch { padding-block: clamp(2.6rem, 6vw, 4.4rem); border-top: 1px solid var(--line) }
+    :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+    strong { color: var(--ink); font-weight: 700 }
+    .n { font-family: var(--num); font-weight: 600; color: var(--ink) }
+    .c-start { color: var(--start) } .c-data { color: var(--data) } .c-parity { color: var(--parity) } .c-stop { color: var(--stop) }
+
+    .rig { margin: 1.9rem 0 2.1rem; padding: clamp(.6rem, 1.6vw, 1.05rem); border-radius: 12px; color: var(--face-ink); background: linear-gradient(#dde5e2, #bdc9c6); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #94a5a3, 0 18px 34px -14px #04151ab0 }
+    .screen { background: var(--screen); border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 2px #06141a, 0 0 0 1px #8fa09e }
+    .screen.scroll { overflow-x: auto }
+    .screen canvas { display: block }
+    .rig figcaption { padding: .85rem .3rem 0; line-height: 1.7 }
+    .rig .cap { margin: 0; min-height: 3.4em; font-size: 1.06rem; font-weight: 500; color: var(--face-ink) }
+    .keys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .55rem; margin-top: .5rem }
+    button.key { font: 700 .95rem/1 'Noto Sans TC', sans-serif; color: var(--face-ink); background: #f2f6f4; border: 1px solid #8b9d9b; border-bottom-width: 3px; border-radius: 6px; padding: .72rem .95rem; min-height: 44px; cursor: pointer }
+    button.key:hover { background: #fff } .key:active { transform: translateY(1px); border-bottom-width: 2px }
+    .key:disabled { opacity: .45; cursor: default }
+    button.key.main { background: #17505f; border-color: #0c333e; color: #fff; min-width: 5.2rem } button.key.main:hover { background: #1f6577 }
+    .rig :focus-visible { outline-color: #0b5c74 }
+    .pos { font: 600 1rem var(--num); min-width: 3rem; text-align: right }
+    .keys input[type=range] { flex: 1 1 9rem; min-width: 0 }
+    input[type=range] { accent-color: #17505f; height: 32px; cursor: pointer }
+    .sets { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; margin: .2rem .3rem .9rem; align-items: center }
+    .sets label { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem }
+    .sets select, .sets .txt { font: 600 1.05rem var(--num); color: var(--face-ink); background: #f7faf9; border: 1px solid #7d908e; border-radius: 5px; min-height: 44px; padding: 0 .7rem }
+    .sets .one { width: 3.6rem; text-align: center; font-size: 1.3rem !important }
+    .msg { flex-basis: 100%; margin: 0; font-size: .95rem; font-weight: 500; color: #9a2413 } .msg:empty { display: none }
+    .rig fieldset { border: 1px solid #93a4a2; border-radius: 8px; padding: .5rem .9rem .9rem; margin: 0; min-width: 0 }
+    .rig legend { font-weight: 900; padding: 0 .4rem }
+    html:not(.js) .needs-js { display: none !important }
+    .term { background: var(--screen); color: var(--data); border-radius: 6px; padding: .7rem 1rem; font: 600 1.35rem/1.5 var(--num); min-height: 3.5rem; overflow-wrap: anywhere }
+    .term small { display: block; font-size: .9rem; color: var(--soft); font-weight: 500 }
+
+    .btn { display: inline-flex; align-items: center; min-height: 50px; padding: .4rem 1.35rem; border-radius: 7px; font-weight: 700; text-decoration: none; cursor: pointer }
+    button.btn.a { background: var(--data); color: #20210d; border: 0 } button.btn.a:hover { background: #ffe28f }
+    .btn.b { color: var(--ink); border: 1.5px solid #6d9aa3 } .btn.b:hover { background: #24515d }
+    .spec { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #0f2d36c9; overflow: hidden }
+    .spec div { padding: 1rem 1.25rem; box-shadow: 1px 1px 0 var(--line) }
+    .spec dt { font-size: .93rem; color: var(--soft); line-height: 1.5 } .spec dd { margin: .15rem 0 0; font: 600 1.3rem/1.4 var(--num); color: var(--ink) }
+    .toc { columns: 3; column-gap: 2rem; margin: 0; padding: 0; list-style: none; counter-reset: t }
+    .toc a { display: block; padding: .32rem 0; color: var(--body); text-decoration: none; break-inside: avoid } .toc a:hover { color: #fff; text-decoration: underline }
+    .tw { overflow-x: auto; margin: 1.5rem 0 1.7rem; border: 1px solid var(--line); border-radius: 10px; background: #0f2d36c9 }
+    .tw table { width: 100%; border-collapse: collapse; line-height: 1.65; font-size: 1rem }
+    .tw caption { text-align: left; padding: .85rem 1.1rem .2rem; font-weight: 700; color: var(--ink) }
+    .tw th, .tw td { text-align: left; padding: .68rem 1.1rem; border-top: 1px solid var(--line); vertical-align: top }
+    .tw thead th { color: var(--soft); font-weight: 500; border-top: 0; white-space: nowrap }
+    .tw tbody th { color: var(--ink); font-weight: 700; white-space: nowrap }
+    .tw tbody tr:hover { background: #1a424d }
+    .num td:not(:first-child), .num thead th:not(:first-child) { text-align: right; font-family: var(--num); font-weight: 500; font-variant-numeric: tabular-nums }
+    .art .eq { margin: 1.2rem 0 1.4rem; padding: .95rem 1.2rem; border-radius: 10px; background: #0f2d36c9; border: 1px solid var(--line); color: var(--ink); font: 600 1.18rem/1.75 var(--num); overflow-x: auto }
+    body pre, body pre code { font: 500 .95rem/1.75 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace }
+    body pre { margin: 1.2rem 0 1.5rem; padding: 1.1rem 1.2rem; overflow-x: auto; background: var(--screen); border: 1px solid var(--line); border-radius: 10px; color: #dcebea; tab-size: 4 }
+    .faq details { border-top: 1px solid var(--line) } .faq details:last-child { border-bottom: 1px solid var(--line) }
+    .faq summary { cursor: pointer; padding: 1rem 0; font-weight: 700; color: var(--ink); font-size: 1.08rem } .faq summary:hover { color: #fff }
+    .faq details p { margin: 0 0 1.2rem }
+    .wave { display: grid; grid-template-columns: repeat(12, 1fr); padding: 1.2rem 1rem; text-align: center; color: var(--soft); font: 600 1rem var(--num) }
+    .wave span { height: 58px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; display: grid; place-items: center }
+    .wave .h { border-top-color: currentColor } .wave .l { border-bottom-color: currentColor } .wave .e { border-left: 3px solid currentColor }
+
+    #tour { position: fixed; inset: auto 0 0; z-index: 20; background: #dfe7e4; color: var(--face-ink); box-shadow: 0 -8px 26px #04151a90; padding: .6rem max(1rem, env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom)) }
+    #tour[hidden] { display: none }
+    #tour .in { display: flex; align-items: center; gap: .55rem; width: min(1080px, 100%); margin-inline: auto }
+    #tour .lab { flex: 1; min-width: 0; line-height: 1.4; font-size: .95rem } #tour .t-name { font-weight: 900; display: block }
+    #tour .t-cap { display: none; margin: .3rem 0 0; min-height: 4.5em; line-height: 1.5; font-size: 1rem; font-weight: 500 } #tour :focus-visible { outline-color: #0b5c74 }
+    .t-fill { position: absolute; inset: 0 0 auto; height: 4px; background: #17505f; transform-origin: left; transform: scaleX(0) }
+    .touring { scroll-padding-bottom: calc(var(--tour, 5rem) + .5rem) } .touring body { padding-bottom: var(--tour, 5rem) }
+    .failed .needs-js, .failed.needs-js { display: none !important }
+    .rig details { margin: .9rem .3rem 0; overflow-x: auto } .rig summary { cursor: pointer; font-weight: 700 } .rig details table { width: 100%; margin-top: .5rem; border-collapse: collapse; font-size: .95rem } .rig details :is(th, td) { text-align: left; padding: .35rem .5rem; border-top: 1px solid #9fb0ae }
+    @media (max-width: 720px) {
+      html body { font-size: 16.5px } .spec { grid-template-columns: 1fr 1fr } .spec div { padding: .8rem .95rem } .spec dd { font-size: 1.12rem } .toc { columns: 1 }
+      .rig .cap { min-height: 5.1em } button.key { padding-inline: .75rem } .keys input[type=range] { order: 5; flex-basis: 70% }
+      #tour .in { flex-wrap: wrap } #tour .lab { flex-basis: 100% } #tour .t-name { display: inline; margin-right: .6rem } #tour .t-cap { display: block } #tour .key { flex: 1; padding-inline: .3rem }
+      .tw th, .tw td { padding-inline: .7rem }
+      .tw .num td { white-space: nowrap } .tw .num :is(th, td) { padding-inline: .42rem } .tw .wide { min-width: 40rem }
+      .tw .stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .tw .stack :is(tbody, tr, th, td) { display: block } .tw .stack tr { border-top: 1px solid var(--line); padding: .7rem 0 }
+      .tw .stack :is(th, td) { white-space: normal; border: 0; padding: .15rem .9rem } .tw .stack td::before { content: attr(data-l); display: block; color: var(--soft); font-size: .9rem }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+<body>
+<main><article>
+<header class="wrap pt-10 md:pt-16 pb-10">
+  <p class="m-0 mb-4 text-right text-[.98rem]"><a class="underline underline-offset-4 text-[#76dcec] hover:text-white" hreflang="zh-Hant-TW" lang="zh-Hant-TW" href="UART通訊原理-動畫看懂TX-RX接線-訊框與鮑率.html">中文版</a></p>
+  <h1>How UART works, explained with the letter A</h1>
+  <p class="mt-5 mb-3 text-lg">UART (universal asynchronous receiver/transmitter) is an interface that moves data between two electronic devices one bit at a time, using a single data wire in each direction. GPS modules use it to report positions, and circuit boards use it to send debug messages to a computer.</p>
+  <p class="mb-0 text-lg">This page follows the letter A from a circuit board to a computer screen. The sender is a microcontroller (MCU), the small computer chip that runs the program on the board. Each step shows what happens on the wire and why it is done that way.</p>
+  <div class="needs-js flex flex-wrap gap-3 mt-6">
+    <button type="button" class="btn a" data-tour>Play from step one</button>
+    <a class="btn b" href="#lab">Open the simulator</a>
+  </div>
+  <figure class="rig" data-scene="hero">
+    <div class="sets needs-js"><label>Type a character <input class="txt one" maxlength="1" value="A" data-set="ch" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="msg" role="status"></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="UART waveform for one character. The line drops from idle high, then carries the start bit, eight data bits and the stop bit."></canvas></div>
+    <noscript><div class="screen"><div class="wave" role="img" aria-label="8N1 waveform of the letter A: idle high, start low, data 1 0 0 0 0 0 1 0, stop high, idle high">
+      <span class="h">Idle</span><span class="l e c-start">Start</span><span class="h e c-data">1</span><span class="l e c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="h e c-data">1</span><span class="l e c-data">0</span><span class="h e c-stop">Stop</span><span class="h">Idle</span>
+    </div></div></noscript>
+    <figcaption><p class="cap">To send A, the voltage on the wire goes high and low in this order. The whole thing takes about a thousandth of a second.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <nav class="mt-8" aria-label="Chapters">
+    <ol class="toc">
+      <li><a href="#ascii">How the letter A becomes 0s and 1s</a></li>
+      <li><a href="#parallel">Sending eight bits over eight wires</a></li>
+      <li><a href="#serial">Sending eight bits over one wire</a></li>
+      <li><a href="#wiring">Why TX connects to RX</a></li>
+      <li><a href="#idle">Why the UART idle state is high</a></li>
+      <li><a href="#frame">What the start bit and stop bit do</a></li>
+      <li><a href="#lsb">Why UART sends the least significant bit first</a></li>
+      <li><a href="#baud">Baud rate sets the length of each bit</a></li>
+      <li><a href="#sampling">Why the receiver samples mid-bit</a></li>
+      <li><a href="#tolerance">How much baud rate error UART can tolerate</a></li>
+      <li><a href="#usb">Connecting an MCU to a computer with a USB-to-UART adapter</a></li>
+      <li><a href="#scope">Reading the letter A on an oscilloscope</a></li>
+      <li><a href="#lab">UART simulator</a></li>
+      <li><a href="#debug">Troubleshooting no data or garbled text</a></li>
+      <li><a href="#faq">UART FAQ</a></li>
+      <li><a href="#verify">Check your setup with the letter U</a></li>
+      <li><a href="#refs">Sources</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="wrap art">
+<section class="ch" id="ascii">
+  <h2>How the letter A becomes 0s and 1s</h2>
+  <p>An MCU does not recognize letters. It only handles numbers, so A needs a number first. If every device picked its own, one side could send 65 and the other would not know which letter that meant. Both sides therefore use the same lookup table, called ASCII, in which capital A is 65.</p>
+  <p>Inside the MCU, numbers are stored in binary, where each digit is 0 or 1 and is called a bit. Eight bits make a byte, the basic unit of storage. As eight bits, 65 is <span class="n">0100 0001</span>. That is hard to read, so engineers usually replace every four bits with one hexadecimal digit. 0100 is 4 and 0001 is 1, which gives 0x41. The 0x prefix marks the number as hexadecimal.</p>
+  <p>The eight bits are numbered D0 to D7 from right to left, and each step to the left doubles the value. D0 is worth 1 and D6 is worth 64. In A, only D6 and D0 are 1, and 64 + 1 = 65.</p>
+  <h3>On the wire, 0 and 1 are two voltages</h3>
+  <p>A wire carries voltage, not numbers. In a 3.3 V circuit, a level close to 3.3 V is called high and stands for 1. A level close to 0 V is called low and stands for 0. Using only two levels leaves room for noise. If 3.3 V sags to 3.0 V, it is still clearly high.</p>
+  <p>To send A, the sender turns 0100 0001 into a set of high and low levels, and the receiver puts them back in the same numbered positions to get 0x41.</p>
+  <figure class="rig" data-scene="ascii" data-chapter="How the letter A becomes 0s and 1s">
+    <div class="sets needs-js"><label>Try another character <input class="txt one" maxlength="1" value="A" data-set="ch" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="msg" role="status"></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of a character converted to decimal, to hexadecimal, and then to eight bits labeled D7 to D0"></canvas></div>
+    <figcaption><p class="cap">The ASCII code of A is 65, or 0x41, which is 0100 0001 as eight bits.<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="parallel">
+  <h2>Sending eight bits over eight wires</h2>
+  <p>With eight bits to send, the most direct method gives each bit its own wire. All eight wires switch together and D0 to D7 arrive at once. This is parallel communication.</p>
+  <p>It is fast, but it needs a lot of wires. Eight wires take eight MCU pins, and a small MCU may have only twenty or thirty in total, which leaves fewer for buttons, sensors and displays. The circuit board also needs eight traces. At higher speeds those traces must be close to the same length, otherwise some bits arrive before others and the receiver reads the wrong combination.</p>
+  <figure class="rig" data-scene="parallel" data-chapter="Sending eight bits over eight wires">
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of two MCUs joined by eight data wires, with eight bits moving from left to right together"></canvas></div>
+    <figcaption><p class="cap">Parallel communication sends D0 to D7 together over eight wires.<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="serial">
+  <h2>Sending eight bits over one wire</h2>
+  <p>To save pins, keep just one data wire. Since the line uses only two voltages, high and low, one wire can represent only one bit at a time. The eight bits have to line up and go one after another. The receiver collects all eight and rebuilds the byte. This is serial communication.</p>
+  <p>The pin count drops from eight to one, and the price is time. If each bit takes the same time, a byte takes eight times as long. Debug messages and sensor readings are small, so the extra time is usually acceptable.</p>
+  <figure class="rig" data-scene="serial" data-chapter="Sending eight bits over one wire">
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of two MCUs joined by one data wire, with eight bits sent one by one and rebuilt at the receiver"></canvas></div>
+    <figcaption><p class="cap">Serial communication sends the eight bits in order over one wire.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>UART, I²C, SPI and CAN are all serial interfaces. They differ in how many wires they use, how many devices they connect, and whether they have a clock wire. A clock wire keeps the beat. Each pulse tells the other side to read one bit. UART leaves this wire out, so both sides have to keep time on their own. Most of the chapters below deal with how they do that. For the four-wire SPI interface, see <a href="SPI協定-運作模式-CPOL-CPHA-與I2C比較.html" hreflang="zh-Hant-TW">SPI and I²C compared (in Chinese)</a>.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Comparison of four serial interfaces"><table class="wide">
+    <caption>Four common serial interfaces</caption>
+    <thead><tr><th scope="col">Interface<th scope="col">Clock<th scope="col">Signals<th scope="col">Topology<th scope="col">Typical uses</thead>
+    <tbody>
+      <tr><th scope="row">UART<td>No clock wire, both ends are set to the same speed in advance<td>TX, RX<td>One to one<td>Debug output, GPS and Bluetooth modules</tr>
+      <tr><th scope="row">I²C<td>SCL from the controller<td>SDA, SCL<td>Many devices, selected by address<td>Sensors, EEPROM</tr>
+      <tr><th scope="row">SPI<td>SCLK from the controller<td>SCLK, MOSI, MISO, CS<td>Many devices, selected by CS<td>Flash memory, displays, ADCs</tr>
+      <tr><th scope="row">CAN<td>No clock wire, resynchronizes on bit edges<td>CANH and CANL differential pair<td>Many nodes on a shared bus<td>Vehicles, industrial control</tr>
+    </table></div>
+</section>
+
+<section class="ch" id="wiring">
+  <h2>Why TX connects to RX</h2>
+  <p>UART uses separate pins for sending and receiving. The sending pin is TX (transmit) and the receiving pin is RX (receive). TX drives a voltage onto the wire, while RX only measures it. A voltage driven by one side has to be measured by the other, so TX of A goes to RX of B, and TX of B goes to RX of A. That is why the two wires cross.</p>
+  <p>What happens if TX is connected to TX? Both pins drive the same wire. When one outputs 3.3 V and the other outputs 0 V, they fight each other. The current rises and the pins may be damaged. Neither RX is connected to anything, so no data gets through.</p>
+  <p>With a separate wire for each direction, both sides can send at the same time without taking turns. If data only needs to go one way, one TX to RX wire plus ground is enough.</p>
+  <h3>Why GND must be connected too</h3>
+  <p>A voltage is the difference between two points. Saying that TX outputs 3.3 V means it is 3.3 V above its own ground (GND). If the two grounds are not connected, the receiver has no idea where the other side's 0 V is, and the levels it measures mean nothing. Connecting GND gives both sides the same starting point.</p>
+  <figure class="rig" data-scene="wiring" data-chapter="Why TX connects to RX">
+    <div class="screen needs-js"><canvas role="img" aria-label="Wiring animation of two MCUs with TX and RX crossed and GND connected"></canvas></div>
+    <figcaption><p class="cap">TX of A goes to RX of B, TX of B goes to RX of A, and the grounds are joined.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>None of these three wires is a clock. Each side keeps time with its own clock, which is what "asynchronous" in the full name means. With nobody keeping the beat, the receiver has to answer two questions by itself. When does the data start, and when should each bit be read? The next two chapters answer the first one.</p>
+</section>
+
+<section class="ch" id="idle">
+  <h2>Why the UART idle state is high</h2>
+  <p>To notice when data starts, the receiver needs to know what the line looks like when there is no data. A wire always has some voltage, so even with nothing to send it has to rest at high or low. UART rests at high, and this state is called idle.</p>
+  <p>To make a change visible, either choice would work. The line could rest high and drop, or rest low and rise. UART uses the first, partly for historical reasons and partly because it has a practical benefit.</p>
+  <p>The history goes back to telegraphs and teleprinters. Some early systems kept current flowing while the line was idle, to show that the line and the transmitter were intact. That idle state corresponds to logic 1, and later serial equipment kept the convention. On a modern MCU pin, logic 1 is a high voltage.</p>
+  <p>The practical benefit is that faults are easier to spot. If TX accidentally touches ground, the line stays at 0 V. With an idle-low line, that would look exactly like having no data. With an idle-high line, a level that stays low is abnormal, and the receiver can tell.</p>
+  <figure class="rig" data-scene="idle" data-chapter="Why the UART idle state is high">
+    <div class="screen needs-js"><canvas role="img" aria-label="Comparison of two idle levels. With idle low, the waveform looks the same before and after TX touches ground. With idle high, the line falls to low and the fault is visible."></canvas></div>
+    <figcaption><p class="cap">With idle high, a TX wire that touches ground holds the line at 0 V, and the receiver can see that something is wrong.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <h3>Why an unconnected RX needs a pull-up resistor</h3>
+  <p>When RX is left unconnected, nothing sets its voltage and noise can push it up and down. The receiver may take one of those dips for the start of data and report characters nobody sent. The usual fix is a resistor between RX and the supply, called a pull-up resistor, which holds RX high, the idle level, when there is no signal. Many MCUs have one built in that software can enable. The trade-off is that a broken wire also reads high, just like idle. When RX stays high, the receiver cannot tell whether the other device has nothing to send, is powered off or is disconnected. To check that, programs usually have the devices report to each other at regular intervals.</p>
+</section>
+
+<section class="ch" id="frame">
+  <h2>What the start bit and stop bit do</h2>
+  <p>The idle line is high, so announcing new data requires a visible change. UART starts with the rightmost bit (the next chapter explains why), so the first bit sent for A is 1, which is also high. Placed straight after idle, it would look like no change at all, and the receiver would miss the beginning.</p>
+  <p>UART solves this by always putting a low level in front of the data, called the <strong class="c-start">start bit</strong>. Whether the first data bit is 0 or 1, the line always goes from high to low first, and the receiver starts timing at that moment.</p>
+  <p>After the <strong class="c-data">data bits</strong>, UART always adds a high level, called the <strong class="c-stop">stop bit</strong>. It does two jobs. First, it brings the line back to high. The last bit of A, D7, is 0. Without a stop bit, the low level of the next start bit would merge with D7, there would be no high-to-low change, and the receiver would not notice the next character. Second, it is a check. The receiver looks at the line when the stop bit is due, and if it reads low instead of high, it knows something went wrong.</p>
+  <p>The start bit, data bits and stop bit together form a frame. One A takes 1 + 8 + 1 = 10 bit times. If more data is waiting, the next start bit can follow immediately. If not, the line simply stays high and is idle again.</p>
+  <figure class="rig" data-scene="frame" data-chapter="What the start bit and stop bit do">
+    <div class="sets needs-js">
+      <label>Data bits <select data-set="data" data-num><option>7<option selected="selected">8</select></label>
+      <label>Parity <select data-set="parity"><option value="N" selected="selected">None<option value="E">Even<option value="O">Odd</select></label>
+      <label>Stop bits <select data-set="stop" data-num><option selected="selected">1<option>2</select></label>
+    </div>
+    <div class="screen needs-js"><canvas role="img" aria-label="The frame for the letter A drawn over time: idle, start bit, data bits, optional parity bit, stop bit"></canvas></div>
+    <figcaption><p class="cap">An 8N1 frame for A has 1 start bit, 8 data bits and 1 stop bit.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>Because the stop bit is always high, normal data can hold the line low only for a limited time. With 8 data bits and no parity, the longest case is the start bit plus eight 0s, or 9 bit times. If the line is still low when the stop bit is due, the receiver reports a framing error. If it stays low even longer, some chips also report a break condition. This check is how the shorted TX wire in the previous chapter is noticed.</p>
+  <h3>The parity bit checks for errors</h3>
+  <p>Noise can turn a 1 into a 0. The <strong class="c-parity">parity bit</strong> is one extra bit after the data that gives the receiver a chance to notice. Even parity makes the total number of 1s, including the parity bit, even. Odd parity makes it odd. A has two 1s, which is already even, so even parity sends 0 and odd parity sends 1.</p>
+  <p>If one data or parity bit changes on the way, the number of 1s goes from even to odd or from odd to even, and the receiver reports a parity error. If two of them change, odd stays odd and even stays even, so the error goes unnoticed. Since parity catches only some errors and costs one bit time, many designs leave it out. When a reliable check is needed, a check value is calculated from a whole block of data and sent after it. The common method is called CRC (cyclic redundancy check).</p>
+  <h3>What 8N1 means</h3>
+  <p>Frame settings are usually written as three characters. In 8N1, 8 is the number of data bits, N means no parity, and 1 is the number of stop bits. It is the most common setting today. Both ends must use the same one. The wire carries only high and low levels, so the receiver has no way to tell which part is data and which is a check bit.</p>
+</section>
+
+<section class="ch" id="lsb">
+  <h2>Why UART sends the least significant bit first</h2>
+  <p>Binary numbers are written with the most significant bit on the left. UART normally sends them the other way round. It sends D0, the rightmost or least significant bit (LSB), first, then D1, D2 and so on to D7. A is written <span class="n">0100 0001</span>, but it appears on the wire as <span class="n">1 0 0 0 0 0 1 0</span>.</p>
+  <p>Data gets across either way, as long as both ends agree on the order. The American standard for sending ASCII serially, ANSI X3.15, compared both orders and chose LSB first, mainly because it is easy to extend. ASCII originally had only 7 bits, D0 to D6. To add an eighth bit, D7 simply goes at the end and the first seven keep their positions. With the highest bit first, the new D7 would go in front and every other bit would move back by one.</p>
+  <p>You need to know the order to read a waveform. Time on an oscilloscope runs from left to right, so 1000 0010 on the screen is D0 to D7. To write it as a number, reverse it to 0100 0001, which is 0x41.</p>
+  <figure class="rig" data-scene="lsb" data-chapter="Why UART sends the least significant bit first">
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of the eight bits of 0x41 moving from D0 to D7 into the transmission order"></canvas></div>
+    <figcaption><p class="cap">The value is written 0100 0001. On the wire the order is 1 0 0 0 0 0 1 0.<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="baud">
+  <h2>Baud rate sets the length of each bit</h2>
+  <p>The start bit tells the receiver when the data starts. The second question is when to read each bit. D1 to D5 of A are five 0s in a row. On the wire that is one long low level with no marks in it. The receiver has to know how long one bit is to work out that this stretch is five 0s rather than four or six.</p>
+  <p>The length of a bit comes from the baud rate, which is the number of symbols sent per second. In UART one symbol is one bit, so 9600 baud means 9600 bits per second. Divide one second into 9600 equal parts and you have the length of one bit.</p>
+  <p class="eq">Bit time = 1 second ÷ 9600 ≈ 104.17 µs</p>
+  <p>µs stands for microsecond, one millionth of a second. There is no clock wire, and nothing on the line announces the speed, so both ends must be set to the same baud rate beforehand. 9600 and 115200 are common choices. Other values work too, as long as both ends match.</p>
+  <figure class="rig" data-scene="baud" data-chapter="Baud rate sets the length of each bit">
+    <div class="sets needs-js"><label>Compare with <select data-set="baud" data-num><option value="19200" selected="selected">19200<option value="38400">38400<option value="57600">57600<option value="115200">115200</select></label></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="Frames for the letter A at 9600 baud and at a higher baud rate on the same time axis"></canvas></div>
+    <figcaption><p class="cap">At 9600 baud one bit lasts about 104.17 µs and an 8N1 frame about 1.04 ms.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>One byte takes 10 bit times, so 9600 divided by 10 gives at most 960 bytes per second. At 115200 baud the limit is 11,520. A higher baud rate is faster, but each bit is shorter, and the receiver is more likely to read before the voltage has settled. With long cables or a lot of interference, a lower baud rate is more reliable.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Common baud rates"><table class="num">
+    <caption>Common baud rates and 8N1 frame times</caption>
+    <thead><tr><th scope="col">Baud<th scope="col">1 bit<th scope="col">1 frame<th scope="col">Max bytes/s</thead>
+    <tbody>
+      <tr><td class="n">9600<td>104.17 µs<td>1,041.67 µs<td>960</tr>
+      <tr><td class="n">19200<td>52.08 µs<td>520.83 µs<td>1,920</tr>
+      <tr><td class="n">38400<td>26.04 µs<td>260.42 µs<td>3,840</tr>
+      <tr><td class="n">57600<td>17.36 µs<td>173.61 µs<td>5,760</tr>
+      <tr><td class="n">115200<td>8.68 µs<td>86.81 µs<td>11,520</tr>
+      <tr><td class="n">230400<td>4.34 µs<td>43.40 µs<td>23,040</tr>
+      <tr><td class="n">460800<td>2.17 µs<td>21.70 µs<td>46,080</tr>
+      <tr><td class="n">921600<td>1.09 µs<td>10.85 µs<td>92,160</tr>
+      <tr><td class="n">1000000<td>1.00 µs<td>10.00 µs<td>100,000</tr>
+      <tr><td class="n">1500000<td>0.67 µs<td>6.67 µs<td>150,000</tr>
+      <tr><td class="n">2000000<td>0.50 µs<td>5.00 µs<td>200,000</tr>
+      <tr><td class="n">3000000<td>0.33 µs<td>3.33 µs<td>300,000</tr>
+    </table></div>
+  <p>Rates of 1 Mbaud and above are used where there is a lot of data, such as heavy debug logging, firmware download, or the boot console of a single-board computer. Rockchip boards commonly use 1500000 baud for the console, and USB-to-UART chips such as the FT232R go up to 3000000 baud. That figure comes from the chip's internal 48 MHz clock. 48,000,000 ÷ 16 is exactly 3,000,000, with no rounding error. Before using such a rate, check that the MCU, the adapter and the computer's driver all support it. Some older adapters do not.</p>
+</section>
+
+<section class="ch" id="sampling">
+  <h2>Why the receiver samples mid-bit</h2>
+  <p>Knowing where the data starts and that each bit lasts 104.17 µs, the receiver can work out when to read. But 104 µs is a long window. Which moment should it pick?</p>
+  <p>The boundary between two bits is a poor choice. A voltage needs time to change, so a reading taken right there may return the previous bit or the next one. The two clocks also differ slightly, so the planned moment will be a little early or late. The middle of a bit is as far as possible from both boundaries. The voltage has settled, and a small timing error still lands inside the same bit.</p>
+  <p>The receiver treats the high-to-low change as time zero. A common approach is to wait half a bit (about 52 µs) and look again, accepting the start bit only if the line is still low. A brief dip that has already recovered is noise and is rejected here. To reach the middle of D0, the receiver has to pass the whole start bit and half of D0, which is 1.5 bit times.</p>
+  <p class="eq">D0 sample time = 1.5 ÷ 9600 s = 156.25 µs</p>
+  <p>After that it reads once every 104.17 µs to get D1 to D7. At 9.5 bit times it checks the stop bit. If the line is high, the byte is accepted. If it is low, the receiver reports a framing error.</p>
+  <figure class="rig" data-scene="sampling" data-chapter="Why the receiver samples mid-bit">
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of the receiver sampling the middle of each bit of A and rebuilding 0x41"></canvas></div>
+    <figcaption><p class="cap">The receiver reads D0 at 156.25 µs and one more bit every 104.17 µs after that.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <div class="tw" tabindex="0" role="region" aria-label="Sample times"><table class="num">
+    <caption>Sample times for the letter A at 9600 baud</caption>
+    <thead><tr><th scope="col">Bit<th scope="col">Bits from edge<th scope="col">Time<th scope="col">Value</thead>
+    <tbody>
+      <tr><td class="c-start">Start<td>0.5<td>52.08 µs<td>0</tr>
+      <tr><td class="c-data">D0<td>1.5<td>156.25 µs<td>1</tr>
+      <tr><td class="c-data">D1<td>2.5<td>260.42 µs<td>0</tr>
+      <tr><td class="c-data">D2<td>3.5<td>364.58 µs<td>0</tr>
+      <tr><td class="c-data">D3<td>4.5<td>468.75 µs<td>0</tr>
+      <tr><td class="c-data">D4<td>5.5<td>572.92 µs<td>0</tr>
+      <tr><td class="c-data">D5<td>6.5<td>677.08 µs<td>0</tr>
+      <tr><td class="c-data">D6<td>7.5<td>781.25 µs<td>1</tr>
+      <tr><td class="c-data">D7<td>8.5<td>885.42 µs<td>0</tr>
+      <tr><td class="c-stop">Stop<td>9.5<td>989.58 µs<td>1</tr>
+    </table></div>
+  <h3>Why each bit is checked 16 times</h3>
+  <p>A start bit can arrive at any moment, so the receiver has to keep watching the line. If it looked only once per bit, most of a bit could pass before it noticed the drop. The starting point would be off, and so would every later sample. Many UARTs therefore look 16 times per bit, which is called oversampling. At 9600 baud that is about once every 6.51 µs, and the starting point is off by at most one sixteenth of a bit.</p>
+  <p>With 16 steps per bit, the middle is step 8. Some chips also read three steps around the middle and keep the value that appears at least twice. If noise affects only one of the three, the other two still give the right value.</p>
+  <h3>Complete UART timing diagram for the letter A</h3>
+  <p>Putting the rules so far into one picture gives the full path of A from idle to start, data and stop. The dots mark where the receiver reads.</p>
+  <figure class="my-6"><div class="overflow-x-auto rounded-lg" tabindex="0" role="region" aria-label="Timing diagram, scrollable"><img src="images/uart/uart-8n1-frame-letter-a-en.webp" width="1600" height="640" loading="lazy" decoding="async" class="block w-full min-w-[680px] h-auto" alt="UART 8N1 timing diagram. The letter A (0x41) at 9600 baud: idle high, start bit low, D0 to D7 as 1 0 0 0 0 0 1 0, stop bit high. Each bit lasts 104.17 microseconds and is sampled in the middle."></div>
+  <figcaption class="mt-2 text-[.98rem]">Timing of the letter A (0x41) at 9600 baud, 8N1</figcaption></figure>
+  <dl class="spec">
+    <div><dt>Data<dd>0x41, 0100 0001</div>
+    <div><dt>Order on the wire<dd>1 0 0 0 0 0 1 0</div>
+    <div><dt>Length of one bit<dd>104.17 µs</div>
+    <div><dt>One frame<dd>10 bits, 1.04 ms</div>
+    <div><dt>D0 sample time<dd>156.25 µs after the start</div>
+    <div><dt>Maximum throughput<dd>960 bytes per second</div>
+  </dl>
+</section>
+
+<section class="ch" id="tolerance">
+  <h2>How much baud rate error UART can tolerate</h2>
+  <p>Each side uses its own clock, and no two clocks are exactly alike. The receiver lines up with the sender only once, at the start bit. After that it counts on its own, and the error adds up bit by bit. If the receiver's bit time is 1% too long, the D0 sample is off by 1.5% of a bit and the stop bit sample by 9.5%.</p>
+  <p>A sample starts out in the middle of a bit, half a bit away from the boundary. If it drifts by more than half a bit, it reads the neighbor. In 8N1 the last sample is at 9.5 bit times and drifts the most. If that one stays inside, all the earlier ones do too.</p>
+  <p class="eq">9.5 × |error| &lt; 0.5, so |error| &lt; 0.5 ÷ 9.5 ≈ 5.26%</p>
+  <p>The error here is the difference between the receiver's bit time and the sender's. In terms of baud rate, the stop bit sample reaches the boundary when the receiver is 5% slow or about 5.56% fast. Drag the slider to watch the samples cross the boundary. The figure assumes two A characters sent back to back.</p>
+  <p>When the next start bit arrives, the receiver lines up again and the error starts from zero. As long as each frame is within the limit, the drift does not grow, however much data is sent.</p>
+  <p>The more bits there are before the stop bit, the longer the receiver counts on its own and the smaller the allowed error. 8E1 adds a parity bit, which moves the stop bit sample to 10.5 bit times and lowers the limit to 0.5 ÷ 10.5 ≈ 4.76%. As a baud rate that is about 4.55% slow or 5% fast. A second stop bit does not change the sample time, because the receiver checks the first one. It does keep the line high for one more bit time, which gives a slow receiver more time before the next frame.</p>
+  <figure class="rig" data-scene="tolerance" data-chapter="How much baud rate error UART can tolerate">
+    <div class="sets needs-js"><label>Sender baud <select data-set="baud" data-num><option value="9600" selected="selected">9600<option value="115200">115200<option value="921600">921600<option value="3000000">3000000</select></label><label class="flex-1 basis-64 min-w-0 flex-wrap">Receiver error <input class="flex-1 min-w-[6rem]" type="range" min="-8" max="8" step="0.1" value="0" data-set="err" data-num> <span class="errv n !text-[#14303a] w-14 shrink-0 text-right">0.0%</span></label></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="Sample points drifting away from the middle of each bit when the receiver's baud rate is off"></canvas></div>
+    <figcaption><p class="cap">A fast receiver samples earlier and earlier, a slow one later and later. The stop bit is affected most.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <h3>Does the limit change at higher baud rates?</h3>
+  <p>The baud rate does not appear in the formula above. Suppose the receiver's bit time is 2% too long. That adds 2.08 µs per bit at 9600 baud, but only 0.0067 µs at 3000000 baud. The error shrinks along with the bit, so as far as the two clocks are concerned, the percentage limit is the same.</p>
+  <p>What does not shrink is the time a voltage needs to change. After each change the line takes a moment to settle, and long wires, level shifters and isolators usually make it slower. The hardware sets this time, and raising the baud rate does not shorten it. Suppose a reading is reliable only 0.1 µs after each change. That is 0.1% of a bit at 9600 baud and 30% of a bit at 3000000 baud.</p>
+  <p>At 3000000 baud, the stop bit begins at 9 bit times and needs another 0.3 to settle, so the earliest reliable reading is at 9.3. The receiver normally reads at 9.5. It can run at most 9.5 ÷ 9.3 ≈ 1.0215 times as fast, or 2.15% fast. The table shows the same calculation for other baud rates.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="Baud rate and tolerance"><table class="num">
+    <caption>How fast an 8N1 receiver may run if the voltage needs 0.1 µs to settle</caption>
+    <thead><tr><th scope="col">Baud<th scope="col">Half a bit<th scope="col">0.1 µs share<th scope="col">Fast limit</thead>
+    <tbody>
+      <tr><td class="n">9600<td>52.08 µs<td>0.1%<td>5.54%</tr>
+      <tr><td class="n">115200<td>4.34 µs<td>1.2%<td>5.42%</tr>
+      <tr><td class="n">921600<td>0.54 µs<td>9.2%<td>4.49%</tr>
+      <tr><td class="n">3000000<td>0.17 µs<td>30.0%<td>2.15%</tr>
+    </table></div>
+  <p>0.1 µs is an assumed value for comparison. The real figure depends on the chips and the wiring, and is usually shorter for a short direct connection. High baud rates have two more common limits. The baud rate is made by dividing a clock, and a higher rate means a smaller divisor. If it does not divide evenly, rounding usually causes a larger error. A later section works this out for 115200 baud. Some chips also drop from 16 checks per bit to 8 to reach higher speeds, which makes the starting point less precise. The higher the baud rate, the more accurate the clocks and the shorter the wires need to be.</p>
+  <h3>How much margin to leave in a real design</h3>
+  <p>The starting point can be off by a sixteenth of a bit, voltages take time to change, and lines pick up noise, so chip specifications are stricter than the theoretical limit. For example, ST's RM0090 manual allows 3.75% for a 10-bit frame with 16x oversampling, three samples per bit and an integer divisor. Microchip splits the total tolerance equally between the two ends and recommends at most ±2% at each end for 8 data bits, no parity and 16x oversampling.</p>
+  <p>What matters is the difference between the two ends. A sender that is 1% fast and a receiver that is 1% slow are about 2% apart. If both are 1% fast, there is almost no difference. The clock source makes a difference. A crystal oscillator is usually well under 1%. The RC oscillator built into an MCU is cheaper, but its frequency changes with temperature, so check the datasheet for its error over the full temperature range.</p>
+</section>
+
+<section class="ch" id="usb">
+  <h2>Connecting an MCU to a computer with a USB-to-UART adapter</h2>
+  <p>The TX and RX pins of an MCU cannot go straight to a computer's USB port. USB uses different voltages, a different data format and a different communication protocol, so neither side would understand the other. A USB-to-UART adapter does the conversion. One side connects to TX, RX and GND of the MCU, and the other plugs into USB. The computer shows it as a serial port, with a name such as COM3 on Windows.</p>
+  <p>Some development boards already include this function and only need a USB cable. On those boards the UART pins may already be connected to the built-in converter. Check the manual before adding an external adapter and use a different set of pins, so that two TX pins never drive the same RX.</p>
+  <figure class="rig" data-scene="bridge" data-chapter="Connecting an MCU to a computer with a USB-to-UART adapter">
+    <div class="screen needs-js"><canvas role="img" aria-label="Animation of an MCU sending the letter A through a USB-to-UART adapter to a computer, where the serial terminal keeps showing A"></canvas></div>
+    <figcaption><p class="cap">The adapter turns the MCU's UART signal into USB, and the terminal shows the received A.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <div class="tw" tabindex="0" role="region" aria-label="Wiring table"><table class="stack">
+    <caption>Wiring between an MCU and a USB-to-UART adapter</caption>
+    <thead><tr><th scope="col">MCU<th scope="col">USB-to-UART adapter<th scope="col">Purpose</thead>
+    <tbody>
+      <tr><th scope="row">TX<td data-l="USB-to-UART adapter">RXD<td data-l="Purpose">MCU to computer</tr>
+      <tr><th scope="row">RX<td data-l="USB-to-UART adapter">TXD<td data-l="Purpose">Computer to MCU</tr>
+      <tr><th scope="row">GND<td data-l="USB-to-UART adapter">GND<td data-l="Purpose">Shared 0 V reference</tr>
+      <tr><th scope="row">Board already powered<td data-l="USB-to-UART adapter">Leave VCC unconnected<td data-l="Purpose">Keeps two power supplies from fighting</tr>
+    </table></div>
+  <p>Check the voltages on both sides before wiring. Connecting a 5 V TX to an RX that tolerates only 3.3 V may destroy the pin. In the other direction, a 5 V device may not accept a 3.3 V output as a 1. The datasheet gives four numbers to compare. For the sender, VOH is the lowest voltage it guarantees for a high output and VOL the highest for a low output. For the receiver, VIH is the lowest voltage that counts as high and VIL the highest that counts as low. VOH must be above VIH and VOL below VIL. Check each direction, and add a level shifter if either one fails. Signal voltage and supply voltage are separate matters. FTDI's TTL-232R-3V3 cable, for example, has 3.3 V signals but still outputs 5 V on VCC.</p>
+  <p>The RS-232 ports on older computers and industrial equipment cannot connect directly to an MCU either. The frame is the same as UART, but RS-232 uses positive and negative voltages. A receiver reads +3 V to +15 V as 0 and −3 V to −15 V as 1. A converter such as the MAX3232 is needed in between.</p>
+  <h3>What the program has to do</h3>
+  <p>The program has only two jobs. It sets the baud rate and frame format, then hands over the bytes. The UART hardware inside the MCU adds the start and stop bits and times each bit. The code below is a sketch. Function names differ between chip vendors' libraries.</p>
+<pre tabindex="0"><code>uart_init(9600, 8, 'N', 1);   /* 9600 baud, 8 data bits, no parity, 1 stop bit */
+
+uint8_t data = 'A';           /* compiles to 0x41 */
+
+while (1) {
+    uart_write(data);         /* send one byte */
+    delay_ms(100);            /* wait 100 ms so there is idle time between characters */
+}</code></pre>
+  <p>On the computer, open a serial terminal such as PuTTY or Tera Term, choose the right COM port, and use the same 9600 and 8N1 settings. Turn flow control off so that neither side waits for permission to send. A keeps appearing on the screen.</p>
+  <h3>Why the actual rate is not exactly 9600</h3>
+  <p>An MCU derives the baud rate by dividing its own clock. Take a 16 MHz clock (16 million cycles per second) with 16x oversampling. At 9600 baud the line has to be checked 9600 × 16 = 153,600 times per second, so the clock must be divided by 104.17.</p>
+  <p class="eq">16,000,000 ÷ (16 × 9600) ≈ 104.17</p>
+  <p>A chip that supports only integers uses 104, which gives 9,615 baud, an error of +0.16% that causes no trouble. For 115200 baud the same clock gives 8.68. Rounded to 9, the actual rate is only 111,111 baud, an error of −3.5%. That is beyond the ±2% per end recommended in the previous chapter, so a small error at the other end or some noise can be enough to garble the text. The smaller the divisor, the more rounding usually matters, so high baud rates need a closer check. The fix is a clock frequency that divides evenly or a chip with a fractional divider.</p>
+  <p>The clock frequency set in the program must also match the one the chip really runs at. If it does not, the baud rate is off by the same proportion and the terminal shows garbage.</p>
+</section>
+
+<section class="ch" id="scope">
+  <h2>Reading the letter A on an oscilloscope</h2>
+  <p>An oscilloscope plots voltage over time, so it shows exactly what TX sends. The ground clip of a bench oscilloscope is usually tied to mains earth, so first make sure that the board's GND can safely be connected to earth. If you are not sure, do not connect it. Then attach the ground clip to GND, and only after that touch the probe tip to TX of the MCU.</p>
+  <p>The waveform never stops moving. A trigger makes the oscilloscope start each drawing at the same kind of change, so the picture stands still. The start bit goes from high to low, so choose a falling edge and a level halfway between 0 V and 3.3 V, about 1.65 V. Set the horizontal scale to 200 µs per division. A frame is about 1,042 µs, or 5.2 divisions, which fits well on the usual 10-division screen.</p>
+  <p>Start from a stretch of idle high and look to the right. The first falling edge is the start bit. D0 is high. D1 to D5 are five 0s, so the line stays low for about 521 µs without any edges. D6 goes high, D7 goes low, and the stop bit returns to high. The data reads 1 0 0 0 0 0 1 0, and reversed it is 0x41.</p>
+  <figure class="rig" data-scene="scope" data-chapter="Reading the letter A on an oscilloscope">
+    <div class="sets needs-js">
+      <label>Horizontal scale <select data-set="tb" data-num><option value="50">50 µs/div<option value="100">100 µs/div<option value="200" selected="selected">200 µs/div<option value="500">500 µs/div</select></label>
+      <label>Cursor 1 <input type="range" min="-100" max="1200" step="0.1" value="104.2" data-set="ca" data-num></label>
+      <label>Cursor 2 <input type="range" min="-100" max="1200" step="0.1" value="208.4" data-set="cb" data-num></label>
+    </div>
+    <div class="screen needs-js"><canvas role="img" aria-label="Simulated oscilloscope screen with the 9600 baud waveform of A, a decode row and time cursors"></canvas></div>
+    <figcaption><p class="cap">At 200 µs per division, one bit is about half a division and the whole frame about 5.2 divisions.<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>Next, place the two cursors at the two ends of D0. The distance is about 104 µs, or 0.52 of a 200 µs division, which matches the value calculated from the baud rate. Convert the measured time to seconds, take the reciprocal, and you have the baud rate.</p>
+  <p>The waveform of A has falling edges at the start bit, D1 and D7. When characters follow each other without a gap, the trigger may land in the middle of the data. Leave more time between characters, increase the trigger holdoff, or use the oscilloscope's UART trigger to lock onto the start bit.</p>
+</section>
+
+<section class="ch" id="lab">
+  <h2>UART simulator</h2>
+  <p>The sender and receiver have separate settings. Start with both at 9600 baud, 8N1 and send UART to see the receiver recover the same text. Then change one setting and compare the sample positions, received values and error flags. FE is a framing error and PE is a parity error. The simulator shows every received value, including those with error flags. Data can also be wrong without any flag. In the "Receiver 6% slow" example, the second character turns from A into P and no flag appears.</p>
+  <noscript><div class="tw"><table>
+    <caption>Five simulated cases. Both ends use 9600 baud and 8N1 unless stated otherwise (enable JavaScript to change the settings)</caption>
+    <thead><tr><th scope="col">Case<th scope="col">Sent<th scope="col">Received<th scope="col">Error flags</thead>
+    <tbody>
+      <tr><th scope="row">Matching settings<td>55 41 52 54<td>55 41 52 54<td>None</tr>
+      <tr><th scope="row">Receiver at 19200 baud<td>55 41 52 54<td>66 66 00 86 98 06 66<td>5 framing errors</tr>
+      <tr><th scope="row">Receiver 6% slow<td>55 41 52 54<td>D5 50 2A F5<td>1 framing error</tr>
+      <tr><th scope="row">Sender even parity, receiver odd parity<td>55 41 52 54<td>55 41 52 54<td>4 parity errors</tr>
+      <tr><th scope="row">Sending “café”<td>63 61 66 C3 A9<td>63 61 66 C3 A9<td>None</tr>
+    </table></div></noscript>
+  <figure class="rig needs-js" data-scene="lab">
+    <div class="sets"><button type="button" class="key" data-preset="{}">Matching</button><button type="button" class="key" data-preset='{"rb":19200}'>Double baud rate</button><button type="button" class="key" data-preset='{"re":-6}'>Receiver 6% slow</button><button type="button" class="key" data-preset='{"tp":"E","rp":"O"}'>Parity mismatch</button><button type="button" class="key" data-preset='{"msg":"café"}'>Non-English text</button></div>
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <fieldset><legend>Sender</legend><div class="sets !m-0">
+        <label>Text <input class="txt w-36" maxlength="24" value="UART" data-set="msg" autocomplete="off" spellcheck="false"></label>
+        <label>Baud <select data-set="tb"><option selected="selected">9600<option>19200<option>38400<option>115200</select></label>
+        <label>Data <select data-set="td"><option>7<option selected="selected">8</select></label>
+        <label>Parity <select data-set="tp"><option value="N">None<option value="E">Even<option value="O">Odd</select></label>
+        <label>Stop <select data-set="ts"><option>1<option>2</select></label></div></fieldset>
+      <fieldset><legend>Receiver</legend><div class="sets !m-0">
+        <label>Baud <select data-set="rb"><option selected="selected">9600<option>19200<option>38400<option>115200</select></label>
+        <label>Clock error <select data-set="re"><option value="-6">−6%<option value="-4">−4%<option value="-2">−2%<option value="0" selected="selected">0%<option value="2">+2%<option value="4">+4%<option value="6">+6%</select></label>
+        <label>Data <select data-set="rd"><option>7<option selected="selected">8</select></label>
+        <label>Parity <select data-set="rp"><option value="N">None<option value="E">Even<option value="O">Odd</select></label></div></fieldset>
+    </div>
+    <div class="screen scroll" tabindex="0" role="region" aria-label="Simulated waveform, scrollable"><canvas role="img" aria-label="Sender waveform and receiver sample points. Detailed results are listed in the text below."></canvas></div>
+    <div class="term mt-4"><small>Receiver terminal</small><span id="lab-out">UART</span><small>Hex <span id="lab-hex"></span></small></div>
+    <figcaption><p class="cap"><p id="lab-rate" class="m-0 text-[.95rem]"><div class="keys"></div>
+    <details><summary>Results byte by byte</summary><table><thead><tr><th scope="col">No.<th scope="col">Received<th scope="col">Start µs<th scope="col">Stop sample µs<th scope="col">Errors<tbody id="lab-rows"></table></details></figcaption>
+  </figure>
+  <p>The model uses ideal mid-bit sampling and checks only the first stop bit. Text is encoded as UTF-8, up to 12 bytes at a time, and anything longer is cut at a whole character. Real chips use oversampling and majority voting, so borderline cases may turn out slightly different.</p>
+</section>
+
+<section class="ch" id="debug">
+  <h2>Troubleshooting no data or garbled text</h2>
+  <p>Start with the wiring, because correct settings cannot help if the wires are wrong. Then check the baud rate and frame format. If both are correct, measure the bit width on TX with an oscilloscope and read the receiver's error flags.</p>
+  <div class="tw" tabindex="0" role="region" aria-label="UART troubleshooting table"><table class="stack">
+    <thead><tr><th scope="col">Symptom<th scope="col">Check first<th scope="col">How to confirm</thead>
+    <tbody>
+      <tr><th scope="row">Nothing received<td data-l="Check first">TX and RX crossed, GND connected, correct COM port<td data-l="How to confirm">Disconnect the signal wires between the adapter and the MCU, join the adapter's own TXD and RXD, and turn off local echo in the terminal. If typed characters come back, the path from the computer to the adapter works. Remove the jumper before reconnecting the MCU</tr>
+      <tr><th scope="row">Every character is wrong<td data-l="Check first">Baud rate on both ends, clock frequency in the program<td data-l="How to confirm">Have the MCU send U (0x55) repeatedly, measure the distance between neighboring edges, and convert it to a baud rate</tr>
+      <tr><th scope="row">Some characters are wrong<td data-l="Check first">Data bits and parity, baud rate error close to the limit<td data-l="How to confirm">Read the FE and PE flags and compare the frame settings of both ends</tr>
+      <tr><th scope="row">An occasional wrong character<td data-l="Check first">Cable length, grounding, nearby interference<td data-l="How to confirm">Lower the baud rate or shorten the cable and test again</tr>
+      <tr><th scope="row">Characters lost in long transfers<td data-l="Check first">Receiver not reading the previous byte in time<td data-l="How to confirm">Read the overrun flag (often called ORE). Use interrupts, which notify the program when data arrives, or DMA, which lets hardware move the data into memory</tr>
+      <tr><th scope="row">English is fine, other languages are garbled<td data-l="Check first">Text encoding of the source file and the terminal<td data-l="How to confirm">Set both to UTF-8</tr>
+    </table></div>
+</section>
+
+<section class="ch faq" id="faq">
+  <h2>UART FAQ</h2>
+  <details><summary>What is the difference between UART and USART?</summary><p>A USART adds a synchronous mode (the S stands for synchronous) that can output a clock. In asynchronous mode it behaves like an ordinary UART.</details>
+  <details><summary>Can swapping TX and RX cause damage?</summary><p>It can. When two TX pins are joined and one drives high while the other drives low, the current rises. In most cases nothing is received and swapping the wires fixes it, but leaving it wrong for long may damage the pins. Disconnect power and correct the wiring as soon as you notice.</details>
+  <details><summary>How are UART, RS-232 and RS-485 related?</summary><p>UART defines how bits are arranged into frames. RS-232 and RS-485 define the voltages on the line. The same UART can use either one through the matching transceiver. RS-485 uses differential signals and suits longer distances and multiple devices.</details>
+  <details><summary>How many devices can share one UART?</summary><p>A logic-level UART connects one device to one other. Two TX pins on the same wire conflict with each other. For more devices, use several UARTs, or use RS-485 with a protocol that decides who may talk.</details>
+  <details><summary>How long can UART wires be?</summary><p>There is no fixed length. It depends on the baud rate, cable capacitance, driver strength and noise. 3.3 V or 5 V logic levels suit short runs on one board or inside one enclosure. Outside the enclosure, RS-232 or RS-485 is the usual choice.</details>
+  <details><summary>Can UART send text in any language?</summary><p>Yes. UART only moves bytes, and the two ends agree on the text encoding. In UTF-8 an English letter is 1 byte and a common Chinese character is 3 bytes. With 8N1 at 9600 baud, 3 bytes take about 3.1 ms.</details>
+  <details><summary>Do I need RTS and CTS?</summary><p>Not always. RTS and CTS are hardware flow control lines that let a busy receiver ask the sender to pause. With little data, or a receiver that uses DMA, TX, RX and GND are usually enough, with flow control turned off at both ends. If only three wires are connected but CTS checking is on, the sender may wait forever for permission.</details>
+</section>
+
+<section class="ch" id="verify">
+  <h2>Check your setup with the letter U</h2>
+  <p>Change <code>'A'</code> to <code>'U'</code> in the program, flash it again, and use the new waveform to check the earlier steps. U is a good test because its ASCII code, 0x55, is <span class="n">0101 0101</span> in binary, with 0s and 1s alternating. With the start and stop bits added, the level changes at every bit. There are no runs of 0s to count, and the distance between neighboring edges is exactly one bit.</p>
+  <p class="!mb-0">It should be close to 104 µs at 9600 baud and close to 8.68 µs at 115200 baud. If the timing matches and the terminal shows U, the path from the MCU to the computer works. To test the other direction, type characters in the terminal and have the MCU send them back.</p>
+</section>
+
+<section class="ch refs" id="refs">
+  <h2 class="!text-xl">Sources</h2>
+  <ul class="list-disc pl-5 m-0 text-[.98rem]">
+    <li><a href="https://www.rfc-editor.org/rfc/rfc20.html" target="_blank" rel="noopener">RFC 20 ASCII format for Network Interchange</a></li>
+    <li><a href="https://www.govinfo.gov/content/pkg/GOVPUB-C13-8381f3badc5c5fad4e77cb243367b175/pdf/GOVPUB-C13-8381f3badc5c5fad4e77cb243367b175.pdf" target="_blank" rel="noopener">ANSI X3.15-1976</a>, reasons for LSB-first order in Appendix A</li>
+    <li><a href="https://www.st.com/resource/en/reference_manual/rm0090-stm32f407-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" target="_blank" rel="noopener">ST RM0090 reference manual, USART chapter</a>, Rev 23. Receiver tolerance in Table 145, break handled as a framing error</li>
+    <li><a href="https://www.analog.com/en/resources/technical-articles/determining-clock-accuracy-requirements-for-uart-communications.html" target="_blank" rel="noopener">Analog Devices, clock accuracy requirements for UART</a></li>
+    <li><a href="https://onlinedocs.microchip.com/oxy/GUID-4B3D771E-5647-4191-AD45-C897B0D23071-en-US-3/GUID-345CA83F-5C48-47EF-B658-C0ECE2ECF1FB.html" target="_blank" rel="noopener">Microchip SERCOM USART, asynchronous receiver tolerance</a></li>
+    <li><a href="https://onlinedocs.microchip.com/oxy/GUID-0C48BD90-048C-4F4F-9800-5D5269497C89-en-US-3/GUID-2966F8A6-816E-45CF-87A6-FB4C876E377D.html" target="_blank" rel="noopener">Microchip UART, start bit validation and mid-bit sampling</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter" target="_blank" rel="noopener">Wikipedia, UART</a>, telegraph origin of the idle-high line and the break condition</li>
+    <li><a href="https://ftdichip.com/products/ft232rl/" target="_blank" rel="noopener">FTDI FT232R</a>, up to 3 Mbaud, baud rate generator based on 48 MHz divided by 16</li>
+    <li><a href="https://docs.radxa.com/en/rock5/rock5itx/radxa-os/serial" target="_blank" rel="noopener">Radxa serial console guide</a>, Rockchip boards default to 1500000 8N1</li>
+    <li><a href="https://www.ti.com/document-viewer/lit/html/SLLA660" target="_blank" rel="noopener">TI SLLA660</a>, RX pull-up resistors and false start bits</li>
+    <li><a href="https://www.ti.com/lit/an/slla544/slla544.pdf" target="_blank" rel="noopener">TI SLLA544, RS-232 FAQ</a></li>
+    <li><a href="https://ftdichip.com/Support/Documents/DataSheets/Cables/DS_TTL-232R_CABLES.pdf" target="_blank" rel="noopener">FTDI TTL-232R cable datasheet</a></li>
+  </ul>
+</section>
+</div>
+</article></main>
+
+<footer class="border-t border-white/10 bg-[#091c22] py-12 text-center">
+  <p class="text-[13px] text-[#9dbdc0] m-0">Generated by <a href="https://wellstsai.com" target="_blank" rel="noopener" class="underline hover:text-white">wellstsai.com</a></p>
+  <p class="text-[13px] text-[#8fb0b4] mt-1 mb-0">Date: <time datetime="2026-12-19">December 19, 2026</time></p>
+</footer>
+
+<div id="tour" role="region" aria-label="Guided playback controls" hidden>
+  <div class="t-fill"></div>
+  <div class="in">
+    <div class="lab"><span class="t-name"></span><span class="t-where"></span><p class="t-cap" aria-hidden="true"></div>
+    <button type="button" class="key t-prev">Back</button><button type="button" class="key main t-play">Play</button><button type="button" class="key t-next">Next</button><button type="button" class="key t-exit">Exit</button>
+  </div>
+</div>
+
+<script id="uart-core">
+window.UartCore = (() => {
+  const parityBit = (value, bits, mode) => {
+    if (mode === 'N') return null;
+    let p = 0;
+    for (let i = 0; i < bits; i++) p ^= (value >> i) & 1;
+    return mode === 'E' ? p : p ^ 1;
+  };
+  const frame = (value, c) => {
+    const f = [{ k: 'start', v: 0, len: 1, n: 'Start' }];
+    for (let i = 0; i < c.data; i++) f.push({ k: 'data', v: (value >> i) & 1, len: 1, n: 'D' + i });
+    if (c.parity !== 'N') f.push({ k: 'parity', v: parityBit(value, c.data, c.parity), len: 1, n: 'Parity' });
+    for (let i = 0; i < c.stop; i++) f.push({ k: 'stop', v: 1, len: 1, n: 'Stop' });
+    return f;
+  };
+  const wave = (values, c, baud) => {
+    const segs = values.flatMap((v) => frame(v, c)), T = 1 / baud, falls = [];
+    let prev = 1;
+    segs.forEach((s, i) => { if (prev === 1 && s.v === 0) falls.push(i * T); prev = s.v; });
+    const at = (t) => {
+      const x = t / T, r = Math.round(x), near = Math.abs(x - r) < 1e-6, i = near ? r : Math.floor(x);
+      const v = (n) => (n < 0 || n >= segs.length ? 1 : segs[n].v);
+      return { t, v: v(i), edge: near && v(r - 1) !== v(r) };
+    };
+    return { segs, T, falls, at, end: segs.length * T };
+  };
+  const receive = (w, c, baud) => {
+    const T = 1 / baud, out = [];
+    let after = -1, n = 0;
+    for (;;) {
+      while (n < w.falls.length && w.falls[n] <= after + w.T * 1e-6) n++;
+      if (n >= w.falls.length) return out;
+      const e = w.falls[n], at = (k) => w.at(e + k * T);
+      const s0 = at(0.5);
+      if (s0.v !== 0) { out.edge ||= s0.edge; after = s0.t; continue; }
+      const samples = [s0];
+      let value = 0, k = 1.5, pe = false;
+      for (let i = 0; i < c.data; i++, k++) { const s = at(k); samples.push(s); value |= s.v << i; }
+      if (c.parity !== 'N') { const s = at(k++); samples.push(s); pe = s.v !== parityBit(value, c.data, c.parity); s.bad = pe; }
+      const stop = at(k); samples.push(stop); stop.bad = stop.v !== 1;
+      out.push({ t: e, value, pe, fe: stop.bad, samples });
+      after = stop.t;
+    }
+  };
+  return { parityBit, frame, wave, receive };
+})();
+</script>
+<script>
+(() => {
+  const C = window.UartCore;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const col = { idle: '#8fb0b4', start: '#ff9474', data: '#ffd257', parity: '#c9aeff', stop: '#76dcec', ink: '#eaf4f3', soft: '#9dbdc0', line: '#2f5560', grid: 'rgba(130,180,188,.17)', bad: '#ff7a7a', screen: '#08191f', block: '#173c47' };
+  const FONT = 'Barlow,"Noto Sans TC",sans-serif';
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2; };
+  const part = (x, a, b) => clamp((x - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const hex = (v, n = 2) => '0x' + v.toString(16).toUpperCase().padStart(n, '0');
+  const bin = (v) => v.toString(2).padStart(8, '0');
+  const bin4 = (v) => bin(v).slice(0, 4) + ' ' + bin(v).slice(4);
+  const num = (v, d = 2) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  const text = (g, s, x, y, o = {}) => {
+    g.font = `${o.w || 500} ${o.s || 14}px ${FONT}`;
+    g.fillStyle = o.c || col.ink; g.textAlign = o.a || 'center'; g.textBaseline = o.b || 'middle';
+    g.fillText(s, x, y);
+  };
+  const line = (g, pts, c, w = 2, dash = []) => {
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]);
+  };
+  const box = (g, x, y, w, h, o = {}) => {
+    g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, o.r ?? 4) : g.rect(x, y, w, h);
+    if (o.f) { g.fillStyle = o.f; g.fill(); }
+    if (o.c) { g.strokeStyle = o.c; g.lineWidth = o.lw || 1.5; g.stroke(); }
+  };
+  const dot = (g, x, y, r, c, ring) => {
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill();
+    if (ring) { g.strokeStyle = ring; g.lineWidth = 2; g.stroke(); }
+  };
+  const cell = (g, x, y, s, v, o = {}) => {
+    box(g, x, y, s, s * 1.12, { f: o.f || (v ? 'rgba(255,210,87,.2)' : '#102f39'), c: o.c || (v ? col.data : col.line) });
+    if (v !== null) text(g, String(v), x + s / 2, y + s * .58, { s: Math.max(13, s * .52), w: 600, c: v ? col.data : col.ink });
+  };
+  const chip = (g, x, y, w, h, name) => {
+    box(g, x, y, w, h, { f: col.block, c: '#4c7885', r: 5 });
+    text(g, name, x + w / 2, y + h / 2, { s: w < 80 ? 13 : 16, w: 600 });
+  };
+  const arrow = (g, x0, x1, y, label, c = col.ink, side = -1) => {
+    line(g, [[x0, y], [x1, y]], c, 1.5);
+    line(g, [[x0, y - 5], [x0, y + 5]], c, 1.5); line(g, [[x1, y - 5], [x1, y + 5]], c, 1.5);
+    text(g, label, (x0 + x1) / 2, y + side * 14, { s: 14, w: 600, c });
+  };
+  const trace = (g, segs, X, yH, yL, upto, o = {}) => {
+    let t = o.from ?? 0, prev = segs[0].v, i = 0;
+    const Y = (v) => (v ? yH : yL), sl = o.slope || 0;
+    for (const s of segs) {
+      const nx = segs[++i];
+      if (t >= upto) break;
+      const e = Math.min(t + s.len, upto), pts = [];
+      if (prev !== s.v) pts.push([X(t - sl), Y(prev)], [X(t + sl), Y(s.v)]); else pts.push([X(t), Y(s.v)]);
+      pts.push([Math.max(X(e - (e < upto && nx && nx.v !== s.v ? sl : 0)), pts[pts.length - 1][0]), Y(s.v)]);
+      line(g, pts, o.mono || col[s.k], o.w || 3);
+      prev = s.v; t += s.len;
+    }
+  };
+  const withIdle = (f, a = 1.2, b = 1.2) => [{ k: 'idle', v: 1, len: a }, ...f, { k: 'idle', v: 1, len: b }];
+  const total = (segs) => segs.reduce((n, s) => n + s.len, 0);
+
+  const players = [];
+  const dpr = () => Math.min(2, window.devicePixelRatio || 1);
+
+  class Player {
+    constructor(fig, def) {
+      Object.assign(this, { fig, def, t: 0, playing: false, stopAt: null, seen: false, state: { ...(def.state || {}) } });
+      this.canvas = fig.querySelector('canvas');
+      this.cap = fig.querySelector('.cap');
+      this.ui = fig.querySelector('.keys');
+      this.buildControls();
+      this.setBeats();
+      if (this.beats.length === 1) [this.bPrev, this.bNext, this.pos].forEach((x) => x.remove());
+      this.t = reduce.matches ? this.dur : 0;
+      new ResizeObserver(() => this.render()).observe(this.canvas.parentElement);
+      this.render();
+    }
+    setBeats() {
+      this.beats = this.def.beats(this.state);
+      let a = 0; this.marks = this.beats.map((b) => { const s = a; a += b.d; return s; });
+      this.dur = a; this.range.max = a;
+    }
+    get beat() { let i = 0; while (i + 1 < this.beats.length && this.t > this.marks[i + 1]) i++; return i; }
+    end(i) { return this.marks[i] + this.beats[i].d; }
+    buildControls() {
+      const mk = (label, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = 'key ' + cls; b.addEventListener('click', fn); this.ui.append(b); return b; };
+      this.bPrev = mk('Back', () => this.prev());
+      this.bPlay = mk('Play', () => this.toggle(), 'main');
+      this.bNext = mk('Next', () => this.next());
+      this.range = Object.assign(document.createElement('input'), { type: 'range', min: 0, step: 10, value: 0 });
+      this.range.setAttribute('aria-label', 'Animation progress');
+      this.range.addEventListener('input', () => { const to = +this.range.value; tour.touch(this, true); this.def.onplay?.(this); this.hold = 0; this.pause(); this.userStep(); this.t = to; this.render(); });
+      this.pos = Object.assign(document.createElement('span'), { className: 'pos' });
+      this.ui.append(this.range, this.pos);
+      this.fig.querySelectorAll('[data-set]').forEach((el) => {
+        const ev = el.type === 'range' || el.type === 'text' ? 'input' : 'change';
+        const read = (e) => {
+          if (e && e.isComposing) return;
+          const k = el.dataset.set; let v = el.value;
+          if (k === 'ch') {
+            const ok = /^[\x20-\x7e]$/.test(v); const m = this.fig.querySelector('.msg');
+            if (m) m.textContent = ok ? '' : 'Enter one ASCII letter, digit, symbol or space.'; el.setAttribute('aria-invalid', String(!ok));
+            if (!ok) return;
+          } else if (el.dataset.num !== undefined) v = +v;
+          this.state[k] = v;
+          if (!e) return;
+          tour.touch(this, true); this.def.onset?.(this, k);
+          this.setBeats(); this.pause(); this.userStep(); this.t = this.def.manual ? this.t : this.dur; this.render();
+        };
+        el.addEventListener(ev, read); if (ev === 'input') el.addEventListener('compositionend', () => read({}));
+        read();
+      });
+    }
+    userStep() { this.seen = true; this.cap.setAttribute('aria-live', 'polite'); }
+    toggle() { if (this.playing) { tour.touch(this, true); this.pause(); this.render(); } else { tour.touch(this, false); this.hold = 0; this.seen = true; if (this.t >= this.dur) this.t = 0; this.play(); } }
+    play(stopAt = null) {
+      players.forEach((p) => p !== this && p.pause());
+      this.def.onplay?.(this);
+      this.cap.setAttribute('aria-live', stopAt === null ? 'off' : 'polite');
+      this.stopAt = stopAt; this.last = performance.now(); this.playing = true; this.render();
+      cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame((n) => this.tick(n));
+    }
+    pause() { if (!this.playing) return; this.playing = false; cancelAnimationFrame(this.raf); this.syncUi(); }
+    tick(now) {
+      if (!this.playing) return;
+      const dt = Math.min(60, now - this.last); this.last = now;
+      const lim = this.stopAt ?? this.dur;
+      let done = false;
+      if (reduce.matches) {
+        const i = this.beat;
+        this.hold = (this.hold || 0) + dt;
+        if (this.t < this.end(i)) { this.t = this.end(i); this.hold = 0; } else if (this.hold > 2800) { this.hold = 0; if (this.t >= lim) done = true; else this.t = this.end(i + 1); }
+      } else { this.t += dt; done = this.t >= lim; }
+      if (done) { this.t = Math.min(lim, this.dur); this.playing = false; this.render(); this.onend?.(); return; }
+      this.render(); this.raf = requestAnimationFrame((n) => this.tick(n));
+    }
+    next() {
+      tour.touch(this, true); this.userStep(); this.def.onplay?.(this); this.hold = 0;
+      if (this.playing && this.t >= this.end(this.beat)) this.pause();
+      if (this.playing) { this.pause(); this.t = this.end(this.beat); this.render(); return; }
+      let i = this.beat; if (this.t >= this.end(i)) i++;
+      if (i >= this.beats.length) return;
+      this.t = Math.max(this.t, this.marks[i] + 1);
+      if (reduce.matches) { this.t = this.end(i); this.render(); } else this.play(this.end(i));
+    }
+    prev() { tour.touch(this, true); this.hold = 0; this.userStep(); this.def.onplay?.(this); this.pause(); const i = this.beat; this.t = i ? this.end(i - 1) : 0; this.render(); }
+    syncUi() {
+      const i = this.beat;
+      this.bPlay.textContent = this.playing ? 'Pause' : this.t >= this.dur ? 'Replay' : 'Play';
+      this.bPrev.disabled = this.t <= 0; this.bNext.disabled = this.t >= this.dur;
+      this.range.value = this.t; this.range.style.setProperty('--p', this.t / this.dur * 100 + '%');
+      const c = this.def.caption?.(this) ?? this.beats[i].c;
+      if (this.cap.textContent !== c) this.cap.textContent = c;
+      this.range.setAttribute('aria-valuetext', `Step ${i + 1} of ${this.beats.length}`);
+      this.pos.textContent = `${i + 1} / ${this.beats.length}`;
+      tour.sync(this);
+    }
+    render() {
+      const wrap = this.canvas.parentElement, w = Math.max(this.def.minw?.(this.state) || 0, wrap.clientWidth);
+      if (!w) return;
+      const h = this.def.h(w, this.state), r = Math.min(dpr(), 4096 / w);
+      if (this.canvas.width !== Math.round(w * r) || this.canvas.height !== Math.round(h * r)) {
+        this.canvas.width = Math.round(w * r); this.canvas.height = Math.round(h * r);
+        this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
+      }
+      const g = this.canvas.getContext('2d'); if (!g) throw new Error('canvas');
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+      const q = (i) => (i >= this.beats.length ? 0 : clamp((this.t - this.marks[i]) / this.beats[i].d));
+      this.def.draw(g, w, h, q, this.state, this);
+      this.syncUi();
+    }
+  }
+
+  const A = 0x41, N81 = { data: 8, parity: 'N', stop: 1 };
+  const bitsOf = (v, n = 8) => Array.from({ length: n }, (_, i) => (v >> i) & 1);
+  const scenes = {};
+
+  scenes.ascii = {
+    h: (w) => (w < 560 ? 290 : 320),
+    beats: (s) => {
+      const v = s.ch.charCodeAt(0), name = s.ch === ' ' ? 'Space' : s.ch, ones = bitsOf(v).map((b, i) => (b ? 2 ** i : 0)).filter(Boolean).reverse();
+      const H = v.toString(16).toUpperCase().padStart(2, '0');
+      return [
+        { d: 1800, c: `The character to send is ${name}.` },
+        { d: 2600, c: `The MCU only handles numbers, so look it up in the ASCII table. ${name} is ${v}, or ${hex(v)} in hexadecimal.` },
+        { d: 3000, c: `Each hexadecimal digit expands to four bits. ${H[0]} is ${bin(v).slice(0, 4)} and ${H[1]} is ${bin(v).slice(4)}.` },
+        { d: 3000, c: `The bits are numbered D0 to D7 from right to left. Add up the bits that are 1 and you get ${ones.join(' + ')} = ${v}.` },
+        { d: 2400, c: `The MCU's job is to turn the 8 bits ${bin4(v)} into high and low levels and send them to another device.` }];
+    },
+    draw(g, w, h, q, s) {
+      const v = s.ch.charCodeAt(0), a = ease(q(1)), top = h * .27, sm = w < 560;
+      const gx = lerp(w / 2, w * (sm ? .14 : .2), a), gs = lerp(120, sm ? 62 : 92, a);
+      text(g, s.ch === ' ' ? 'Space' : s.ch, gx, lerp(h / 2, top, a), { s: s.ch === ' ' ? gs * .42 : gs, w: 600 });
+      if (a > .5) {
+        g.globalAlpha = part(a, .5, 1);
+        text(g, 'Decimal', w * (sm ? .42 : .45), top - 30, { s: 14, c: col.soft }); text(g, String(v), w * (sm ? .42 : .45), top + 8, { s: sm ? 34 : 46, w: 600 });
+        text(g, 'Hexadecimal', w * (sm ? .76 : .74), top - 30, { s: 14, c: col.soft }); text(g, hex(v), w * (sm ? .76 : .74), top + 8, { s: sm ? 34 : 46, w: 600, c: col.data });
+        g.globalAlpha = 1;
+      }
+      const b = q(2); if (b <= 0) return;
+      const gap = sm ? 4 : 10, mid = sm ? 10 : 26, cs = Math.min(58, (w - 28 - gap * 6 - mid) / 8), tw = cs * 8 + gap * 6 + mid, x0 = (w - tw) / 2, y = h * .56;
+      for (let i = 0; i < 8; i++) {
+        const p = ease(part(b, i * .08, i * .08 + .4)); if (!p) continue;
+        const D = 7 - i, bit = (v >> D) & 1, x = x0 + i * (cs + gap) + (i > 3 ? mid - gap : 0);
+        g.globalAlpha = p; cell(g, x, y + (1 - p) * -24, cs, bit);
+        const z = ease(part(q(3), i * .07, i * .07 + .35));
+        if (z) { g.globalAlpha = z; text(g, 'D' + D, x + cs / 2, y + cs * 1.12 + 15, { s: 14, w: 600, c: bit ? col.data : col.soft }); if (bit) text(g, String(2 ** D), x + cs / 2, y - 14, { s: 14, c: col.data }); }
+        g.globalAlpha = 1;
+      }
+    }
+  };
+
+  const link = (w) => { const sm = w < 560, bw = sm ? 70 : 130; return { bw, xa: sm ? 10 : w * .08, xb: w - (sm ? 10 : w * .08) - bw, sm }; };
+  scenes.parallel = {
+    h: (w) => (w < 560 ? 300 : 330),
+    beats: () => [
+      { d: 2200, c: 'Each bit gets its own wire. Eight data wires run to the other device.' },
+      { d: 3000, c: 'All eight wires carry a 0 or 1 at the same time, so D0 to D7 arrive at once.' },
+      { d: 2400, c: 'It is fast, but it takes 8 MCU pins and 8 traces on the circuit board.' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), y0 = 16, H = h - 62, st = H / 8, hot = q(2) > 0;
+      chip(g, xa, y0, bw, H, 'MCU A'); chip(g, xb, y0, bw, H, 'MCU B');
+      for (let i = 0; i < 8; i++) {
+        const y = y0 + st * (i + .5), x1 = xa + bw, p = ease(part(q(0), i * .06, i * .06 + .5)), bit = (A >> i) & 1;
+        line(g, [[x1, y], [lerp(x1, xb, p), y]], hot ? col.start : '#5d8892', 2);
+        box(g, x1 - 4, y - 5, 8, 10, { f: hot ? col.start : '#b9cdcc', r: 1 }); box(g, xb - 4, y - 5, 8, 10, { f: hot ? col.start : '#b9cdcc', r: 1 });
+        if (bw > 100) { text(g, 'D' + i, x1 - 22, y, { s: 13, c: col.soft }); }
+        const m = ease(part(q(1), .1, .8));
+        if (q(1) > 0) { const x = lerp(x1 + 18, xb - 18, m); dot(g, x, y, 11, bit ? col.data : '#22505c', bit ? '#fff3c4' : '#7fa6ad'); text(g, String(bit), x, y + 1, { s: 14, w: 700, c: bit ? '#1d2b12' : col.ink }); }
+      }
+      text(g, hot ? '8 pins, 8 data wires' : q(1) >= 1 ? 'Takes 1 bit time' : '', w / 2, h - 20, { s: 16, w: 600, c: hot ? col.start : col.data });
+    }
+  };
+
+  scenes.serial = {
+    h: (w) => (w < 560 ? 250 : 270),
+    beats: () => [
+      { d: 1800, c: 'To save pins, keep just one data wire.' },
+      { d: 5600, c: 'A wire can hold only one voltage at a time, so the eight bits line up and go one after another.' },
+      { d: 2200, c: 'Once all eight bits have arrived, the receiver puts them back into one byte.' },
+      { d: 2800, c: 'UART, I²C, SPI and CAN are all serial interfaces. The next steps send A over UART, the simplest of them.' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), y = 70, x1 = xa + bw;
+      chip(g, xa, 30, bw, 80, 'MCU A'); chip(g, xb, 30, bw, 80, 'MCU B');
+      line(g, [[x1, y], [lerp(x1, xb, ease(q(0))), y]], '#5d8892', 2.5);
+      box(g, x1 - 4, y - 6, 8, 12, { f: '#b9cdcc', r: 1 }); box(g, xb - 4, y - 6, 8, 12, { f: '#b9cdcc', r: 1 });
+      const n = q(1) * 8, cs = Math.min(34, (w - 34) / 8 - 4), tw = 8 * (cs + 4) - 4, gx = (w - tw) / 2, gy = 150, back = ease(q(2));
+      for (let i = 0; i < 8; i++) {
+        const bit = (A >> i) & 1, got = n >= i + 1, x = lerp(gx + i * (cs + 4), gx + (7 - i) * (cs + 4), back);
+        if (!got) box(g, gx + i * (cs + 4), gy, cs, cs * 1.12, { c: '#24505b' });
+        else { cell(g, x, gy - Math.sin(back * Math.PI) * (i % 2 ? 14 : -14), cs, bit); text(g, 'D' + i, x + cs / 2, gy + cs * 1.12 + 14, { s: 13, c: col.soft }); }
+        if (n > i && n < i + 1) { const x = lerp(x1 + 14, xb - 14, ease(n - i)); dot(g, x, y, 12, bit ? col.data : '#22505c', bit ? '#fff3c4' : '#7fa6ad'); text(g, String(bit), x, y + 1, { s: 14, w: 700, c: bit ? '#1d2b12' : col.ink }); }
+      }
+      const z = q(3); if (z > 0) ['UART', 'I²C', 'SPI', 'CAN'].forEach((n, i) => { const bw = Math.min(120, (w - 40) / 4), x = w / 2 + (i - 1.5) * bw, on = i === 0 && z > .4; g.globalAlpha = ease(part(z, i * .07, i * .07 + .2)); box(g, x - bw / 2 + 4, h - 34, bw - 8, 28, { c: on ? col.data : col.line, f: on ? 'rgba(255,210,87,.18)' : '#102f39' }); text(g, n, x, h - 19, { s: 15, w: 600, c: on ? col.data : col.ink }); g.globalAlpha = 1; });
+      else text(g, q(1) >= 1 ? '1 pin, takes 8 bit times' : q(1) > 0 ? `Bits sent: ${Math.floor(n)}` : '1 pin, 1 data wire', w / 2, h - 18, { s: 16, w: 600, c: col.data });
+      if (back >= 1 && w > 420) text(g, '= 0x41', gx + tw + 36, gy + cs * .58, { s: 17, w: 600, c: col.data });
+    }
+  };
+
+  scenes.wiring = {
+    h: () => 310,
+    beats: () => [
+      { d: 3200, c: 'TX sends by driving a voltage onto the wire. RX receives by measuring it.' },
+      { d: 3000, c: 'TX of MCU A connects to RX of MCU B. Data flows from A to B.' },
+      { d: 3000, c: 'TX of MCU B connects to RX of MCU A. Data flows from B to A, so the two wires cross.' },
+      { d: 2200, c: 'Voltage is measured against ground. Joining the two GND pins gives both sides the same 0 V.' },
+      { d: 3600, c: 'None of the three wires is a clock, which is what "asynchronous" means. The receiver must work out when data starts and when to read each bit.' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), x1 = xa + bw, ys = { tx: 84, rx: 148, gnd: 212 }, sm = w < 560, inn = sm ? 16 : 40;
+      for (const [x, n] of [[xa, 'MCU A'], [xb, 'MCU B']]) {
+        box(g, x, 20, bw, 224, { f: col.block, c: '#4c7885', r: 5 }); text(g, n, x + bw / 2, 42, { s: 15, w: 600 });
+      }
+      for (const [k, y] of Object.entries(ys)) for (const x of [x1, xb]) {
+        const c = k === 'tx' ? col.data : k === 'rx' ? col.stop : '#c3d2d1';
+        box(g, x - 5, y - 7, 10, 14, { f: c, r: 1 }); text(g, k.toUpperCase(), x === x1 ? x - 14 : x + 14, y, { s: 15, w: 600, c, a: x === x1 ? 'right' : 'left' });
+      }
+      const path = (p, a, b, c) => { const P = [[x1 + 5, a], [x1 + inn, a], [xb - inn, b], [xb - 5, b]]; return { P, c, p }; };
+      const along = (P, t) => { const L = P.slice(1).map((e, i) => Math.hypot(e[0] - P[i][0], e[1] - P[i][1])); let d = t * L.reduce((a, b) => a + b); for (let i = 0; i < L.length; i++) { if (d <= L[i]) return [lerp(P[i][0], P[i + 1][0], d / L[i]), lerp(P[i][1], P[i + 1][1], d / L[i]), i]; d -= L[i]; } return [...P[P.length - 1], L.length - 1]; };
+      const wire = ({ P, c, p }) => { if (!p) return; const e = along(P, p); line(g, [...P.slice(0, e[2] + 1), e], c, 3); };
+      const w1 = path(ease(part(q(1), 0, .4)), ys.tx, ys.rx, col.data), w2 = path(ease(part(q(2), 0, .4)), ys.rx, ys.tx, col.stop);
+      w2.P.reverse(); wire(w1); wire(w2);
+      const gp = ease(q(3)); if (gp) line(g, [[x1 + 5, ys.gnd], [lerp(x1 + 5, xb - 5, gp), ys.gnd]], '#c3d2d1', 3);
+      const pulse = (W, u) => { for (let i = 0; i < 4; i++) { const t = u - i * .12; if (t > 0 && t < 1) { const [x, y] = along(W.P, t); dot(g, x, y, 6, col.screen, W.c); } } };
+      pulse(w1, part(q(1), .4, 1) * 1.5); pulse(w2, part(q(2), .4, 1) * 1.5);
+      const z = q(4); if (z > 0) { pulse(w1, (z * 2 % 1) * 1.5); pulse(w2, (z * 2 % 1) * 1.5); g.globalAlpha = ease(part(z, 0, .3)); line(g, [[x1 + 5, 270], [xb - 5, 270]], col.start, 2, [6, 7]); box(g, w / 2 - 58, 257, 116, 26, { f: col.screen }); text(g, 'No clock wire', w / 2, 270, { s: 16, w: 600, c: col.start }); g.globalAlpha = 1; }
+    }
+  };
+
+  const frameLabel = (s, bw) => (s.k === 'data' ? s.n : bw < 30 ? { start: 'St', parity: 'Pa', stop: 'Sp' }[s.k] : s.n);
+  const drawFrame = (g, w, yH, yL, f, upto, o = {}) => {
+    const segs = withIdle(f), n = total(segs), pl = o.pl ?? (w < 560 ? 26 : 56), pr = 10, bw = (w - pl - pr) / n, X = (b) => pl + (b + 1.2) * bw;
+    text(g, w < 480 ? 'Hi' : 'High', pl - 8, yH, { a: 'right', s: 14, c: col.soft }); text(g, w < 480 ? 'Lo' : 'Low', pl - 8, yL, { a: 'right', s: 14, c: col.soft });
+    let t = 0;
+    for (const s of f) {
+      line(g, [[X(t), yH - 18], [X(t), yL + 12]], col.grid, 1);
+      if (upto > t) {
+        g.globalAlpha = clamp((upto - t) * 2);
+        box(g, X(t) + 1.5, yL + 16, bw * s.len - 3, 26, { f: 'rgba(255,255,255,.04)', c: col[s.k], r: 3 });
+        text(g, frameLabel(s, bw), X(t) + bw * s.len / 2, yL + 30, { s: bw < 22 ? 12 : 14, w: 600, c: col[s.k] });
+        text(g, String(s.v), X(t) + bw * s.len / 2, yH - 22, { s: 17, w: 600, c: col[s.k] });
+        g.globalAlpha = 1;
+      }
+      t += s.len;
+    }
+    line(g, [[X(t), yH - 18], [X(t), yL + 12]], col.grid, 1);
+    trace(g, segs, X, yH, yL, upto, { from: -1.2 });
+    if (upto < n - 1.2) { const at = [...f].reduce((a, s) => (a.t < upto - 1e-9 ? { t: a.t + s.len, v: s.v } : a), { t: 0, v: 1 }); dot(g, X(upto), at.v ? yH : yL, 5, '#fff'); }
+    return { X, bw };
+  };
+
+  scenes.frame = {
+    h: () => 240,
+    beats: (s) => {
+      const n = 1 + s.data + (s.parity !== 'N') + s.stop, b = [
+        { k: 'intro', d: 3200, c: `A frame is a start bit, data bits, an optional parity bit and a stop bit. The current setting, ${s.data}${s.parity}${s.stop}, means ${s.data} data bits, ${{ N: 'no parity', E: 'even parity', O: 'odd parity' }[s.parity]} and ${s.stop} stop bit${s.stop > 1 ? 's' : ''}.` },
+        { k: 'idle', d: 2200, c: 'With nothing to send, TX rests at high. This is the idle state.' },
+        { k: 'start', d: 2600, c: 'D0 is 1, high like the idle line, so its beginning would be invisible. TX first goes low for one bit time. This is the start bit.' },
+        { k: 'data', d: 480 * s.data, c: `Next come the ${s.data} data bits, from D0 to D${s.data - 1}.` }];
+      if (s.parity !== 'N') b.push({ k: 'parity', d: 2400, c: `The data has ${bitsOf(A, s.data).reduce((x, y) => x + y)} ones. ${s.parity === 'E' ? 'Even parity makes the total even' : 'Odd parity makes the total odd'}, so the parity bit is ${C.parityBit(A, s.data, s.parity)}.` });
+      b.push({ k: 'stop', d: 2200, c: s.stop === 1 ? 'The stop bit holds the line high for one bit time. The line has to return to high before the next start bit can pull it low again.' : 'Two stop bits hold the line high for two bit times, which gives the receiver more time to get ready.' },
+        { k: 'end', d: 2600, c: `With no more data, the line stays high and is idle again. This character took ${n} bit times.` });
+      return b;
+    },
+    draw(g, w, h, q, s, p) {
+      const f = C.frame(A, s), len = { intro: 0, idle: 1.2, start: 1, data: s.data, parity: 1, stop: s.stop, end: 1.2 };
+      let u = -1.2; const intro = ease(part(q(0), 0, .3)) * (1 - ease(part(q(1), 0, .3)));
+      p.beats.forEach((b, i) => { u += (b.k === 'data' ? q(i) : ease(part(q(i), 0, .7))) * len[b.k]; });
+      const { X } = drawFrame(g, w, 72, 142, f, u);
+      if (intro > 0) { const D = s.data, parts = [['start', 1, 'Start'], ['data', D, `${D} data bits`], ...(s.parity !== 'N' ? [['parity', 1, 'Parity']] : []), ['stop', s.stop, 'Stop']]; let t = 0; g.globalAlpha = intro; for (const [k, n, lab] of parts) { const x0 = X(t), x1 = X(t + n); box(g, x0 + 1.5, 88, x1 - x0 - 3, 38, { c: col[k], f: '#102f39' }); text(g, x1 - x0 < 30 ? lab[0] : lab, (x0 + x1) / 2, 108, { s: 14, w: 600, c: col[k] }); t += n; } g.globalAlpha = 1; }
+      const e = ease(part(q(p.beats.length - 1), .4, .9)); if (e) { g.globalAlpha = e; arrow(g, X(0), X(total(f)), 208, `${total(f)} bit times`, col.ink, 1); g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.idle = {
+    h: (w) => (w < 560 ? 330 : 340),
+    beats: () => [
+      { d: 2800, c: 'Even with nothing to send, the wire has some voltage. It has to rest at either high or low.' },
+      { d: 3000, c: 'Suppose it rests at low. The line is fine, there is just no data, and the voltage is 0 V.' },
+      { d: 3400, c: 'TX touches ground and the line is still at 0 V. Nothing changes, so the receiver cannot tell that the line has failed.' },
+      { d: 3000, c: 'Now let it rest at high. With no data, the line stays at 3.3 V.' },
+      { d: 3400, c: 'TX touches ground, the line falls to 0 V and stays there. The receiver can see that something is wrong.' },
+      { d: 3400, c: 'UART idles high. To announce new data, the sender pulls the line low.' }],
+    draw(g, w, h, q) {
+      const sm = w < 560, x0 = sm ? 46 : 66, x1 = w - 14, cut = x0 + (x1 - x0) * .52, u1 = ease(part(q(0), 0, .4)), last = ease(part(q(5), 0, .3));
+      const row = (y, title, high, a, b) => {
+        const yH = y + 44, yL = y + 100; g.globalAlpha = u1 * (high ? 1 : 1 - last * .65);
+        text(g, title, 14, y + 14, { a: 'left', s: 15, w: 600, c: high ? col.stop : col.soft });
+        text(g, '3.3 V', x0 - 8, yH, { a: 'right', s: 13, c: col.soft }); text(g, '0 V', x0 - 8, yL, { a: 'right', s: 13, c: col.soft });
+        line(g, [[x0, yH], [x1, yH]], col.grid, 1); line(g, [[x0, yL], [x1, yL]], col.grid, 1);
+        const Y = high ? yH : yL; if (a > 0) line(g, [[x0, Y], [lerp(x0, cut, a), Y]], high ? col.stop : col.idle, 3);
+        if (a > .6) text(g, 'Normal, no data', (x0 + cut) / 2, high ? yH + 26 : yL - 22, { s: 14, w: 600 });
+        if (b > 0) {
+          line(g, [[cut, yH - 12], [cut, yL + 10]], col.start, 1.5, [5, 5]); text(g, 'TX shorted', cut, y + 22, { s: 13, w: 600, c: col.start, a: w < 480 ? 'left' : 'center' });
+          line(g, high ? [[cut, yH], [cut + 3, yL], [lerp(cut + 3, x1, b), yL]] : [[cut, yL], [lerp(cut, x1, b), yL]], high ? col.bad : col.idle, 3);
+          if (b > .6) text(g, high ? 'Fault visible' : 'Looks the same', (cut + x1) / 2, yL - 22, { s: 14, w: 600, c: high ? col.bad : col.soft });
+        }
+        g.globalAlpha = 1;
+      };
+      row(8, 'If idle were low', false, ease(part(q(1), .05, .6)), ease(part(q(2), .1, .6)));
+      row(158, 'UART idles high', true, ease(part(q(3), .05, .6)), ease(part(q(4), .1, .6)));
+      if (last > 0) { g.globalAlpha = last; text(g, 'Idle is high. Sending starts with a low.', w / 2, 306, { s: sm ? 14 : 16, w: 600, c: col.data }); g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.lsb = {
+    h: (w) => (w < 560 ? 260 : 290),
+    beats: () => [
+      { d: 2200, c: 'Written as a number, the highest bit D7 is on the left and the lowest bit D0 is on the right.' },
+      { d: 6400, c: 'UART normally starts with D0 on the right and works up to D7.' },
+      { d: 2600, c: 'The data on the wire is 1 0 0 0 0 0 1 0. Add the start bit in front and the stop bit at the end, and the frame is complete.' }],
+    draw(g, w, h, q) {
+      const sm = w < 560, gap = sm ? 3 : 8, cs = Math.min(54, (w - 20 - gap * 9) / 10), tw = cs * 10 + gap * 9, x0 = (w - tw) / 2, X = (i) => x0 + (i + 1) * (cs + gap), y1 = 46, y2 = h - cs * 1.12 - 34, n = q(1) * 8;
+      text(g, 'Written as 0x41', w / 2, 24, { s: 15, c: col.soft }); text(g, 'Order on the wire', w / 2, y2 - 20, { s: 15, c: n ? col.soft : 'transparent' });
+      for (let i = 0; i < 8; i++) {
+        const D = i, xs = X(7 - D), bit = (A >> D) & 1, on = ease(part(q(0), (7 - D) * .05, (7 - D) * .05 + .4)), m = ease(part(n, i, i + .9));
+        g.globalAlpha = on * (m ? .45 : 1); cell(g, xs, y1, cs, bit); text(g, 'D' + D, xs + cs / 2, y1 + cs * 1.12 + 13, { s: 14, c: col.soft }); g.globalAlpha = 1;
+        if (n) box(g, X(i), y2, cs, cs * 1.12, { c: '#24505b' });
+        if (m) { const x = lerp(xs, X(i), m), y = lerp(y1, y2, m); if (m < 1) line(g, [[xs + cs / 2, y1 + cs * 1.12], [x + cs / 2, y]], 'rgba(255,210,87,.5)', 1.5, [4, 4]); cell(g, x, y, cs, bit, { f: bit ? '#4a4420' : '#102f39' }); if (m === 1) text(g, 'D' + D, x + cs / 2, y2 + cs * 1.12 + 15, { s: 14, w: 600, c: col.data }); }
+      }
+      const z = ease(part(q(2), 0, .5)); if (z) { g.globalAlpha = z; for (const [i, v, k, t] of [[-1, 0, 'start', 'Start'], [8, 1, 'stop', 'Stop']]) { box(g, X(i), y2, cs, cs * 1.12, { c: col[k], f: '#102f39' }); text(g, String(v), X(i) + cs / 2, y2 + cs * .58, { s: Math.max(13, cs * .52), w: 600, c: col[k] }); text(g, t, X(i) + cs / 2, y2 + cs * 1.12 + 15, { s: sm ? 12 : 14, w: 600, c: col[k] }); } g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.baud = {
+    h: () => 330,
+    beats: (s) => [
+      { d: 3000, c: 'Baud rate is the number of symbols per second. In UART one symbol is one bit, so 9600 baud is 9600 bits per second.' },
+      { d: 3000, c: 'One second divided by 9600 is about 104.17 µs per bit. The receiver knows this length only if both ends use the same baud rate.' },
+      { d: 3000, c: 'An 8N1 frame is 10 bit times, about 1.04 ms at 9600 baud.' },
+      { d: 3200, c: `At ${s.baud.toLocaleString('en-US')} baud a bit shrinks to ${num(1e6 / s.baud)} µs, and the same character takes only ${num(1e7 / s.baud, 1)} µs.` }],
+    draw(g, w, h, q, s) {
+      const pl = 12, pr = 16, MAX = 1200, X = (us) => pl + (us / MAX) * (w - pl - pr), f = C.frame(A, N81), T = 1e6 / 9600, T2 = 1e6 / s.baud, sm = w < 560;
+      for (let u = 0; u <= MAX; u += 100) { line(g, [[X(u), 30], [X(u), h - 34]], col.grid, 1); if (u % (sm ? 400 : 200) === 0) text(g, u + (u ? '' : ' µs'), X(u), h - 18, { s: 13, c: col.soft, a: u ? (u === MAX ? 'right' : 'center') : 'left' }); }
+      const us1 = ease(part(q(1), 0, .6)) * T + ease(part(q(2), 0, .85)) * (MAX - T), hi = ease(part(q(0), 0, .3)) * (1 - ease(part(q(1), 0, .25)));
+      if (hi > 0) { g.globalAlpha = hi; text(g, '9600 baud', w / 2, 140, { s: sm ? 34 : 46, w: 600, c: col.data }); text(g, '9600 symbols/s = 9600 bits/s', w / 2, 184, { s: sm ? 15 : 18, w: 600 }); g.globalAlpha = 1; if (q(1) <= 0) return; }
+      const put = (base, Tb, upto, y) => trace(g, [...f, { k: 'idle', v: 1, len: (MAX - 10 * Tb) / Tb }], (b) => X(b * Tb), y, y + 50, upto, { from: 0, w: sm ? 2.5 : 3 });
+      text(g, '9600 baud', pl, 22, { a: 'left', s: 15, w: 600 });
+      if (us1 > 0) { line(g, [[X(0), 66], [X(0), 116]], col.start, 3); put(0, T, us1 / T, 66); }
+      if (q(1) > .5) { g.globalAlpha = part(q(1), .5, .8); arrow(g, X(0), X(T), 134, '', col.start, 1); text(g, '104.17 µs', X(T) + 8, 135, { a: 'left', s: 14, w: 600, c: col.start }); g.globalAlpha = 1; }
+      if (q(2) > .8) { g.globalAlpha = part(q(2), .8, 1); arrow(g, X(0), X(10 * T), 48, '1,041.67 µs', col.ink); g.globalAlpha = 1; }
+      const z = q(3); if (z > 0) {
+        text(g, `${s.baud.toLocaleString('en-US')} baud`, pl, 188, { a: 'left', s: 15, w: 600 });
+        const us2 = ease(part(z, 0, .8)) * MAX; line(g, [[X(0), 210], [X(0), 260]], col.start, 3); put(0, T2, us2 / T2, 210);
+        if (z > .8) arrow(g, X(0), X(10 * T2), 276, '', col.ink);
+        if (z > .8) text(g, `${num(1e7 / s.baud, 1)} µs`, Math.max(X(10 * T2) + 8, pl), 277, { a: 'left', s: 14, w: 600 });
+      }
+    }
+  };
+
+  const regRow = (g, w, y, vals, labels) => {
+    const n = vals.length, cs = Math.min(34, (w - 30) / n - 4), tw = n * (cs + 4) - 4, x0 = (w - tw) / 2;
+    vals.forEach((v, i) => { const x = x0 + i * (cs + 4); if (v === null) box(g, x, y, cs, cs * 1.12, { c: '#24505b' }); else cell(g, x, y, cs, v); text(g, labels[i], x + cs / 2, y + cs * 1.12 + 13, { s: 13, c: col.soft }); });
+    return { x1: x0 + tw, cs };
+  };
+  scenes.sampling = {
+    h: () => 330,
+    beats: () => [
+      { d: 2200, c: 'The moment the line goes from high to low is the starting point for timing every bit that follows.' },
+      { d: 2400, c: 'Half a bit later (about 52 µs) the receiver looks again. If the line is still low, it is a start bit. Brief noise is rejected here.' },
+      { d: 3200, c: 'About 104 µs after the start is the boundary between the start bit and D0. The voltage may be changing, so a reading here is unreliable.' },
+      { d: 2800, c: 'The middle of D0 is at 1.5 bit times, about 156 µs. It is farthest from both boundaries, and the voltage is stable. The value is 1.' },
+      { d: 5200, c: 'After that, one reading per bit time gives D1 to D7.' },
+      { d: 2400, c: 'At 9.5 bit times the receiver confirms that the stop bit is high. The frame is complete.' },
+      { d: 2600, c: 'Arranged from D7 down to D0, the bits are 0100 0001, or 0x41, the letter A.' }],
+    draw(g, w, h, q) {
+      const f = C.frame(A, N81), segs = withIdle(f, .8, .8), sm = w < 560, pl = 10, bw = (w - 20) / 11.6, X = (b) => pl + (b + .8) * bw, yH = 78, yL = 152;
+      const ed = q(2); if (ed > 0) { for (let i = 0; i <= 10; i++) { g.globalAlpha = ease(part(ed, i === 1 ? 0 : .35, i === 1 ? .3 : .7)) * .9; g.fillStyle = 'rgba(255,122,122,.26)'; g.fillRect(X(i) - bw * .15, yH - 12, bw * .3, yL - yH + 24); } g.globalAlpha = 1; }
+      trace(g, segs, X, yH, yL, 11, { from: -.8, slope: .09, w: 2.5 });
+      f.forEach((s, i) => text(g, frameLabel(s, bw), X(i + .5), yL + 26, { s: bw < 24 ? 12 : 14, w: 600, c: col[s.k] }));
+      const mark = (b, c, lab, a, yy = 26) => { if (a <= 0) return; g.globalAlpha = ease(a); line(g, [[X(b), yy + 12], [X(b), yL + 8]], c, 1.5, [4, 4]); text(g, lab, X(b), yy, { s: 14, w: 600, c, a: b < 1 ? 'left' : 'center' }); g.globalAlpha = 1; };
+      const focus = q(4) > 0 ? 0 : 1, lv = (b) => (f[Math.floor(b)].v ? yH : yL);
+      if (q(1) <= 0) mark(0, col.start, '0 µs, timing starts', part(q(0), .2, .6));
+      if (q(2) <= 0) mark(.5, col.start, '52.08 µs', part(q(1), .1, .5));
+      if (q(1) > .4) dot(g, X(.5), lv(.5), 6, col.screen, col.start);
+      if (q(3) <= 0) mark(1, col.bad, '104.17 µs', part(ed, 0, .3));
+      if (focus) { mark(1.5, col.data, '156.25 µs', part(q(3), .1, .5)); if (q(3) > 0) arrow(g, X(0), X(1.5), yL + 52, '1.5 bit times', col.data, 1); }
+      const got = Array(8).fill(null); if (q(3) > .45) got[0] = 1;
+      const m = q(4) * 7; for (let i = 1; i < 8; i++) if (m >= i - .4) got[i] = (A >> i) & 1;
+      got.forEach((v, i) => { if (v !== null) dot(g, X(i + 1.5), lv(i + 1.5), 6, col.screen, col.data); });
+      if (q(4) > 0 && q(5) <= 0) { const b = 1.5 + Math.min(7, Math.round(m)); mark(b, col.data, `${num(b * 1e6 / 9600)} µs`, 1); }
+      if (q(5) > 0) { if (q(6) <= 0) mark(9.5, col.stop, '989.58 µs', part(q(5), .1, .5)); if (q(5) > .4) dot(g, X(9.5), yH, 6, col.screen, col.stop); }
+      if (q(3) > .45) {
+        const k = ease(q(6)), y = 246; const rev = k > .5, vals = rev ? [...got].reverse() : got, lab = vals.map((_, i) => 'D' + (rev ? 7 - i : i));
+        g.globalAlpha = k > 0 && k < 1 ? Math.abs(k - .5) * 2 : 1; const r = regRow(g, w, focus ? y + 10 : y, vals, lab); g.globalAlpha = 1;
+        if (k === 1 && !sm) text(g, '= 0x41 = A', r.x1 + 16, y + r.cs * .58, { s: 18, w: 600, c: col.data, a: 'left' });
+      }
+    }
+  };
+
+  const tolResult = (err) => {
+    const B = 9600, w = C.wave([A, A], N81, B), r = C.receive(w, N81, B * (1 + err / 100))[0];
+    return { r, stop: 9.5 / (1 + err / 100) };
+  };
+  scenes.tolerance = {
+    h: () => 240, manual: true, state: { err: 0, hand: false, baud: 9600 },
+    onset: (p) => { p.state.hand = true; }, onplay: (p) => { p.state.hand = false; },
+    beats: () => [
+      { d: 1800, c: 'With equal baud rates, every sample is in the middle of a bit.' },
+      { d: 3600, c: 'With the receiver 3% fast, each sample is earlier than the last. At the stop bit it is off by about 0.28 bit and still reads correctly.' },
+      { d: 3600, c: 'With the receiver 6% fast, the last sample falls in D7, reads low, and the receiver reports a framing error.' },
+      { d: 4200, c: 'With the receiver 6% slow and two A characters back to back, the D7 sample falls in the stop bit and the stop bit sample falls in the next start bit. Both the data and the check are wrong.' },
+      { d: 5200, c: 'Still 3% fast, but at 3,000,000 baud. If the voltage needs 0.1 µs to settle, that is 30% of a bit. The samples for D6, D7 and the stop bit all land in the red zone, so their values are not guaranteed.' }],
+    baudAt(p) { return p.state.hand ? p.state.baud : [9600, 115200, 921600, 3e6][Math.floor(part((p.t - p.marks[4]) / p.beats[4].d, .25, .55) * 3 + 1e-9)]; },
+    settle(p) { return .1e-6 * this.baudAt(p); },
+    errAt(p) { if (p.state.hand) return p.state.err; const q = (i) => clamp((p.t - p.marks[i]) / p.beats[i].d); return 3 * ease(part(q(1), 0, .6)) + 3 * ease(part(q(2), 0, .6)) - 12 * ease(part(q(3), 0, .6)) + 9 * ease(part(q(4), 0, .25)); },
+    caption(p) {
+      if (!p.state.hand) { const i = p.beat, pre = [null, 'The receiver speeds up to +3%, and each sample is earlier than the last.', 'It speeds up further to +6%, and the stop bit sample moves toward D7.', 'Now it slows down to −6%, and each sample is later than the last.', 'Back to 3% fast, then the baud rate rises from 9600 to 3,000,000. Red marks the time before the voltage settles.'][i]; return pre && p.t < p.marks[i] + p.beats[i].d * .6 ? pre : null; }
+      const e = p.state.err, { r, stop } = tolResult(e), off = stop - 9.5;
+      const d = e === 0 ? 'Equal baud rates' : `Receiver ${Math.abs(e).toFixed(1)}% ${e > 0 ? 'fast' : 'slow'}`;
+      if (r.samples.some((m) => m.edge)) return `${d}. The stop bit sample is off by ${off >= 0 ? '+' : '−'}${Math.abs(off).toFixed(3)} bit, right on a bit boundary. Its value is not guaranteed.`;
+      const sd = this.settle(p), f = [...C.frame(A, N81), { v: 0 }], hit = f.slice(0, 10).some((_, i) => { const b = (i + .5) / (1 + e / 100), k = Math.floor(b); return k > 0 && b - k < sd && f[k].v !== f[k - 1].v; });
+      if (hit) return `${d}. At least one sample falls within 0.1 µs of a voltage change. At ${p.state.baud.toLocaleString('en-US')} baud that is ${num(sd * 100, 1)}% of a bit, so the value is not guaranteed.`;
+      const val = r.value === A && !r.fe ? 'The data is correct' : `The receiver reads ${hex(r.value)}${r.fe ? ' and sees a low stop bit, so it reports a framing error' : ''}`;
+      return `${d}. The stop bit sample is off by ${off >= 0 ? '+' : '−'}${Math.abs(off).toFixed(3)} bit. ${val}.`;
+    },
+    draw(g, w, h, q, s, p) {
+      const e = this.errAt(p), f = [...C.frame(A, N81), { k: 'start', v: 0, len: 1, n: 'Start' }], pl = 10, bw = (w - 20) / 11.8, X = (b) => pl + (b + .6) * bw, yH = 70, yL = 140;
+      for (let i = 0; i <= 11; i++) line(g, [[X(i), yH - 16], [X(i), yL + 14]], col.grid, 1);
+      const sd = this.settle(p); f.forEach((b, i) => { if (b.v !== (i ? f[i - 1].v : 1) && sd > .001) { if (sd * bw < 2) line(g, [[X(i), yH - 12], [X(i), yL + 12]], col.bad, 1.5); else { g.fillStyle = 'rgba(255,122,122,.34)'; g.fillRect(X(i), yH - 8, sd * bw, yL - yH + 16); } } });
+      trace(g, [{ k: 'idle', v: 1, len: .6 }, ...f], X, yH, yL, 11.2, { from: -.6, w: 2.5 });
+      f.forEach((b, i) => text(g, frameLabel(b, bw), X(i + .5), yL + 26, { s: bw < 24 ? 12 : 14, w: 600, c: col[b.k] }));
+      for (let i = 0; i < 10; i++) {
+        const b = (i + .5) / (1 + e / 100), k = clamp(Math.floor(b), 0, 10), v = f[k].v, ok = k === i && !(k && b - k < sd && v !== f[k - 1].v);
+        line(g, [[X(i + .5), 198], [X(b), v ? yH : yL]], ok ? 'rgba(234,244,243,.35)' : col.bad, 1.2);
+        dot(g, X(i + .5), 198, 3, col.soft); dot(g, X(b), v ? yH : yL, 6, ok ? col.screen : col.bad, ok ? col.ink : '#fff');
+      }
+      text(g, 'Gray: bit center. Circle: actual sample', w / 2, 218, { s: 14, c: col.soft });
+      const bd = this.baudAt(p); text(g, `Sender ${bd.toLocaleString('en-US')} baud`, X(-.6), 24, { s: 15, w: 600, a: 'left' });
+      text(g, `Receiver error ${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e).toFixed(1)}%`, w - 12, w < 480 ? 46 : 24, { s: 15, w: 600, a: 'right', c: tolResult(e).r.fe || tolResult(e).r.value !== A ? col.bad : col.data });
+      const sl = p.fig.querySelector('[data-set=err]'); if (!s.hand) { sl.value = e; s.err = +sl.value; s.baud = bd; p.fig.querySelector('[data-set=baud]').value = s.baud; } p.fig.querySelector('.errv').textContent = `${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e).toFixed(1)}%`;
+    }
+  };
+
+  scenes.bridge = {
+    h: (w) => (w < 640 ? 380 : 270),
+    beats: () => [
+      { d: 2600, c: 'The MCU speaks UART and the computer speaks USB. Voltages and data formats differ, so they cannot be connected directly.' },
+      { d: 3000, c: 'A USB-to-UART adapter goes in between, with TX, RX and GND on one side and USB on the other.' },
+      { d: 6400, c: 'The MCU keeps sending A, and A keeps appearing in the serial terminal on the computer.' },
+      { d: 3000, c: 'The other direction uses the other wire. Type U in the terminal, and the adapter sends it from TXD to RX of the MCU.' }],
+    draw(g, w, h, q) {
+      const v = w < 640, on = ease(part(q(1), 0, .5)), n = q(2) * 8;
+      const B = v ? [[w / 2 - 75, 10, 150, 60], [w / 2 - 75, 130, 150, 60], [14, 250, w - 28, 120]] : [[20, 80, w * .19, 110], [w * .36, 80, w * .2, 110], [w * .72, 40, w * .28 - 20, 190]];
+      chip(g, ...B[0], 'MCU');
+      g.globalAlpha = .18 + on * .82; box(g, ...B[1], { f: '#2b3f2f', c: '#86b58d', r: 5 }); text(g, 'USB-to-UART', B[1][0] + B[1][2] / 2, B[1][1] + B[1][3] / 2, { s: 15, w: 600 }); g.globalAlpha = 1;
+      const [px, py, pw, ph] = B[2]; box(g, px, py, pw, ph, { f: '#e8eeec', c: '#9db3b3', r: 5 }); box(g, px + 6, py + 28, pw - 12, ph - 34, { f: '#0b1f26', r: 2 }); text(g, 'COM3  9600 8N1', px + 12, py + 15, { s: 14, w: 600, c: '#17323a', a: 'left' });
+      const got = Math.floor(n + .02), per = Math.max(4, Math.floor((pw - 30) / 17)); for (let i = 0; i < got; i++) text(g, 'A', px + 18 + (i % per) * 17, py + 48 + Math.floor(i / per) * 24, { s: 19, w: 600, c: col.data, a: 'left' });
+      const run = (a, b, lab, c, p, u) => {
+        const E = [lerp(a[0], b[0], p), lerp(a[1], b[1], p)]; line(g, [a, E], c, 3);
+        if (p > .9) text(g, lab, v ? a[0] + 14 : (a[0] + b[0]) / 2, v ? (a[1] + b[1]) / 2 : a[1] - 26, { s: 14, w: 600, c, a: v ? 'left' : 'center' });
+        if (u > 0 && u < 1) { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u); box(g, x - 13, y - 13, 26, 26, { f: col.screen, c: col.data }); text(g, 'A', x, y + 1, { s: 16, w: 700, c: col.data }); }
+      };
+      const mid = (b, s) => (v ? [b[0] + b[2] / 2, s ? b[1] + b[3] : b[1]] : [s ? b[0] + b[2] : b[0], b[1] + b[3] / 2]), u = n % 1;
+      if (!on) { const a = mid(B[0], 1), b = mid(B[2], 0); line(g, [a, b], col.start, 2, [6, 7]); return; }
+      run(mid(B[0], 1), mid(B[1], 0), 'UART', col.data, on, n < 8 ? part(u, 0, .45) : 0); run(mid(B[1], 1), v ? [w / 2, B[2][1]] : [B[2][0], B[1][1] + B[1][3] / 2], 'USB', col.stop, on, n < 8 ? part(u, .5, .95) : 0);
+      const z = q(3); if (z > .9) { g.globalAlpha = part(z, .9, 1); text(g, 'RX got U', B[0][0] + B[0][2] / 2, B[0][1] + B[0][3] - 14, { s: 14, w: 600, c: col.stop }); g.globalAlpha = 1; }
+      if (z > 0 && z < 1) { const a1 = mid(B[2], 0), b1 = mid(B[1], 1), a2 = mid(B[1], 0), b2 = mid(B[0], 1); if (!v) a1[1] = b1[1]; const back = (s, e, u) => { if (u <= 0 || u >= 1) return; const x = lerp(s[0], e[0], u), y = lerp(s[1], e[1], u); box(g, x - 13, y - 13, 26, 26, { f: col.screen, c: col.stop }); text(g, 'U', x, y + 1, { s: 16, w: 700, c: col.stop }); }; back(a1, b1, part(z, .1, .45)); back(a2, b2, part(z, .55, .9)); }
+    }
+  };
+
+  scenes.scope = {
+    h: (w) => (w < 560 ? 340 : 470), state: { tb: 200, ca: 104.2, cb: 208.4 },
+    beats: () => [
+      { d: 2400, c: 'The start bit goes from high to low, so a falling-edge trigger holds the picture at the start of the frame. This waveform is the letter A.' },
+      { d: 2600, c: 'The signal drops from high to low here. This is the start bit, which tells the receiver that a new frame has begun.' },
+      { d: 2600, c: 'After the start bit the line goes high, so D0 is 1.' },
+      { d: 3000, c: 'D1 to D5 are five 0s in a row. The line stays low for about 521 µs with no edges.' },
+      { d: 2600, c: 'D6 is 1 and D7 is 0. The eight data bits match the order worked out earlier.' },
+      { d: 2400, c: 'Finally the line returns to high. This is the stop bit.' },
+      { d: 3400, c: 'The two cursors mark D0, about 104 µs apart. At 200 µs per division, D0 covers 0.52 division, which matches 9600 baud.' }],
+    caption(p) {
+      const s = p.state; if (p.beat === 3 && s.tb === 50) return 'D1 to D5 are five 0s, low for about 521 µs. The screen shows only 500 µs. Switch to 100 µs/div to see the edges at both ends.'; if (p.beat < 6 || (s.tb === 200 && s.ca === 104.2 && s.cb === 208.4)) return null;
+      const d = Math.abs(s.cb - s.ca), T = 1e6 / 9600, off = [s.ca, s.cb].some((x) => x < -2 * s.tb || x > 8 * s.tb);
+      if (d < .05) return `The cursors overlap. Move one of them to measure a time.${off ? ' They are currently off screen.' : ''}`;
+      const k = d / T, n = Math.round(k), hint = n >= 1 && Math.abs(k - n) < .03 ? `, about ${n} bit${n > 1 ? 's' : ''} at 9600 baud` : '';
+      return `The cursors are ${num(d, 1)} µs apart, or ${num(d / s.tb)} divisions at ${s.tb} µs/div${hint}.${off ? ' A cursor is off screen. Use a larger horizontal scale.' : ''}`;
+    },
+    draw(g, w, h, q, s, p) {
+      const T = 1e6 / 9600, f = C.frame(A, N81), foot = 58, H = h - foot, dx = w / 10, dy = H / 8, seg = [null, [0, 1], [1, 2], [2, 7], [7, 9], [9, 10], null], leftOf = (n) => { const m = seg[n], d = -2 * s.tb; return m && 10 * T > 8 * s.tb ? Math.max(d, (m[0] + m[1]) / 2 * T - 5 * s.tb) : d; }, bi = p.beat, left = bi ? lerp(leftOf(bi - 1), leftOf(bi), ease(part(q(bi), 0, .3))) : leftOf(0), X = (us) => (us - left) / s.tb * dx, Y = (vv) => dy * 6 - vv * dy;
+      for (let i = 0; i <= 10; i++) line(g, [[i * dx, 0], [i * dx, H]], i === 5 ? 'rgba(130,180,188,.34)' : col.grid, 1);
+      for (let i = 0; i <= 8; i++) line(g, [[0, i * dy], [w, i * dy]], i === 4 ? 'rgba(130,180,188,.34)' : col.grid, 1);
+      const hl = seg, i = bi;
+      if (hl[i] && q(i) > 0) { const k = i === 1 ? 'start' : i === 5 ? 'stop' : 'data', a = X(hl[i][0] * T), b = X(hl[i][1] * T); g.globalAlpha = ease(part(q(i), 0, .25)) * .2; g.fillStyle = col[k]; g.fillRect(a, 0, b - a, H); g.globalAlpha = 1; }
+      const sweep = reduce.matches ? w : w * ease(part(q(0), 0, .7)), lv = (us) => { const b = us / T; return b < 0 || b >= 10 ? 1 : f[Math.floor(b)].v; };
+      g.beginPath(); let vv = lv(left) * 3.3; const step = s.tb * 10 / w / 2, tau = 1.2;
+      for (let px = 0; px <= sweep; px += .5) { const us = left + px / dx * s.tb; const tgt = lv(us) * 3.3; vv += (tgt - vv) * (1 - Math.exp(-step / tau)); const nz = Math.sin(px * 12.9898) * 43758.5453; const y = Y(vv + ((nz - Math.floor(nz)) - .5) * .05); px ? g.lineTo(px, y) : g.moveTo(px, y); }
+      g.strokeStyle = col.data; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+      const tx = X(0); g.beginPath(); g.moveTo(tx - 7, 0); g.lineTo(tx + 7, 0); g.lineTo(tx, 10); g.fillStyle = col.start; g.fill(); text(g, 'T', tx + 14, 10, { s: 14, w: 700, c: col.start });
+      const bw = T / s.tb * dx, seen = [0, 1, 2, 7, 9, 10, 10][i] + 0;
+      f.forEach((b, n) => { const a = n < seen || p.t >= p.dur || i === 6 ? 1 : 0; if (a && bw > 13) { box(g, X(n * T) + 1, dy * 6.7, bw - 2, 24, { c: col[b.k], f: '#0c252d', r: 2 }); text(g, String(b.v), X((n + .5) * T), dy * 6.7 + 13, { s: bw < 18 ? 12 : 15, w: 600, c: col[b.k] }); } });
+      const showC = q(6) > 0; if (showC) { g.globalAlpha = ease(part(q(6), 0, .3)); for (const c of [s.ca, s.cb]) line(g, [[X(c), 0], [X(c), H]], '#fff', 1.5, [7, 4]); g.globalAlpha = 1; }
+      g.fillStyle = '#0c252d'; g.fillRect(0, H, w, foot); const d = Math.abs(s.cb - s.ca);
+      text(g, 'CH1 1 V/div', 12, H + 17, { a: 'left', s: 14, w: 600, c: col.data }); text(g, `${s.tb} µs/div`, w / 2, H + 17, { s: 14, w: 600 }); text(g, 'Trigger: falling', w - 12, H + 17, { a: 'right', s: 14, w: 600, c: col.start });
+      text(g, showC ? `Δt ${num(d, 1)} µs` : '', 12, H + 41, { a: 'left', s: 15, w: 600 }); text(g, showC && d ? `1/Δt ${num(1e6 / d, 0)} Hz` : '', w / 2, H + 41, { s: 15, w: 600 }); text(g, showC ? `${num(d / s.tb)} div` : '', w - 12, H + 41, { a: 'right', s: 15, w: 600 });
+    }
+  };
+
+  const enc = new TextEncoder();
+  const LIMIT = 12;
+  let labKey = '', labVal;
+  const labRun = (s) => {
+    const key = JSON.stringify([s.msg, s.tb, s.rb, s.re, s.td, s.rd, s.tp, s.rp, s.ts]);
+    if (key === labKey) return labVal;
+    const tx = { data: +s.td, parity: s.tp, stop: +s.ts }, rx = { data: +s.rd, parity: s.rp, stop: 1 };
+    const raw = []; let kept = '';
+    for (const ch of s.msg || '') { const b = [...enc.encode(ch)]; if (raw.length + b.length > LIMIT) break; raw.push(...b); kept += ch; }
+    const mask = (1 << tx.data) - 1, bytes = raw.map((b) => b & mask);
+    const w = C.wave(bytes, tx, +s.tb), out = C.receive(w, rx, +s.rb * (1 + (+s.re) / 100));
+    const lastOf = (o) => o.samples[o.samples.length - 1].t / w.T;
+    labKey = key;
+    return (labVal = {
+      raw, bytes, w, out, tx, rx, lastOf, kept, lost: (s.msg || '').slice(kept.length), cut: raw.some((b, i) => b !== bytes[i]),
+      edge: out.edge || out.some((o) => o.samples.some((m) => m.edge)),
+      span: Math.max(w.segs.length, ...out.map(lastOf)) + .7,
+      same: !out.some((o) => o.fe || o.pe) && out.length === raw.length && out.every((o, i) => o.value === raw[i])
+    });
+  };
+  const setText = (id, t) => { const e = document.getElementById(id); if (e.textContent !== t) e.textContent = t; };
+  let labRows = null, labCount = -1;
+  const labTable = (r, shown) => {
+    if (labRows === r && labCount === shown.length) return; labRows = r; labCount = shown.length;
+    document.getElementById('lab-rows').replaceChildren(...shown.map((o, i) => {
+      const tr = document.createElement('tr');
+      for (const t of [i + 1, hex(o.value), num(o.t * 1e6, 1), num(o.samples[o.samples.length - 1].t * 1e6, 1), [o.fe && 'Framing FE', o.pe && 'Parity PE'].filter(Boolean).join(', ') || 'None']) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+      return tr;
+    }));
+  };
+  scenes.lab = {
+    h: () => 230, minw: (s) => Math.min(4000, labRun(s).span * 20 + 60),
+    beats: (s) => [{ d: Math.ceil(Math.max(1200, labRun(s).span * 90) / 10) * 10, c: '' }],
+    caption(p) {
+      const r = labRun(p.state); if (!r.raw.length) return 'Enter some text to see its waveform.';
+      if (p.t < p.dur) { const u = p.t / p.dur * r.span; return `Sending. Bytes received so far: ${r.out.filter((o) => u >= r.lastOf(o)).length}.`; }
+      const fe = r.out.filter((x) => x.fe).length, pe = r.out.filter((x) => x.pe).length, msg = [];
+      if (r.lost) msg.push(`Longer than ${LIMIT} bytes, so only "${r.kept}" is sent.`);
+      if (r.cut) msg.push('7 data bits cover only 0x00 to 0x7F, so larger values lose their top bit.');
+      if (r.same) msg.push(`Bytes sent: ${r.raw.length}. The receiver read all of them correctly.`);
+      else { const why = [fe && `framing errors: ${fe}`, pe && `parity errors: ${pe}`].filter(Boolean).join(', '); msg.push(`Bytes sent: ${r.raw.length}, bytes received: ${r.out.length}, ${why || 'no error flags, but the content differs from the original'}.`); }
+      if (r.edge) msg.push('At least one sample falls right on a bit boundary, so a real chip may give a different result.');
+      return msg.join(' ');
+    },
+    draw(g, w, h, q, s, p) {
+      const r = labRun(s), n = r.w.segs.length, pl = 30, bw = Math.min(44, (w - pl - 14) / r.span), X = (b) => pl + b * bw, u = p.t >= p.dur ? r.span : q(0) * r.span, yH = 62, yL = 122, T = r.w.T;
+      if (n) {
+        const segs = r.w.segs; for (let i = 0; i <= n; i++) line(g, [[X(i), yH - 12], [X(i), yL + 8]], col.grid, 1);
+        trace(g, [{ k: 'idle', v: 1, len: .6 }, ...segs, { k: 'idle', v: 1, len: r.span - n }], X, yH, yL, u, { from: -.6, w: 2.5 });
+        segs.forEach((b, i) => u > i && text(g, b.k === 'data' ? String(b.v) : { start: 'St', parity: 'Pa', stop: 'Sp' }[b.k], X(i + .5), yL + 20, { s: 13, w: 600, c: col[b.k] }));
+        const per = n / r.raw.length; r.raw.forEach((b, i) => u > i * per && text(g, b === r.bytes[i] ? `Sent ${hex(b)}` : `${hex(b)} sent as ${hex(r.bytes[i])}`, X(i * per) + 4, 24, { a: 'left', s: 14, w: 600, c: col.data }));
+        r.out.forEach((o) => {
+          const bad = o.fe || o.pe, tl = r.lastOf(o); o.samples.forEach((m) => { const b = m.t / T; if (u >= b) dot(g, X(b), m.v ? yH : yL, 4, col.screen, m.bad ? col.bad : '#fff'); });
+          if (u >= tl) { const x0 = X(o.t / T), x1 = X(tl); line(g, [[x0, 166], [x0, 172], [x1, 172], [x1, 166]], bad ? col.bad : col.stop, 1.5); if (x1 - x0 > 34) text(g, hex(o.value) + (o.fe && x1 - x0 > 60 ? ' FE' : '') + (o.pe && x1 - x0 > 60 ? ' PE' : ''), (x0 + x1) / 2, 190, { s: 14, w: 600, c: bad ? col.bad : col.stop }); }
+        });
+        text(g, 'Circles are sample points. Red means a failed check', 12, 216, { a: 'left', s: 13, c: col.soft });
+      }
+      const shown = r.out.filter((o) => u >= r.lastOf(o)), all = shown.length === r.out.length;
+      setText('lab-out', new TextDecoder().decode(new Uint8Array(shown.map((o) => o.value & 255)), { stream: !all }).replace(/[\x00-\x1f\x7f]/g, '·'));
+      setText('lab-hex', shown.map((o) => hex(o.value).slice(2)).join(' '));
+      const N = 1 + r.tx.data + (r.tx.parity !== 'N') + r.tx.stop; setText('lab-rate', `Each frame is ${N} bit times, ${num(N * T * 1e6, 1)} µs. Back to back, that is at most ${num(1 / (N * T), 1)} frames per second on average.`);
+      labTable(r, shown);
+    }
+  };
+
+  scenes.hero = {
+    h: (w) => (w < 560 ? 210 : 260),
+    beats: (s) => { const v = s.ch.charCodeAt(0); return [{ d: 3600, c: `${s.ch === ' ' ? 'Space' : s.ch} = ${hex(v)} = ${bin4(v)}. Sending starts with the rightmost bit, with one extra bit added at each end. At 9600 baud it takes about 1.04 ms.` }]; },
+    draw(g, w, h, q, s) { const sm = w < 560; drawFrame(g, w, h * .33, h * (sm ? .68 : .7), C.frame(s.ch.charCodeAt(0), N81), -1.2 + q(0) * 12.4); }
+  };
+
+  const tour = {
+    on: false, i: 0, bar: document.getElementById('tour'), list: [],
+    init() {
+      this.list = players.filter((p) => p.fig.dataset.chapter);
+      const b = this.bar, $ = (s) => b.querySelector(s);
+      $('.t-prev').onclick = () => { const p = this.cur; if (p.t <= 0 && this.i) { this.go(this.i - 1, false); this.cur.t = this.cur.dur; this.cur.render(); } else p.prev(); };
+      $('.t-play').onclick = () => { const p = this.cur; if (p.playing) { this.clear(); this.hold = true; p.pause(); } else if (p.t >= p.dur) this.advance(); else { this.clear(); this.hold = false; p.play(); } };
+      $('.t-next').onclick = () => { const p = this.cur; this.hold = true; if (p.t >= p.dur && !p.playing) { this.clear(); this.hold = false; this.advance(); } else p.next(); };
+      $('.t-exit').onclick = () => this.stop();
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') this.stop(); });
+      new ResizeObserver(() => this.on && root.style.setProperty('--tour', b.offsetHeight + 'px')).observe(b);
+      document.querySelectorAll('[data-tour]').forEach((x) => x.addEventListener('click', () => this.start()));
+    },
+    get cur() { return this.list[this.i]; },
+    clear() { clearTimeout(this.w); clearTimeout(this.n); },
+    touch(p, hold) { if (!this.on) return; const k = this.list.indexOf(p); if (k < 0) { this.stop(false); return; } this.clear(); this.hold = hold; if (k !== this.i) { this.cur.onend = null; this.cur.pause(); this.i = k; this.bind(); } },
+    bind() { const p = this.cur; p.onend = () => { if (this.on && !this.hold && p.t >= p.dur) this.n = setTimeout(() => this.advance(), 1500); this.sync(); }; },
+    start() {
+      if (!this.list.length) return;
+      this.list.forEach((p) => { p.fig.querySelectorAll('[data-set]').forEach((el) => { if (el.tagName === 'SELECT') el.value = ([...el.options].find((o) => o.defaultSelected) || el.options[0]).value; else el.value = el.defaultValue; p.state[el.dataset.set] = el.dataset.num !== undefined ? +el.value : el.value; el.removeAttribute('aria-invalid'); }); const m = p.fig.querySelector('.msg'); if (m) m.textContent = ''; p.pause(); p.state.hand = false; p.hold = 0; p.t = 0; p.setBeats(); p.render(); });
+      this.on = true; this.hold = false; this.bar.hidden = false; root.classList.add('touring'); this.go(0); this.bar.querySelector('.t-play').focus({ preventScroll: true }); },
+    go(i, play = true) {
+      this.clear(); this.i = i; const p = this.cur; players.forEach((x) => { x.pause(); x.onend = null; });
+      p.seen = true; p.t = 0; p.state.hand = false; p.render();
+      const room = innerHeight - this.bar.offsetHeight; (p.fig.offsetHeight > room ? p.canvas.parentElement : p.fig).scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: p.fig.offsetHeight > room ? 'start' : 'center' });
+      this.bind();
+      if (play) this.w = setTimeout(() => this.on && this.cur === p && !this.hold && p.play(), 700); this.sync();
+    },
+    advance() { if (this.i + 1 < this.list.length) this.go(this.i + 1); else this.stop(); },
+    stop(focus = true) { if (!this.on) return; this.on = false; this.clear(); root.style.removeProperty('--tour'); players.forEach((x) => { x.pause(); x.onend = null; }); this.bar.hidden = true; root.classList.remove('touring'); if (focus) this.cur.bPlay.focus({ preventScroll: true }); },
+    sync(from) {
+      if (!this.on || (from && from !== this.cur)) return; const p = this.cur, all = this.list.reduce((n, x) => n + x.beats.length, 0), k = this.list.slice(0, this.i).reduce((n, x) => n + x.beats.length, 0) + p.beat + 1;
+      this.bar.querySelector('.t-where').textContent = `Step ${k} of ${all}`; this.bar.querySelector('.t-name').textContent = p.fig.dataset.chapter; const c = this.bar.querySelector('.t-cap'), t = p.cap.textContent; if (c.textContent !== t) c.textContent = t;
+      this.bar.querySelector('.t-play').textContent = p.playing ? 'Pause' : 'Play'; this.bar.querySelector('.t-fill').style.transform = `scaleX(${k / all})`;
+    }
+  };
+
+  document.querySelectorAll('[data-scene]').forEach((fig) => {
+    let p;
+    try { p = new Player(fig, scenes[fig.dataset.scene]); } catch (err) { fig.classList.add('failed'); console.error(err); return; }
+    players.push(p);
+    if (fig.dataset.scene === 'lab') { p.seen = true; p.t = p.dur; p.render(); }
+  });
+  tour.init();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const p = players.find((x) => x.canvas.parentElement === e.target); if (!p) return;
+    if (!e.isIntersecting) { if (p.playing && !(tour.on && tour.cur === p)) { p.pause(); } return; }
+    if (e.intersectionRatio > .6 && !p.seen && !tour.on && !reduce.matches) { p.seen = true; p.play(); }
+  }), { threshold: [0, .61] });
+  players.forEach((p) => io.observe(p.canvas.parentElement));
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = players.find((x) => x.fig.dataset.scene === 'lab'); if (!p) return; const v = JSON.parse(b.dataset.preset); tour.touch(p, true);
+    for (const [k, x] of Object.entries({ msg: 'UART', tb: 9600, rb: 9600, re: 0, td: 8, rd: 8, tp: 'N', rp: 'N', ts: 1, ...v })) { const el = p.fig.querySelector(`[data-set=${k}]`); el.value = x; p.state[k] = el.value; }
+    p.setBeats(); p.userStep(); p.t = 0; reduce.matches ? (p.t = p.dur, p.render()) : p.play();
+  }));
+  document.fonts?.ready.then(() => players.forEach((p) => p.render()));
+  window.__uart = { players, scenes, tour };
+})();
+</script>
+
+

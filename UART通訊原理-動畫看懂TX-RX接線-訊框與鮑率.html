@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="UART 是什麼？從字母 A 的波形逐步看懂 TX RX 接線、閒置為何是高電位、8N1 訊框、鮑率與取樣，並說明每個規定的原因，再用模擬器找出亂碼。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="UART 通訊是什麼？動畫看懂 TX RX 接線、訊框與鮑率">
+    <meta name="twitter:description" content="UART 是什麼？從字母 A 的波形逐步看懂 TX RX 接線、閒置為何是高電位、8N1 訊框、鮑率與取樣，並說明每個規定的原因，再用模擬器找出亂碼。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="UART 通訊是什麼？動畫看懂 TX RX 接線、訊框與鮑率">
+    <meta property="og:description" content="UART 是什麼？從字母 A 的波形逐步看懂 TX RX 接線、閒置為何是高電位、8N1 訊框、鮑率與取樣，並說明每個規定的原因，再用模擬器找出亂碼。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="2026-12-19T14:35:44+08:00">
+    <meta property="article:modified_time" content="2026-12-19T14:35:44+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"UART 通訊是什麼？動畫看懂 TX RX 接線、訊框與鮑率","description":"UART 是什麼？從字母 A 的波形逐步看懂 TX RX 接線、閒置為何是高電位、8N1 訊框、鮑率與取樣，並說明每個規定的原因，再用模擬器找出亂碼。","image":"https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.png","datePublished":"2026-12-19T14:35:44+08:00","dateModified":"2026-12-19T14:35:44+08:00","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UART 通訊是什麼？動畫看懂 TX RX 接線、訊框與鮑率</title>
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="theme-color" content="#14363f">
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://wellstsai.com/single-page-conclusion/UART%E9%80%9A%E8%A8%8A%E5%8E%9F%E7%90%86-%E5%8B%95%E7%95%AB%E7%9C%8B%E6%87%82TX-RX%E6%8E%A5%E7%B7%9A-%E8%A8%8A%E6%A1%86%E8%88%87%E9%AE%91%E7%8E%87.html">
+  <link rel="alternate" hreflang="en" href="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+  <link rel="alternate" hreflang="x-default" href="https://wellstsai.com/single-page-conclusion/How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"></noscript>
+  <script>document.documentElement.classList.add('js')</script>
+  <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.\!m-0{margin:0!important}.m-0{margin:0}.my-6{margin-bottom:1.5rem;margin-top:1.5rem}.\!mb-0{margin-bottom:0!important}.mb-0{margin-bottom:0}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-auto{height:auto}.w-14{width:3.5rem}.w-36{width:9rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[680px\]{min-width:680px}.min-w-\[6rem\]{min-width:6rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.basis-64{flex-basis:16rem}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-disc{list-style-type:disc}.flex-wrap{flex-wrap:wrap}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-x-auto{overflow-x:auto}.text-wrap{text-wrap:wrap}.rounded-lg{border-radius:.5rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-\[\#091c22\]{--tw-bg-opacity:1;background-color:rgb(9 28 34/var(--tw-bg-opacity,1))}.py-12{padding-bottom:3rem;padding-top:3rem}.pb-10{padding-bottom:2.5rem}.pl-5{padding-left:1.25rem}.pt-10{padding-top:2.5rem}.text-center{text-align:center}.text-right{text-align:right}.\!text-xl{font-size:1.25rem!important;line-height:1.75rem!important}.text-\[\.95rem\]{font-size:.95rem}.text-\[\.98rem\]{font-size:.98rem}.text-\[13px\]{font-size:13px}.text-lg{font-size:1.125rem;line-height:1.75rem}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.\!text-\[\#14303a\]{--tw-text-opacity:1!important;color:rgb(20 48 58/var(--tw-text-opacity,1))!important}.text-\[\#76dcec\]{--tw-text-opacity:1;color:rgb(118 220 236/var(--tw-text-opacity,1))}.text-\[\#8fb0b4\]{--tw-text-opacity:1;color:rgb(143 176 180/var(--tw-text-opacity,1))}.text-\[\#9dbdc0\]{--tw-text-opacity:1;color:rgb(157 189 192/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:pt-16{padding-top:4rem}}</style>
+  <style>
+    :root { color-scheme: dark; --ink: #eaf4f3; --body: #cfe0e0; --soft: #a3c0c3; --line: #2f5762; --screen: #08191f; --face: #cdd7d4; --face-ink: #14303a; --start: #ff9474; --data: #ffd257; --parity: #c9aeff; --stop: #76dcec; --num: Barlow, 'Noto Sans TC', sans-serif }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem }
+    html body { margin: 0; color: var(--body); background: #0c252d linear-gradient(176deg, #1b4954 0, #14363f 46rem, #0c252d 140rem) no-repeat; font: 400 17px/1.9 'Noto Sans TC', sans-serif; overflow-wrap: break-word }
+    .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto }
+    body h1, body h2, body h3 { color: var(--ink); text-wrap: balance }
+    body h1 { font-size: clamp(2.35rem, 6.2vw, 4.4rem); line-height: 1.15; font-weight: 900; letter-spacing: -.02em; margin: 0 }
+    body h2 { font-size: clamp(1.6rem, 3.4vw, 2.25rem); line-height: 1.35; font-weight: 900; margin: 0 0 1.1rem }
+    body h3 { font-size: 1.22rem; line-height: 1.5; font-weight: 700; margin: 2.4rem 0 .6rem }
+    .art p { margin: 0 0 1.1rem }
+    .art a, .refs a { color: var(--stop); text-decoration: underline; text-underline-offset: .22em }
+    .art a:hover, .refs a:hover { color: #fff }
+    section.ch { padding-block: clamp(2.6rem, 6vw, 4.4rem); border-top: 1px solid var(--line) }
+    :where(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid #fff; outline-offset: 3px }
+    strong { color: var(--ink); font-weight: 700 }
+    .n { font-family: var(--num); font-weight: 600; color: var(--ink) }
+    .c-start { color: var(--start) } .c-data { color: var(--data) } .c-parity { color: var(--parity) } .c-stop { color: var(--stop) }
+
+    /* 儀器面板 */
+    .rig { margin: 1.9rem 0 2.1rem; padding: clamp(.6rem, 1.6vw, 1.05rem); border-radius: 12px; color: var(--face-ink); background: linear-gradient(#dde5e2, #bdc9c6); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #94a5a3, 0 18px 34px -14px #04151ab0 }
+    .screen { background: var(--screen); border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 2px #06141a, 0 0 0 1px #8fa09e }
+    .screen.scroll { overflow-x: auto }
+    .screen canvas { display: block }
+    .rig figcaption { padding: .85rem .3rem 0; line-height: 1.7 }
+    .rig .cap { margin: 0; min-height: 3.4em; font-size: 1.06rem; font-weight: 500; color: var(--face-ink) }
+    .keys { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .55rem; margin-top: .5rem }
+    button.key { font: 700 .95rem/1 'Noto Sans TC', sans-serif; color: var(--face-ink); background: #f2f6f4; border: 1px solid #8b9d9b; border-bottom-width: 3px; border-radius: 6px; padding: .72rem .95rem; min-height: 44px; cursor: pointer }
+    button.key:hover { background: #fff } .key:active { transform: translateY(1px); border-bottom-width: 2px }
+    .key:disabled { opacity: .45; cursor: default }
+    button.key.main { background: #17505f; border-color: #0c333e; color: #fff; min-width: 5.2rem } button.key.main:hover { background: #1f6577 }
+    .rig :focus-visible { outline-color: #0b5c74 }
+    .pos { font: 600 1rem var(--num); min-width: 3rem; text-align: right }
+    .keys input[type=range] { flex: 1 1 9rem; min-width: 0 }
+    input[type=range] { accent-color: #17505f; height: 32px; cursor: pointer }
+    .sets { display: flex; flex-wrap: wrap; gap: .7rem 1.1rem; margin: .2rem .3rem .9rem; align-items: center }
+    .sets label { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: .95rem }
+    .sets select, .sets .txt { font: 600 1.05rem var(--num); color: var(--face-ink); background: #f7faf9; border: 1px solid #7d908e; border-radius: 5px; min-height: 44px; padding: 0 .7rem }
+    .sets .one { width: 3.6rem; text-align: center; font-size: 1.3rem !important }
+    .msg { flex-basis: 100%; margin: 0; font-size: .95rem; font-weight: 500; color: #9a2413 } .msg:empty { display: none }
+    .rig fieldset { border: 1px solid #93a4a2; border-radius: 8px; padding: .5rem .9rem .9rem; margin: 0; min-width: 0 }
+    .rig legend { font-weight: 900; padding: 0 .4rem }
+    html:not(.js) .needs-js { display: none !important }
+    .term { background: var(--screen); color: var(--data); border-radius: 6px; padding: .7rem 1rem; font: 600 1.35rem/1.5 var(--num); min-height: 3.5rem; overflow-wrap: anywhere }
+    .term small { display: block; font-size: .9rem; color: var(--soft); font-weight: 500 }
+
+    .btn { display: inline-flex; align-items: center; min-height: 50px; padding: .4rem 1.35rem; border-radius: 7px; font-weight: 700; text-decoration: none; cursor: pointer }
+    button.btn.a { background: var(--data); color: #20210d; border: 0 } button.btn.a:hover { background: #ffe28f }
+    .btn.b { color: var(--ink); border: 1.5px solid #6d9aa3 } .btn.b:hover { background: #24515d }
+    .spec { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #0f2d36c9; overflow: hidden }
+    .spec div { padding: 1rem 1.25rem; box-shadow: 1px 1px 0 var(--line) }
+    .spec dt { font-size: .93rem; color: var(--soft); line-height: 1.5 } .spec dd { margin: .15rem 0 0; font: 600 1.3rem/1.4 var(--num); color: var(--ink) }
+    .toc { columns: 3; column-gap: 2rem; margin: 0; padding: 0; list-style: none; counter-reset: t }
+    .toc a { display: block; padding: .32rem 0; color: var(--body); text-decoration: none; break-inside: avoid } .toc a:hover { color: #fff; text-decoration: underline }
+    .tw { overflow-x: auto; margin: 1.5rem 0 1.7rem; border: 1px solid var(--line); border-radius: 10px; background: #0f2d36c9 }
+    .tw table { width: 100%; border-collapse: collapse; line-height: 1.65; font-size: 1rem }
+    .tw caption { text-align: left; padding: .85rem 1.1rem .2rem; font-weight: 700; color: var(--ink) }
+    .tw th, .tw td { text-align: left; padding: .68rem 1.1rem; border-top: 1px solid var(--line); vertical-align: top }
+    .tw thead th { color: var(--soft); font-weight: 500; border-top: 0; white-space: nowrap }
+    .tw tbody th { color: var(--ink); font-weight: 700; white-space: nowrap }
+    .tw tbody tr:hover { background: #1a424d }
+    .num td:not(:first-child), .num thead th:not(:first-child) { text-align: right; font-family: var(--num); font-weight: 500; font-variant-numeric: tabular-nums }
+    .art .eq { margin: 1.2rem 0 1.4rem; padding: .95rem 1.2rem; border-radius: 10px; background: #0f2d36c9; border: 1px solid var(--line); color: var(--ink); font: 600 1.18rem/1.75 var(--num); overflow-x: auto }
+    body pre, body pre code { font: 500 .95rem/1.75 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace }
+    body pre { margin: 1.2rem 0 1.5rem; padding: 1.1rem 1.2rem; overflow-x: auto; background: var(--screen); border: 1px solid var(--line); border-radius: 10px; color: #dcebea; tab-size: 4 }
+    .faq details { border-top: 1px solid var(--line) } .faq details:last-child { border-bottom: 1px solid var(--line) }
+    .faq summary { cursor: pointer; padding: 1rem 0; font-weight: 700; color: var(--ink); font-size: 1.08rem } .faq summary:hover { color: #fff }
+    .faq details p { margin: 0 0 1.2rem }
+    .wave { display: grid; grid-template-columns: repeat(12, 1fr); padding: 1.2rem 1rem; text-align: center; color: var(--soft); font: 600 1rem var(--num) }
+    .wave span { height: 58px; border-top: 3px solid transparent; border-bottom: 3px solid transparent; display: grid; place-items: center }
+    .wave .h { border-top-color: currentColor } .wave .l { border-bottom-color: currentColor } .wave .e { border-left: 3px solid currentColor }
+
+    #tour { position: fixed; inset: auto 0 0; z-index: 20; background: #dfe7e4; color: var(--face-ink); box-shadow: 0 -8px 26px #04151a90; padding: .6rem max(1rem, env(safe-area-inset-left)) calc(.6rem + env(safe-area-inset-bottom)) }
+    #tour[hidden] { display: none }
+    #tour .in { display: flex; align-items: center; gap: .55rem; width: min(1080px, 100%); margin-inline: auto }
+    #tour .lab { flex: 1; min-width: 0; line-height: 1.4; font-size: .95rem } #tour .t-name { font-weight: 900; display: block }
+    #tour .t-cap { display: none; margin: .3rem 0 0; min-height: 4.5em; line-height: 1.5; font-size: 1rem; font-weight: 500 } #tour :focus-visible { outline-color: #0b5c74 }
+    .t-fill { position: absolute; inset: 0 0 auto; height: 4px; background: #17505f; transform-origin: left; transform: scaleX(0) }
+    .touring { scroll-padding-bottom: calc(var(--tour, 5rem) + .5rem) } .touring body { padding-bottom: var(--tour, 5rem) }
+    .failed .needs-js, .failed.needs-js { display: none !important }
+    .rig details { margin: .9rem .3rem 0; overflow-x: auto } .rig summary { cursor: pointer; font-weight: 700 } .rig details table { width: 100%; margin-top: .5rem; border-collapse: collapse; font-size: .95rem } .rig details :is(th, td) { text-align: left; padding: .35rem .5rem; border-top: 1px solid #9fb0ae }
+    @media (max-width: 720px) {
+      html body { font-size: 16.5px } .spec { grid-template-columns: 1fr 1fr } .spec div { padding: .8rem .95rem } .spec dd { font-size: 1.12rem } .toc { columns: 1 }
+      .rig .cap { min-height: 5.1em } button.key { padding-inline: .75rem } .keys input[type=range] { order: 5; flex-basis: 70% }
+      #tour .in { flex-wrap: wrap } #tour .lab { flex-basis: 100% } #tour .t-name { display: inline; margin-right: .6rem } #tour .t-cap { display: block } #tour .key { flex: 1; padding-inline: .3rem }
+      .tw th, .tw td { padding-inline: .7rem }
+      .tw .num td { white-space: nowrap } .tw .num :is(th, td) { padding-inline: .42rem } .tw .wide { min-width: 40rem }
+      .tw .stack thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .tw .stack :is(tbody, tr, th, td) { display: block } .tw .stack tr { border-top: 1px solid var(--line); padding: .7rem 0 }
+      .tw .stack :is(th, td) { white-space: normal; border: 0; padding: .15rem .9rem } .tw .stack td::before { content: attr(data-l); display: block; color: var(--soft); font-size: .9rem }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+  </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+<body>
+<main><article>
+<header class="wrap pt-10 md:pt-16 pb-10">
+  <p class="m-0 mb-4 text-right text-[.98rem]"><a class="underline underline-offset-4 text-[#76dcec] hover:text-white" hreflang="en" lang="en" href="How-UART-Works-TX-RX-Wiring-Frames-and-Baud-Rate.html">English version</a></p>
+  <h1>用字母 A 看懂 UART 通訊原理</h1>
+  <p class="mt-5 mb-3 text-lg">UART（通用非同步收發器）是兩個電子裝置互傳資料的介面，每個方向只用一條資料線，把資料一個位元接一個位元送出去。GPS 模組回報座標、電路板把除錯訊息送到電腦，常用的就是 UART。</p>
+  <p class="mb-0 text-lg">這裡只做一件事，讓電路板上的微控制器（MCU，一顆負責執行程式的小型電腦晶片）把字母 A 傳到電腦螢幕上。從 A 變成 0 與 1 開始，每一步都說明怎麼做，以及為什麼要這樣做。</p>
+  <div class="needs-js flex flex-wrap gap-3 mt-6">
+    <button type="button" class="btn a" data-tour>從第一步連續播放</button>
+    <a class="btn b" href="#lab">直接操作模擬器</a>
+  </div>
+  <figure class="rig" data-scene="hero">
+    <div class="sets needs-js"><label>輸入一個字元 <input class="txt one" maxlength="1" value="A" data-set="ch" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="msg" role="status"></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="UART 傳送一個字元的波形。線路由閒置高電位拉低，依序送出起始位元、八個資料位元與停止位元。"></canvas></div>
+    <noscript><div class="screen"><div class="wave" role="img" aria-label="字元 A 的 8N1 波形：閒置高、起始低、資料 1 0 0 0 0 0 1 0、停止高、閒置高">
+      <span class="h">閒置</span><span class="l e c-start">起始</span><span class="h e c-data">1</span><span class="l e c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="l c-data">0</span><span class="h e c-data">1</span><span class="l e c-data">0</span><span class="h e c-stop">停止</span><span class="h">閒置</span>
+    </div></div></noscript>
+    <figcaption><p class="cap">傳送 A 時，線路上的電壓會照這個順序高低變化，全程約千分之一秒。<div class="keys needs-js"></div></figcaption>
+  </figure>
+
+  <nav class="mt-8" aria-label="章節">
+    <ol class="toc">
+      <li><a href="#ascii">字母 A 怎麼變成 0 與 1</a></li>
+      <li><a href="#parallel">八條線同時送出八個位元</a></li>
+      <li><a href="#serial">一條線逐一送出八個位元</a></li>
+      <li><a href="#wiring">TX 為什麼要接 RX</a></li>
+      <li><a href="#idle">沒送資料時為什麼是高電位</a></li>
+      <li><a href="#frame">起始位元與停止位元的作用</a></li>
+      <li><a href="#lsb">UART 為什麼先送最低位元</a></li>
+      <li><a href="#baud">鮑率決定每個位元的長度</a></li>
+      <li><a href="#sampling">接收端為什麼在位元中央讀取</a></li>
+      <li><a href="#tolerance">兩端鮑率可以差多少</a></li>
+      <li><a href="#usb">MCU 經 USB 轉 UART 接電腦</a></li>
+      <li><a href="#scope">用示波器讀出字母 A</a></li>
+      <li><a href="#lab">自己設定一組 UART</a></li>
+      <li><a href="#debug">收不到資料或亂碼的檢查順序</a></li>
+      <li><a href="#faq">UART 常見問題</a></li>
+      <li><a href="#verify">換成字母 U 驗證一次</a></li>
+      <li><a href="#refs">規格來源</a></li>
+    </ol>
+  </nav>
+</header>
+
+<div class="wrap art">
+<section class="ch" id="ascii">
+  <h2>字母 A 怎麼變成 0 與 1</h2>
+  <p>MCU 不認得字母，只能處理數值。要傳 A，得先替 A 編一個號碼。這個號碼不能各編各的，否則一端送出 65，另一端不知道那是什麼字，所以大家共用同一張對照表，叫做 ASCII。表裡大寫 A 的號碼是 65。</p>
+  <p>MCU 內部用二進位存放數值，每一位只有 0 或 1，叫一個位元。八個位元合成一個位元組，是存放資料的基本單位。65 寫成八個位元是 <span class="n">0100 0001</span>。這串數字不好讀，工程上習慣每四個位元換成一個十六進位數字，0100 是 4，0001 是 1，寫成 0x41，開頭的 0x 表示後面是十六進位。</p>
+  <p>八個位元由右往左編號為 D0 到 D7，每往左一位，代表的數值就加倍。D0 代表 1，D6 代表 64。A 只有 D6 與 D0 是 1，64 + 1 = 65。</p>
+  <h3>0 與 1 在線路上是兩種電壓</h3>
+  <p>電線傳不了數字，只能傳電壓。以 3.3 V 的電路為例，接近 3.3 V 叫高電位，代表 1。接近 0 V 叫低電位，代表 0。只分兩種是為了抗干擾，電壓就算從 3.3 V 飄到 3.0 V，仍然看得出是高電位。</p>
+  <p>要傳送 A，就是把 0100 0001 變成一組高低電位送到另一個裝置，對方再照相同的編號排回 0x41。</p>
+  <figure class="rig" data-scene="ascii" data-chapter="字母 A 怎麼變成 0 與 1">
+    <div class="sets needs-js"><label>換一個字元 <input class="txt one" maxlength="1" value="A" data-set="ch" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="msg" role="status"></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="字元轉成十進位、十六進位，再展開成 D7 到 D0 八個位元的動畫"></canvas></div>
+    <figcaption><p class="cap">A 的 ASCII 碼是 65，也就是 0x41，展開成八個位元是 0100 0001。<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="parallel">
+  <h2>八條線同時送出八個位元</h2>
+  <p>有八個位元要送，最直接的做法是每個位元配一條線。八條線同時輸出高低電位，D0 到 D7 一次送達，這叫平行通訊。</p>
+  <p>它的優點是快，代價是線多。八條線要占用 MCU 八支腳位，而一顆小型 MCU 可能總共只有二三十支，被通訊用掉就不能接按鍵、感測器或螢幕。電路板也要多拉八條走線。速度提高後，八條線的長度還要接近，否則有的位元先到、有的後到，接收端會讀到錯的組合。</p>
+  <figure class="rig" data-scene="parallel" data-chapter="八條線同時送出八個位元">
+    <div class="screen needs-js"><canvas role="img" aria-label="兩顆 MCU 以八條資料線相連，八個位元同時由左送到右的動畫"></canvas></div>
+    <figcaption><p class="cap">平行通訊以八條資料線同時送出 D0 到 D7。<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="serial">
+  <h2>一條線逐一送出八個位元</h2>
+  <p>要省腳位，就只留一條資料線。前面約定只用高、低兩種電壓，所以一條線一次只能表示一個位元。八個位元只好排隊，一個送完再送下一個。接收端收齊後再排回同一個位元組，這就是序列通訊。</p>
+  <p>腳位從八支減為一支，換來的是時間。若每個位元占用的時間相同，送完一個位元組要花八倍時間。除錯訊息、感測器讀數這類資料量不大，多花的時間通常可以接受。</p>
+  <figure class="rig" data-scene="serial" data-chapter="一條線逐一送出八個位元">
+    <div class="screen needs-js"><canvas role="img" aria-label="兩顆 MCU 以一條資料線相連，八個位元逐一送出並在接收端排列的動畫"></canvas></div>
+    <figcaption><p class="cap">序列通訊以一條資料線依序送出八個位元。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>UART、I²C、SPI 與 CAN 都是序列通訊，主要差在用幾條線、能接幾個裝置，以及有沒有時脈線。時脈線是一條專門打拍子的線，每跳動一次，就通知對方讀一個位元。UART 省掉了這條線，代價是兩端得自己算時間，後面幾章大多在處理這件事。SPI 的四線架構與時脈模式可以參考 <a href="SPI協定-運作模式-CPOL-CPHA-與I2C比較.html">SPI 協定與 I²C 的比較</a>。</p>
+  <div class="tw" tabindex="0" role="region" aria-label="四種序列通訊比較"><table class="wide">
+    <caption>四種常見的序列通訊</caption>
+    <thead><tr><th scope="col">介面<th scope="col">時脈<th scope="col">訊號線<th scope="col">連接方式<th scope="col">常見用途</thead>
+    <tbody>
+      <tr><th scope="row">UART<td>沒有時脈線，兩端事先設定相同速度<td>TX、RX<td>一對一<td>除錯輸出、GPS 與藍牙模組</tr>
+      <tr><th scope="row">I²C<td>主控端輸出 SCL<td>SDA、SCL<td>多裝置，以位址區分<td>感測器、EEPROM</tr>
+      <tr><th scope="row">SPI<td>主控端輸出 SCLK<td>SCLK、MOSI、MISO、CS<td>多裝置，以 CS 選取<td>快閃記憶體、顯示器、ADC</tr>
+      <tr><th scope="row">CAN<td>沒有時脈線，靠位元邊緣重新同步<td>CANH、CANL 差動對<td>多節點共用匯流排<td>車用電子、工業控制</tr>
+    </table></div>
+</section>
+
+<section class="ch" id="wiring">
+  <h2>TX 為什麼要接 RX</h2>
+  <p>UART 把送與收分成兩支腳位。負責送的叫 TX（transmit），負責收的叫 RX（receive）。TX 會主動輸出電壓，RX 只量測電壓。一端送出的電壓要由另一端來量，所以 A 的 TX 接 B 的 RX，B 的 TX 接 A 的 RX，兩條線自然交叉。</p>
+  <p>TX 接 TX 會怎麼樣？兩支腳位都在輸出，一支輸出 3.3 V、另一支輸出 0 V 時會互相拉扯，電流變大，有可能損壞腳位，而兩邊的 RX 都沒有接到訊號，什麼也收不到。</p>
+  <p>送與收各走一條線，兩邊就能同時傳送，不必輪流。只需要單向傳送時，接一條 TX 到 RX 的線，再加上地線就夠了。</p>
+  <h3>GND 為什麼也要接在一起</h3>
+  <p>電壓是兩點之間的差。說 TX 輸出 3.3 V，意思是比自己的地線（GND）高 3.3 V。兩個裝置的 GND 沒有相連時，接收端不知道對方的 0 V 在哪裡，量到的高低就沒有意義。GND 接在一起，兩邊才有共同的起算點。</p>
+  <figure class="rig" data-scene="wiring" data-chapter="TX 為什麼要接 RX">
+    <div class="screen needs-js"><canvas role="img" aria-label="兩顆 MCU 的 TX 與 RX 交叉連接、GND 相連的接線動畫"></canvas></div>
+    <figcaption><p class="cap">A 的 TX 接 B 的 RX，B 的 TX 接 A 的 RX，兩端 GND 相連。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>這三條線裡沒有時脈線，兩端各用自己的時鐘計時，這就是全名 Universal Asynchronous Receiver/Transmitter 裡 Asynchronous（非同步）的意思。沒有人打拍子，接收端就得靠自己回答兩個問題，資料從什麼時候開始，以及每個位元該在什麼時候讀。接下來兩章先回答第一個。</p>
+</section>
+
+<section class="ch" id="idle">
+  <h2>沒送資料時為什麼是高電位</h2>
+  <p>要看出資料什麼時候開始，得先知道沒有資料時線路是什麼樣子。線路隨時都有電壓，沒事做的時候也要停在高或低其中一種。UART 規定停在高電位，這段時間叫閒置（idle）。</p>
+  <p>單就「看出變化」來說，停在高電位再拉低，或停在低電位再拉高，都能讓接收端知道資料開始了。UART 選前者，有歷史原因，也有實際的好處。</p>
+  <p>歷史原因來自電報與電傳打字機。早期有些設備的線路在閒置時仍保持通電，用來表示線路和發送設備都還正常。閒置的狀態對應邏輯 1，後來的序列通訊沿用這個約定。在現在的 MCU 腳位上，邏輯 1 就是高電位。</p>
+  <p>實際的好處是容易發現異常。TX 不小心碰到地線時，線路會一直是 0 V。如果閒置也是低電位，接收端看到的和「暫時沒資料」完全一樣。閒置是高電位時，線路一直停在低電位就不正常，接收端看得出來。</p>
+  <figure class="rig" data-scene="idle" data-chapter="沒送資料時為什麼是高電位">
+    <div class="screen needs-js"><canvas role="img" aria-label="比較兩種閒置電位。閒置為低電位時，TX 碰到地線前後波形相同。閒置為高電位時，TX 碰到地線後線路掉到低電位，可以看出異常。"></canvas></div>
+    <figcaption><p class="cap">閒置為高電位時，TX 碰到地線會讓線路一直停在 0 V，接收端看得出異常。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <h3>RX 沒接線時要加上拉電阻</h3>
+  <p>RX 如果空著沒接，沒有人替它決定電壓，雜訊就能讓它忽高忽低。接收端可能把其中一次變低誤認為資料開始，憑空收到亂碼。常見的做法是在 RX 與電源之間接一個電阻，叫上拉電阻，沒有訊號時把電壓拉在高電位，也就是閒置的狀態。許多 MCU 內建上拉電阻，用程式就能開啟。它的代價是線斷掉時，讀到的也是高電位，和閒置一樣。所以 RX 一直是高電位時，接收端分不出對方是暫時沒資料、沒開機，還是線斷了。要確認對方還在，通常由程式約定定時回報。</p>
+</section>
+
+<section class="ch" id="frame">
+  <h2>起始位元與停止位元的作用</h2>
+  <p>閒置是高電位，要通知對方「資料來了」，就得做出不一樣的變化。UART 從最右邊的位元開始送（原因在下一章），所以 A 最先送出的是 1，也是高電位。直接接在閒置後面，接收端看不出任何變化，會漏掉開頭。</p>
+  <p>UART 的做法是在資料前面固定加一個低電位，叫<strong class="c-start">起始位元</strong>。不論第一個資料位元是 0 還是 1，線路一定會先由高變低，接收端看到這一下就開始計時。</p>
+  <p><strong class="c-data">資料位元</strong>送完後，再固定加一個高電位，叫<strong class="c-stop">停止位元</strong>。它有兩個用途。第一個是讓線路回到高電位。A 的最後一個位元 D7 是 0，少了停止位元，下一個起始位元的低電位會跟 D7 連在一起，接收端看不到由高變低，就不知道下一筆開始了。第二個是檢查。接收端算好時間去看停止位元，該是高電位卻讀到低電位，就知道這一筆有問題。</p>
+  <p>起始位元、資料位元、停止位元合起來叫一個訊框（frame）。傳一個 A 要 1 + 8 + 1 = 10 個位元時間。後面還有資料時，下一個起始位元可以立刻接上。沒有資料時，線路就停在高電位，回到閒置。</p>
+  <figure class="rig" data-scene="frame" data-chapter="起始位元與停止位元的作用">
+    <div class="sets needs-js">
+      <label>資料位元 <select data-set="data" data-num><option>7<option selected="selected">8</select></label>
+      <label>同位 <select data-set="parity"><option value="N" selected="selected">無 N<option value="E">偶 E<option value="O">奇 O</select></label>
+      <label>停止位元 <select data-set="stop" data-num><option selected="selected">1<option>2</select></label>
+    </div>
+    <div class="screen needs-js"><canvas role="img" aria-label="字元 A 的訊框依時間畫出，依序為閒置、起始位元、資料位元、可選的同位位元、停止位元"></canvas></div>
+    <figcaption><p class="cap">字元 A 的 8N1 訊框由 1 個起始位元、8 個資料位元與 1 個停止位元組成。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>停止位元一定是高電位，所以正常資料的低電位不會無限延長。以 8 個資料位元、無同位為例，最長是起始位元加上 8 個 0，共 9 個位元時間。到了該讀停止位元的時候，線路若還是低電位，接收端就會回報訊框錯誤。低電位持續更久時，有些晶片還會另外回報中斷訊號（break）。前一章說 TX 碰到地線時看得出異常，靠的就是這個檢查。</p>
+  <h3>同位位元用來檢查錯誤</h3>
+  <p>雜訊可能讓一個 1 變成 0。<strong class="c-parity">同位位元</strong>是在資料後面多送一個位元，讓接收端有機會發現。偶同位（Even）規定資料加上同位位元後，1 的總數要是偶數，奇同位（Odd）則是奇數。A 有兩個 1，已經是偶數，所以偶同位送 0，奇同位送 1。</p>
+  <p>資料位元或同位位元途中變了一個，1 的個數就會由偶數變成奇數，或由奇數變成偶數，接收端會回報同位錯誤。變了兩個時，奇偶又和原本一樣，就查不出來。因為能力有限又多花一個位元時間，很多場合不使用同位位元，需要可靠的檢查時，會用一整段資料算出一個檢查值附在後面，常見的做法叫 CRC（循環冗餘檢查）。</p>
+  <h3>8N1 的意思</h3>
+  <p>訊框格式通常縮寫成三個字元。8N1 的 8 是 8 個資料位元，N 是無同位（None），1 是 1 個停止位元。這是目前最常見的設定。兩端必須選一樣的格式，因為線路上只有高低電位，接收端無從得知哪一段是資料、哪一段是檢查用的位元。</p>
+</section>
+
+<section class="ch" id="lsb">
+  <h2>UART 為什麼先送最低位元</h2>
+  <p>寫數字時，我們習慣從最左邊的高位寫起。UART 通常反過來，先送最右邊的 D0，也就是最低有效位元（Least Significant Bit，LSB），再送 D1、D2，直到 D7。A 寫成 <span class="n">0100 0001</span>，在線路上出現的順序是 <span class="n">1 0 0 0 0 0 1 0</span>。</p>
+  <p>從哪一端開始送都能把資料傳完，只要兩端的順序一致。美國的 ASCII 序列傳輸標準 ANSI X3.15 比較過兩種順序，最後選擇先送最低位元，主要理由是方便擴充。ASCII 原本只有 7 個位元，D0 到 D6。日後要加第八個位元時，把 D7 接在後面就好，前面七個的位置都不用改。先送最高位元的話，多出來的 D7 會插到最前面，後面每個位元的位置都要往後移。</p>
+  <p>知道這個順序，才看得懂波形。示波器的時間由左往右走，左邊先發生，讀到的 1000 0010 依序是 D0 到 D7。要寫成數值，得倒過來排成 0100 0001，才會得到 0x41。</p>
+  <figure class="rig" data-scene="lsb" data-chapter="UART 為什麼先送最低位元">
+    <div class="screen needs-js"><canvas role="img" aria-label="0x41 的八個位元由 D0 到 D7 依序移到傳送順序列的動畫"></canvas></div>
+    <figcaption><p class="cap">數值寫成 0100 0001，線上的先後順序是 1 0 0 0 0 0 1 0。<div class="keys needs-js"></div></figcaption>
+  </figure>
+</section>
+
+<section class="ch" id="baud">
+  <h2>鮑率決定每個位元的長度</h2>
+  <p>起始位元回答了第一個問題，資料從什麼時候開始。第二個問題是每個位元該在什麼時候讀。A 的 D1 到 D5 是連續五個 0，線路上只會看到一段很長的低電位，中間沒有任何記號。接收端要知道一個位元多長，才算得出這一段是五個 0，而非四個或六個。</p>
+  <p>位元的長度由鮑率（baud rate）決定。鮑率是每秒傳送的符號數，UART 的一個符號就是一個位元，所以 9600 鮑代表每秒 9600 個位元。把 1 秒平分成 9600 份，就是一個位元的長度。</p>
+  <p class="eq">1 個位元的長度 = 1 秒 ÷ 9600 ≈ 104.17 µs</p>
+  <p>µs 是微秒，一微秒等於百萬分之一秒。線路上沒有時脈線，也沒有任何訊號會告訴對方目前的速度，所以使用前要先把兩端設成相同的鮑率。9600 與 115200 是常見的選擇，數字本身可以換，兩端一致就行。</p>
+  <figure class="rig" data-scene="baud" data-chapter="鮑率決定每個位元的長度">
+    <div class="sets needs-js"><label>比較的鮑率 <select data-set="baud" data-num><option value="19200" selected="selected">19200<option value="38400">38400<option value="57600">57600<option value="115200">115200</select></label></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="在同一個時間軸上比較 9600 鮑與較高鮑率的字元 A 訊框長度"></canvas></div>
+    <figcaption><p class="cap">9600 鮑時一個位元約 104.17 µs，一個 8N1 訊框約 1.04 ms。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>一個位元組要用 10 個位元時間，9600 除以 10，每秒最多傳 960 個位元組。換成 115200 鮑則是 11,520 個。鮑率越高傳得越快，但每個位元變短，電壓還沒穩定就要讀取的機會也變大。線材較長或干擾較多時，降低鮑率會比較可靠。</p>
+  <div class="tw" tabindex="0" role="region" aria-label="常用鮑率對照"><table class="num">
+    <caption>常用鮑率與 8N1 訊框時間</caption>
+    <thead><tr><th scope="col">鮑率<th scope="col">1 個位元<th scope="col">1 個訊框<th scope="col">每秒位元組上限</thead>
+    <tbody>
+      <tr><td class="n">9600<td>104.17 µs<td>1,041.67 µs<td>960</tr>
+      <tr><td class="n">19200<td>52.08 µs<td>520.83 µs<td>1,920</tr>
+      <tr><td class="n">38400<td>26.04 µs<td>260.42 µs<td>3,840</tr>
+      <tr><td class="n">57600<td>17.36 µs<td>173.61 µs<td>5,760</tr>
+      <tr><td class="n">115200<td>8.68 µs<td>86.81 µs<td>11,520</tr>
+      <tr><td class="n">230400<td>4.34 µs<td>43.40 µs<td>23,040</tr>
+      <tr><td class="n">460800<td>2.17 µs<td>21.70 µs<td>46,080</tr>
+      <tr><td class="n">921600<td>1.09 µs<td>10.85 µs<td>92,160</tr>
+      <tr><td class="n">1000000<td>1.00 µs<td>10.00 µs<td>100,000</tr>
+      <tr><td class="n">1500000<td>0.67 µs<td>6.67 µs<td>150,000</tr>
+      <tr><td class="n">2000000<td>0.50 µs<td>5.00 µs<td>200,000</tr>
+      <tr><td class="n">3000000<td>0.33 µs<td>3.33 µs<td>300,000</tr>
+    </table></div>
+  <p>1 Mbaud 以上用在資料量大的場合，例如大量除錯訊息、韌體下載，或單板電腦的開機主控台。Rockchip 開發板的主控台常用 1500000 鮑，FT232R 這類 USB 轉 UART 晶片最高可到 3000000 鮑。3000000 這個數字來自晶片內部的 48 MHz 時脈，48,000,000 ÷ 16 剛好是 3,000,000，沒有小數誤差。使用前要確認 MCU、轉換模組與電腦驅動程式都支援同一個速度，有些較舊的模組到不了。</p>
+</section>
+
+<section class="ch" id="sampling">
+  <h2>接收端為什麼在位元中央讀取</h2>
+  <p>知道開頭，也知道每個位元 104.17 µs，接收端就能算出讀取的時間。問題是一個位元有 104 µs 那麼長，要挑哪一刻看？</p>
+  <p>兩個位元的交界不適合。電壓從高變低需要時間，剛好在那一刻看，可能讀到前一個位元，也可能讀到後一個。兩端的時鐘又有些微誤差，算好的時間會偏早或偏晚。位元中央離前後兩個交界最遠，電壓已經穩定，時間偏一點也還在同一個位元裡，所以選在中央讀取。</p>
+  <p>接收端把線路由高變低的瞬間當成 0，從這裡開始計時。常見的做法是先等半個位元（約 52 µs）再看一次，仍是低電位才承認是起始位元。突然變低又馬上恢復的是雜訊，會在這裡被排除。接著要讀 D0 的中央，得先走完整個起始位元，再走半個 D0，總共 1.5 個位元時間。</p>
+  <p class="eq">D0 的取樣時間 = 1.5 ÷ 9600 秒 = 156.25 µs</p>
+  <p>之後每隔 104.17 µs 讀一次，依序得到 D1 到 D7。最後在第 9.5 個位元時間看停止位元，是高電位就收下這個位元組，是低電位就回報訊框錯誤（framing error）。</p>
+  <figure class="rig" data-scene="sampling" data-chapter="接收端為什麼在位元中央讀取">
+    <div class="screen needs-js"><canvas role="img" aria-label="接收端在字元 A 波形的每個位元中央取樣，並把讀到的值排回 0x41 的動畫"></canvas></div>
+    <figcaption><p class="cap">接收端在起始後 156.25 µs 讀 D0，之後每隔 104.17 µs 讀下一個位元。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <div class="tw" tabindex="0" role="region" aria-label="取樣時間表"><table class="num">
+    <caption>9600 鮑接收字元 A 的取樣時間</caption>
+    <thead><tr><th scope="col">位元<th scope="col">距起始下降緣<th scope="col">時間<th scope="col">讀到的值</thead>
+    <tbody>
+      <tr><td class="c-start">起始<td>0.5 個位元<td>52.08 µs<td>0</tr>
+      <tr><td class="c-data">D0<td>1.5<td>156.25 µs<td>1</tr>
+      <tr><td class="c-data">D1<td>2.5<td>260.42 µs<td>0</tr>
+      <tr><td class="c-data">D2<td>3.5<td>364.58 µs<td>0</tr>
+      <tr><td class="c-data">D3<td>4.5<td>468.75 µs<td>0</tr>
+      <tr><td class="c-data">D4<td>5.5<td>572.92 µs<td>0</tr>
+      <tr><td class="c-data">D5<td>6.5<td>677.08 µs<td>0</tr>
+      <tr><td class="c-data">D6<td>7.5<td>781.25 µs<td>1</tr>
+      <tr><td class="c-data">D7<td>8.5<td>885.42 µs<td>0</tr>
+      <tr><td class="c-stop">停止<td>9.5<td>989.58 µs<td>1</tr>
+    </table></div>
+  <h3>為什麼一個位元要看 16 次</h3>
+  <p>起始位元隨時可能出現，接收端只能不停查看線路。每個位元只看一次，發現變低時可能已經過了大半個位元，起點抓不準，後面的中央也會跟著偏。許多 UART 因此用鮑率的 16 倍速度查看，叫做過取樣。9600 鮑時約每 6.51 µs 看一次，起點最多只差十六分之一個位元。</p>
+  <p>有了這 16 格，位元中央就是第 8 格。有些晶片還會連續看中央附近的三格，採用出現兩次以上的值。雜訊只影響其中一次時，另外兩次仍能得到正確的值。</p>
+  <h3>字元 A 的完整時序圖</h3>
+  <p>把前面的規則放在同一張圖上，就是 A 從閒置、起始、資料到停止的完整過程。圓點是接收端讀取的位置。</p>
+  <figure class="my-6"><div class="overflow-x-auto rounded-lg" tabindex="0" role="region" aria-label="時序圖，可左右捲動"><img src="images/uart/uart-8n1-frame-letter-a.webp" width="1600" height="640" loading="lazy" decoding="async" class="block w-full min-w-[680px] h-auto" alt="UART 8N1 訊框時序圖。字母 A（0x41）以 9600 鮑傳送，閒置為高電位，起始位元為低電位，接著 D0 到 D7 依序為 1 0 0 0 0 0 1 0，最後停止位元為高電位，每個位元 104.17 微秒，在位元中央取樣。"></div>
+  <figcaption class="mt-2 text-[.98rem]">字母 A（0x41）以 9600 鮑、8N1 傳送的時序</figcaption></figure>
+  <dl class="spec">
+    <div><dt>資料<dd>0x41，0100 0001</div>
+    <div><dt>線上的資料順序<dd>1 0 0 0 0 0 1 0</div>
+    <div><dt>一個位元的長度<dd>104.17 µs</div>
+    <div><dt>一個訊框<dd>10 個位元，1.04 ms</div>
+    <div><dt>D0 的取樣時間<dd>起始後 156.25 µs</div>
+    <div><dt>連續傳送上限<dd>每秒 960 個位元組</div>
+  </dl>
+</section>
+
+<section class="ch" id="tolerance">
+  <h2>兩端鮑率可以差多少</h2>
+  <p>兩端各用自己的時鐘，再準也不會完全一樣。接收端只在起始位元對時一次，之後全靠自己計時，誤差會一個位元一個位元累積。假設接收端的位元長度多了 1%，讀 D0 時偏了 1.5%，讀到停止位元時就偏了 9.5%。</p>
+  <p>取樣點原本在位元中央，離交界只有半個位元，偏移超過半個就會讀到隔壁去。8N1 最後一次讀取在第 9.5 個位元時間，偏得最多，只要這一次不越界，前面的都沒問題。</p>
+  <p class="eq">9.5 × |誤差| &lt; 0.5，|誤差| &lt; 0.5 ÷ 9.5 ≈ 5.26%</p>
+  <p>這裡的誤差是接收端位元長度與發送端的差距。換算成鮑率，接收端慢 5% 或快約 5.56% 時，停止位元的取樣點就落在交界上。拖曳滑桿可以看到取樣點越過邊界的位置，圖中的兩個 A 緊接著送出。</p>
+  <p>下一個起始位元到來時，接收端會重新對時，誤差從零開始算。所以每個訊框都在範圍內時，連續傳再多資料也不會越偏越多。</p>
+  <p>停止位元之前的位元越多，計時越久，允許的誤差就越小。8E1 多了一個同位位元，停止位元改在第 10.5 個位元時間讀取，上限降為 0.5 ÷ 10.5 ≈ 4.76%，換算成鮑率約是慢 4.55% 或快 5%。多加一個停止位元不會改變讀取的時間，因為接收端檢查的是第一個停止位元。不過線路會多維持一個位元時間的高電位，接收端偏慢時比較不會趕不上下一個訊框。</p>
+  <figure class="rig" data-scene="tolerance" data-chapter="兩端鮑率可以差多少">
+    <div class="sets needs-js"><label>發送端鮑率 <select data-set="baud" data-num><option value="9600" selected="selected">9600<option value="115200">115200<option value="921600">921600<option value="3000000">3000000</select></label><label class="flex-1 basis-64 min-w-0 flex-wrap">接收端鮑率誤差 <input class="flex-1 min-w-[6rem]" type="range" min="-8" max="8" step="0.1" value="0" data-set="err" data-num> <span class="errv n !text-[#14303a] w-14 shrink-0 text-right">0.0%</span></label></div>
+    <div class="screen needs-js"><canvas role="img" aria-label="接收端鮑率偏移時，取樣點逐個位元偏離中央的示意圖"></canvas></div>
+    <figcaption><p class="cap">接收端鮑率偏快時取樣點逐漸提早，偏慢時逐漸延後，停止位元受影響最大。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <h3>鮑率越高還能差這麼多嗎</h3>
+  <p>上面的算式裡沒有鮑率。假設接收端的位元長度多了 2%，在 9600 鮑時每個位元多 2.08 µs，在 3000000 鮑時只多 0.0067 µs。位元變短，誤差也跟著等比例變小，所以只看兩端的時鐘，百分比上限都一樣。</p>
+  <p>不會跟著縮小的是電壓切換的時間。電壓由低變高需要一段時間才會穩定，線越長、經過的電位轉換晶片或隔離器越多，通常越慢。這段時間由硬體決定，不會因為鮑率提高而變短。假設每次切換後要 0.1 µs 才能可靠讀取，在 9600 鮑只占一個位元的 0.1%，在 3000000 鮑就占了 30%。</p>
+  <p>以 3000000 鮑為例，停止位元從第 9 個位元時間開始，再過 0.3 個位元時間電壓才穩定，最早要等到 9.3 才能讀。接收端原本在 9.5 讀取，最多只能快到 9.5 ÷ 9.3 ≈ 1.0215 倍，也就是快 2.15%。其他鮑率用同樣的方法計算，結果如下。</p>
+  <div class="tw" tabindex="0" role="region" aria-label="鮑率與可容許誤差對照"><table class="num">
+    <caption>假設電壓需要 0.1 µs 才穩定，8N1 接收端最多可以偏快多少</caption>
+    <thead><tr><th scope="col">鮑率<th scope="col">半個位元<th scope="col">0.1 µs 占比<th scope="col">偏快上限</thead>
+    <tbody>
+      <tr><td class="n">9600<td>52.08 µs<td>0.1%<td>5.54%</tr>
+      <tr><td class="n">115200<td>4.34 µs<td>1.2%<td>5.42%</tr>
+      <tr><td class="n">921600<td>0.54 µs<td>9.2%<td>4.49%</tr>
+      <tr><td class="n">3000000<td>0.17 µs<td>30.0%<td>2.15%</tr>
+    </table></div>
+  <p>0.1 µs 是用來比較的假設值，實際時間要看晶片規格與線路，短線直接相連通常更短。高鮑率還有兩個常見的限制。鮑率是從時脈除出來的，鮑率越高，除數越小，除不盡時取整數的誤差通常越大，後面會用 115200 鮑算一次。有些晶片為了跑到更高的速度，會把每個位元查看 16 次減為 8 次，起點也就抓得更粗。所以鮑率越高，兩端的時鐘越要準，線也越要短。</p>
+  <h3>實際設計要留多少餘裕</h3>
+  <p>起點可能差十六分之一個位元，電壓變化需要時間，線路也有雜訊，晶片規格因此訂得比理論值嚴。例如 ST 的 RM0090 手冊在 10 位元訊框、16 倍過取樣、三點取樣、分頻值為整數的條件下，容許值是 3.75%。Microchip 把總容許值平均分給兩端，對 8 個資料位元、無同位、16 倍過取樣的建議是每一端誤差不超過 ±2%。</p>
+  <p>真正影響通訊的是兩端的差距。發送端快 1%、接收端慢 1%，兩邊就差了約 2%。兩端都快 1% 則幾乎沒有差距。時脈來源會影響誤差大小，石英振盪器的誤差通常遠低於 1%。MCU 內建的 RC 振盪器成本較低，但頻率會隨溫度改變，使用前要查規格書裡全溫度範圍的誤差。</p>
+</section>
+
+<section class="ch" id="usb">
+  <h2>MCU 經 USB 轉 UART 接電腦</h2>
+  <p>MCU 的 TX、RX 不能直接接到電腦的 USB 埠。USB 的線路電壓、資料格式和溝通流程都和 UART 不同，直接相連時兩邊都讀不懂對方。中間要加一個 USB 轉 UART 模組負責轉換，它的一側接 MCU 的 TX、RX、GND，另一側插電腦的 USB。電腦會把它顯示成一個序列埠，在 Windows 上是 COM3 這類名稱。</p>
+  <p>有些開發板已經內建這個轉換功能，插上 USB 線就能使用。這種板子的 UART 腳位可能已經接在內建的轉換晶片上，外接模組前要先查手冊，換用另一組腳位，以免兩個 TX 接到同一個 RX。</p>
+  <figure class="rig" data-scene="bridge" data-chapter="MCU 經 USB 轉 UART 接電腦">
+    <div class="screen needs-js"><canvas role="img" aria-label="MCU 送出字母 A，經 USB 轉 UART 模組傳到電腦，序列埠終端機持續顯示 A 的動畫"></canvas></div>
+    <figcaption><p class="cap">MCU 的 UART 訊號經轉換模組變成 USB，電腦的終端機顯示收到的 A。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <div class="tw" tabindex="0" role="region" aria-label="接線表"><table class="stack">
+    <caption>MCU 與 USB 轉 UART 模組的接線</caption>
+    <thead><tr><th scope="col">MCU<th scope="col">USB 轉 UART 模組<th scope="col">用途</thead>
+    <tbody>
+      <tr><th scope="row">TX<td data-l="USB 轉 UART 模組">RXD<td data-l="用途">MCU 送往電腦</tr>
+      <tr><th scope="row">RX<td data-l="USB 轉 UART 模組">TXD<td data-l="用途">電腦送往 MCU</tr>
+      <tr><th scope="row">GND<td data-l="USB 轉 UART 模組">GND<td data-l="用途">兩邊共用 0 V 的起算點</tr>
+      <tr><th scope="row">板子已有電源<td data-l="USB 轉 UART 模組">VCC 不接<td data-l="用途">避免兩個電源接在一起互相衝突</tr>
+    </table></div>
+  <p>接線前先核對兩邊的電壓。5 V 的 TX 直接接到只能承受 3.3 V 的 RX，可能會燒壞腳位。反過來，3.3 V 的輸出接到 5 V 的裝置，對方也可能認為電壓不夠高，不當成 1。規格書裡可以查到四個數字。發送端的 VOH 是輸出高電位時保證的最低電壓，VOL 是輸出低電位時保證的最高電壓。接收端的 VIH 是判定為高電位的最低電壓，VIL 是判定為低電位的最高電壓。VOH 要高於 VIH，VOL 要低於 VIL，兩個方向各檢查一次，不符合時要加電位轉換電路。訊號電壓與供電電壓也要分開看，例如 FTDI 的 TTL-232R-3V3 訊號是 3.3 V，VCC 腳輸出的仍是 5 V。</p>
+  <p>舊型電腦與工業設備上的 RS-232 埠也不能直接接 MCU。它的訊框與 UART 相同，電壓卻是正負兩種，接收端把 +3 V 到 +15 V 判為 0、−3 V 到 −15 V 判為 1，中間要加 MAX3232 這類轉換晶片。</p>
+  <h3>程式要做的事</h3>
+  <p>程式只需要兩個步驟，先設定 UART 的鮑率與訊框格式，再把位元組交給它。起始位元、停止位元和每個位元的時間都由 MCU 裡的 UART 硬體處理。下面是示意寫法，函式名稱依各家晶片的函式庫而不同。</p>
+<pre tabindex="0"><code>uart_init(9600, 8, 'N', 1);   /* 9600 鮑、8 個資料位元、無同位、1 個停止位元 */
+
+uint8_t data = 'A';           /* 編譯後就是 0x41 */
+
+while (1) {
+    uart_write(data);         /* 送出一個位元組 */
+    delay_ms(100);            /* 等 100 毫秒，字元之間才會有一段閒置 */
+}</code></pre>
+  <p>電腦這一端開啟 PuTTY、Tera Term 等序列埠終端機，選擇對應的 COM 埠，同樣設為 9600、8N1，並關閉流量控制，讓兩端不必等對方許可就能傳送，畫面上就會不斷出現 A。</p>
+  <h3>設定 9600 為什麼不一定剛好是 9600</h3>
+  <p>MCU 的鮑率是從晶片自己的時脈（固定頻率的時鐘訊號）除出來的。以 16 MHz（每秒 1600 萬次）的時脈、16 倍過取樣為例，9600 鮑需要每秒查看線路 9600 × 16 = 153,600 次，所以時脈要除以 104.17。</p>
+  <p class="eq">16,000,000 ÷ (16 × 9600) ≈ 104.17</p>
+  <p>只能設定整數的晶片會取 104，實際鮑率變成 9,615，誤差 +0.16%，不影響通訊。同一個時脈要做 115200 鮑時，算出來是 8.68，取 9 之後實際只有 111,111 鮑，誤差 −3.5%。這已經超過前一章每一端 ±2% 的建議，只要對方也有一點誤差或線路有干擾，就可能出現亂碼。除數越小，取整數的影響通常越大，所以鮑率高時更要檢查誤差。遇到這種情況可以換一個除得盡的時脈頻率，或使用支援小數分頻的晶片。</p>
+  <p>程式裡設定的時脈頻率也要和晶片實際使用的頻率相同。設定錯了，除出來的鮑率會按比例偏掉，終端機就會出現亂碼。</p>
+</section>
+
+<section class="ch" id="scope">
+  <h2>用示波器讀出字母 A</h2>
+  <p>示波器把電壓隨時間的變化畫成圖，可以直接看到 TX 送了什麼。桌上型示波器的接地夾通常與市電地線相通，接線前要先確認開發板的 GND 可以安全接地，無法確認就先不要接。確認後把接地夾夾在 GND，最後才讓探棒尖端接觸 MCU 的 TX。</p>
+  <p>波形一直在跑，要設定觸發，示波器才會每次都從同一種變化開始畫，讓畫面停住。起始位元是由高變低，所以觸發選下降緣，準位設在 0 V 與 3.3 V 的中間，約 1.65 V。水平刻度設為每格 200 µs，一個訊框約 1,042 µs，會占 5.2 格，剛好放進常見的 10 格畫面。</p>
+  <p>從一段閒置高電位開始往右看，第一個下降緣就是起始位元。接著 D0 是高電位。D1 到 D5 連續五個 0，波形停在低電位約 521 µs，中間沒有任何邊緣。D6 回到高電位，D7 又是低電位，最後的停止位元回到高電位。讀出的資料是 1 0 0 0 0 0 1 0，倒過來寫就是 0x41。</p>
+  <figure class="rig" data-scene="scope" data-chapter="用示波器讀出字母 A">
+    <div class="sets needs-js">
+      <label>水平刻度 <select data-set="tb" data-num><option value="50">50 µs/div<option value="100">100 µs/div<option value="200" selected="selected">200 µs/div<option value="500">500 µs/div</select></label>
+      <label>游標 1 <input type="range" min="-100" max="1200" step="0.1" value="104.2" data-set="ca" data-num></label>
+      <label>游標 2 <input type="range" min="-100" max="1200" step="0.1" value="208.4" data-set="cb" data-num></label>
+    </div>
+    <div class="screen needs-js"><canvas role="img" aria-label="模擬示波器畫面，顯示 9600 鮑字元 A 的波形、解碼列與時間游標"></canvas></div>
+    <figcaption><p class="cap">水平每格 200 µs，一個位元約占半格，整個訊框約占 5.2 格。<div class="keys needs-js"></div></figcaption>
+  </figure>
+  <p>接著把兩條游標放在 D0 的兩端，量到的間隔約 104 µs，在每格 200 µs 的畫面上占 0.52 格，大約半格，與鮑率算出的結果一致。把量到的秒數取倒數，就能反推鮑率。</p>
+  <p>A 的波形在起始位元、D1 與 D7 都有下降緣，字元一個接一個送出時，觸發點可能落在資料中間。把字元間隔拉開、調長觸發抑制時間（holdoff），或改用示波器的 UART 觸發功能，就能固定在起始位元。</p>
+</section>
+
+<section class="ch" id="lab">
+  <h2>自己設定一組 UART</h2>
+  <p>發送端與接收端分開設定。先用兩端一致的 9600 鮑、8N1 傳送 UART，確認接收端還原出相同的文字，再改動其中一項，比較取樣位置、收到的值與錯誤旗標。圖中 FE 是訊框錯誤，PE 是同位錯誤。模擬器會顯示所有收到的值，包括有錯誤旗標的。沒有旗標也可能讀錯，例如「接收端慢 6%」時，第二個字元 A 變成 P，卻沒有任何旗標。</p>
+  <noscript><div class="tw"><table>
+    <caption>五組模擬結果，沒有註明時兩端都是 9600 鮑、8N1（啟用 JavaScript 後可自行改設定）</caption>
+    <thead><tr><th scope="col">情況<th scope="col">送出<th scope="col">接收端讀到<th scope="col">錯誤旗標</thead>
+    <tbody>
+      <tr><th scope="row">兩端一致<td>55 41 52 54<td>55 41 52 54<td>無</tr>
+      <tr><th scope="row">接收端 19200 鮑<td>55 41 52 54<td>66 66 00 86 98 06 66<td>5 次訊框錯誤</tr>
+      <tr><th scope="row">接收端慢 6%<td>55 41 52 54<td>D5 50 2A F5<td>1 次訊框錯誤</tr>
+      <tr><th scope="row">發送端改偶同位、接收端奇同位<td>55 41 52 54<td>55 41 52 54<td>4 次同位錯誤</tr>
+      <tr><th scope="row">傳送「中文」<td>E4 B8 AD E6 96 87<td>E4 B8 AD E6 96 87<td>無</tr>
+    </table></div></noscript>
+  <figure class="rig needs-js" data-scene="lab">
+    <div class="sets"><button type="button" class="key" data-preset="{}">兩端一致</button><button type="button" class="key" data-preset='{"rb":19200}'>鮑率設成兩倍</button><button type="button" class="key" data-preset='{"re":-6}'>接收端慢 6%</button><button type="button" class="key" data-preset='{"tp":"E","rp":"O"}'>同位設定不同</button><button type="button" class="key" data-preset='{"msg":"中文"}'>傳送中文</button></div>
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <fieldset><legend>發送端</legend><div class="sets !m-0">
+        <label>文字 <input class="txt w-36" maxlength="24" value="UART" data-set="msg" autocomplete="off" spellcheck="false"></label>
+        <label>鮑率 <select data-set="tb"><option selected="selected">9600<option>19200<option>38400<option>115200</select></label>
+        <label>資料 <select data-set="td"><option>7<option selected="selected">8</select></label>
+        <label>同位 <select data-set="tp"><option value="N">無<option value="E">偶<option value="O">奇</select></label>
+        <label>停止 <select data-set="ts"><option>1<option>2</select></label></div></fieldset>
+      <fieldset><legend>接收端</legend><div class="sets !m-0">
+        <label>鮑率 <select data-set="rb"><option selected="selected">9600<option>19200<option>38400<option>115200</select></label>
+        <label>時脈誤差 <select data-set="re"><option value="-6">−6%<option value="-4">−4%<option value="-2">−2%<option value="0" selected="selected">0%<option value="2">+2%<option value="4">+4%<option value="6">+6%</select></label>
+        <label>資料 <select data-set="rd"><option>7<option selected="selected">8</select></label>
+        <label>同位 <select data-set="rp"><option value="N">無<option value="E">偶<option value="O">奇</select></label></div></fieldset>
+    </div>
+    <div class="screen scroll" tabindex="0" role="region" aria-label="模擬波形，可左右捲動"><canvas role="img" aria-label="發送端波形與接收端取樣點，詳細結果列在下方文字"></canvas></div>
+    <div class="term mt-4"><small>接收端終端機</small><span id="lab-out">UART</span><small>十六進位 <span id="lab-hex"></span></small></div>
+    <figcaption><p class="cap"><p id="lab-rate" class="m-0 text-[.95rem]"><div class="keys"></div>
+    <details><summary>接收端逐筆結果</summary><table><thead><tr><th scope="col">順序<th scope="col">收到<th scope="col">開始 µs<th scope="col">停止位元取樣 µs<th scope="col">錯誤<tbody id="lab-rows"></table></details></figcaption>
+  </figure>
+  <p>模擬採理想的中央取樣，接收端只檢查第一個停止位元。文字以 UTF-8 編碼，一次最多傳 12 個位元組，超過時只保留完整的字元。實際晶片的過取樣與多數決會讓臨界情況的結果略有不同。</p>
+</section>
+
+<section class="ch" id="debug">
+  <h2>收不到資料或亂碼的檢查順序</h2>
+  <p>先從接線查起，因為線沒接對，設定再正確也收不到。接線確認後再核對鮑率與訊框格式，都正確才用示波器量 TX 的位元寬度，並讀取接收端的錯誤旗標。</p>
+  <div class="tw" tabindex="0" role="region" aria-label="UART 問題檢查表"><table class="stack">
+    <thead><tr><th scope="col">現象<th scope="col">先檢查<th scope="col">確認方法</thead>
+    <tbody>
+      <tr><th scope="row">完全沒有字<td data-l="先檢查">TX 與 RX 是否交叉、GND 是否相連、COM 埠是否選對<td data-l="確認方法">先拔掉模組與 MCU 之間的訊號線，再短接模組自己的 TXD 與 RXD，並關閉終端機的本機回顯。輸入的字若能回到畫面，代表電腦到模組這一段正常。測完先移除短接線再接回 MCU</tr>
+      <tr><th scope="row">每個字都是亂碼<td data-l="先檢查">兩端鮑率、程式裡的時脈頻率設定<td data-l="確認方法">讓 MCU 連續送 U（0x55），用示波器量相鄰邊緣的間距再換算鮑率</tr>
+      <tr><th scope="row">部分字元錯誤<td data-l="先檢查">資料位元與同位設定、鮑率誤差是否接近上限<td data-l="確認方法">讀取 FE、PE 旗標，核對兩端的 8N1 設定</tr>
+      <tr><th scope="row">偶爾錯一兩個字<td data-l="先檢查">線材長度、接地、附近的干擾源<td data-l="確認方法">降低鮑率或縮短線材後重測</tr>
+      <tr><th scope="row">連續傳送時漏字<td data-l="先檢查">接收端來不及讀走前一筆資料<td data-l="確認方法">查看接收溢位旗標（常標為 ORE）。改用中斷，資料一到就通知程式，或用 DMA 讓硬體自動把資料搬進記憶體</tr>
+      <tr><th scope="row">英文正常但中文亂碼<td data-l="先檢查">程式原始檔與終端機的文字編碼<td data-l="確認方法">兩邊都設為 UTF-8</tr>
+    </table></div>
+</section>
+
+<section class="ch faq" id="faq">
+  <h2>UART 常見問題</h2>
+  <details><summary>UART 和 USART 有什麼差別？</summary><p>USART 多了同步模式（S 代表 Synchronous），可以另外輸出時脈。設為非同步模式時，行為就是一般的 UART。</details>
+  <details><summary>TX 和 RX 接反會燒壞嗎？</summary><p>可能會。兩個 TX 接在一起時，一端輸出高電位、另一端輸出低電位，電流會變大。多數情況只是收不到資料，把兩條線對調就能恢復，但長時間接錯仍有損壞腳位的風險，發現後應立即斷電改接。</details>
+  <details><summary>UART 和 RS-232、RS-485 是什麼關係？</summary><p>UART 定義位元怎麼排成訊框，RS-232 與 RS-485 定義線路上的電壓。同一個 UART 接上不同收發器，就能走 RS-232 或 RS-485。RS-485 採差動訊號，適合較長的距離與多個裝置。</details>
+  <details><summary>一組 UART 可以接幾個裝置？</summary><p>一般邏輯電位的 UART 是一對一。兩個裝置的 TX 接在同一條線上會互相衝突。需要多個裝置時，可以使用多組 UART，或改接 RS-485 並由協定分配發言順序。</details>
+  <details><summary>UART 線可以拉多長？</summary><p>沒有固定公尺數，取決於鮑率、線材電容、驅動能力與環境雜訊。3.3 V 或 5 V 邏輯電位適合同一塊板子或機殼內的短距離，離開機殼時多半會改用 RS-232 或 RS-485。</details>
+  <details><summary>UART 怎麼傳送中文？</summary><p>UART 只負責傳位元組，文字編碼由兩端約定。UTF-8 的常用中文字占 3 個位元組，以 8N1 傳送需要 3 個訊框，9600 鮑時約 3.1 ms。</details>
+  <details><summary>RTS 與 CTS 一定要接嗎？</summary><p>不一定。RTS 與 CTS 是硬體流量控制，接收端來不及處理時，可以要求對方暫停。資料量小或接收端使用 DMA 時，通常只接 TX、RX、GND，並在兩端停用流量控制。只接三條線卻啟用 CTS 檢查時，發送端可能一直等不到允許訊號。</details>
+</section>
+
+<section class="ch" id="verify">
+  <h2>換成字母 U 驗證一次</h2>
+  <p>把程式裡的 <code>'A'</code> 改成 <code>'U'</code>，重新燒錄，就能用新的波形核對前面的步驟。選 U 是因為它的 ASCII 碼 0x55 寫成二進位是 <span class="n">0101 0101</span>，0 與 1 剛好交錯。加上起始與停止位元，整個訊框每過一個位元就換一次電位，不必數連續的 0，量相鄰兩個邊緣就是一個位元的長度。</p>
+  <p class="!mb-0">9600 鮑應接近 104 µs，改成 115200 鮑後應接近 8.68 µs。量到的時間相符，終端機也顯示 U，MCU 到電腦這個方向就確認可用。要驗證反方向，再從終端機送出字元，讓 MCU 收到後回傳。</p>
+</section>
+
+<section class="ch refs" id="refs">
+  <h2 class="!text-xl">規格來源</h2>
+  <ul class="list-disc pl-5 m-0 text-[.98rem]">
+    <li><a href="https://www.rfc-editor.org/rfc/rfc20.html" target="_blank" rel="noopener">RFC 20 ASCII format for Network Interchange</a></li>
+    <li><a href="https://www.govinfo.gov/content/pkg/GOVPUB-C13-8381f3badc5c5fad4e77cb243367b175/pdf/GOVPUB-C13-8381f3badc5c5fad4e77cb243367b175.pdf" target="_blank" rel="noopener">ANSI X3.15-1976</a>，先送最低位元的理由見附錄 A</li>
+    <li><a href="https://www.st.com/resource/en/reference_manual/rm0090-stm32f407-advanced-armbased-32bit-mcus-stmicroelectronics.pdf" target="_blank" rel="noopener">ST RM0090 參考手冊 USART 章節</a>，Rev 23，接收容差見表 145，中斷訊號視為訊框錯誤</li>
+    <li><a href="https://www.analog.com/en/resources/technical-articles/determining-clock-accuracy-requirements-for-uart-communications.html" target="_blank" rel="noopener">Analog Devices UART 時脈精度需求</a></li>
+    <li><a href="https://onlinedocs.microchip.com/oxy/GUID-4B3D771E-5647-4191-AD45-C897B0D23071-en-US-3/GUID-345CA83F-5C48-47EF-B658-C0ECE2ECF1FB.html" target="_blank" rel="noopener">Microchip SERCOM USART 非同步接收容差表</a></li>
+    <li><a href="https://onlinedocs.microchip.com/oxy/GUID-0C48BD90-048C-4F4F-9800-5D5269497C89-en-US-3/GUID-2966F8A6-816E-45CF-87A6-FB4C876E377D.html" target="_blank" rel="noopener">Microchip UART 起始位元判定與中央取樣</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/Universal_asynchronous_receiver-transmitter" target="_blank" rel="noopener">Wikipedia UART 條目</a>，閒置高電位的電報由來與中斷訊號</li>
+    <li><a href="https://ftdichip.com/products/ft232rl/" target="_blank" rel="noopener">FTDI FT232R</a>，最高 3 Mbaud，鮑率產生器以 48 MHz 除以 16 為基準</li>
+    <li><a href="https://docs.radxa.com/en/rock5/rock5itx/radxa-os/serial" target="_blank" rel="noopener">Radxa 序列主控台說明</a>，Rockchip 開發板預設 1500000 8N1</li>
+    <li><a href="https://www.ti.com/document-viewer/lit/html/SLLA660" target="_blank" rel="noopener">TI SLLA660</a>，RX 上拉電阻與誤判的起始位元</li>
+    <li><a href="https://www.ti.com/lit/an/slla544/slla544.pdf" target="_blank" rel="noopener">TI RS-232 常見問題 SLLA544</a></li>
+    <li><a href="https://ftdichip.com/Support/Documents/DataSheets/Cables/DS_TTL-232R_CABLES.pdf" target="_blank" rel="noopener">FTDI TTL-232R 轉換線資料表</a></li>
+  </ul>
+</section>
+</div>
+</article></main>
+
+<footer class="border-t border-white/10 bg-[#091c22] py-12 text-center">
+  <p class="text-[13px] text-[#9dbdc0] m-0">Generated by <a href="https://wellstsai.com" target="_blank" rel="noopener" class="underline hover:text-white">wellstsai.com</a></p>
+  <p class="text-[13px] text-[#8fb0b4] mt-1 mb-0">撰寫日期：<time datetime="2026-12-19">2026 年 12 月 19 日</time></p>
+</footer>
+
+<div id="tour" role="region" aria-label="連續播放控制" hidden>
+  <div class="t-fill"></div>
+  <div class="in">
+    <div class="lab"><span class="t-name"></span><span class="t-where"></span><p class="t-cap" aria-hidden="true"></div>
+    <button type="button" class="key t-prev">上一步</button><button type="button" class="key main t-play">播放</button><button type="button" class="key t-next">下一步</button><button type="button" class="key t-exit">結束</button>
+  </div>
+</div>
+
+<script id="uart-core">
+/* UART 計算核心：訊框、波形與接收端取樣，不碰畫面 */
+window.UartCore = (() => {
+  const parityBit = (value, bits, mode) => {
+    if (mode === 'N') return null;
+    let p = 0;
+    for (let i = 0; i < bits; i++) p ^= (value >> i) & 1;
+    return mode === 'E' ? p : p ^ 1;
+  };
+  const frame = (value, c) => {
+    const f = [{ k: 'start', v: 0, len: 1, n: '起始' }];
+    for (let i = 0; i < c.data; i++) f.push({ k: 'data', v: (value >> i) & 1, len: 1, n: 'D' + i });
+    if (c.parity !== 'N') f.push({ k: 'parity', v: parityBit(value, c.data, c.parity), len: 1, n: '同位' });
+    for (let i = 0; i < c.stop; i++) f.push({ k: 'stop', v: 1, len: 1, n: '停止' });
+    return f;
+  };
+  /* 連續送出多個值。時間單位為秒，第一個下降緣在 t = 0 */
+  const wave = (values, c, baud) => {
+    const segs = values.flatMap((v) => frame(v, c)), T = 1 / baud, falls = [];
+    let prev = 1;
+    segs.forEach((s, i) => { if (prev === 1 && s.v === 0) falls.push(i * T); prev = s.v; });
+    /* 取樣剛好落在位元交界時，一律算進後一個位元，並標記 edge，避免浮點誤差讓結果前後不一 */
+    const at = (t) => {
+      const x = t / T, r = Math.round(x), near = Math.abs(x - r) < 1e-6, i = near ? r : Math.floor(x);
+      const v = (n) => (n < 0 || n >= segs.length ? 1 : segs[n].v);
+      return { t, v: v(i), edge: near && v(r - 1) !== v(r) };
+    };
+    return { segs, T, falls, at, end: segs.length * T };
+  };
+  /* 理想中央取樣的接收端：下降緣對時，0.5 個位元確認起始，之後每隔一個位元讀一次，只檢查第一個停止位元 */
+  const receive = (w, c, baud) => {
+    const T = 1 / baud, out = [];
+    let after = -1, n = 0;
+    for (;;) {
+      while (n < w.falls.length && w.falls[n] <= after + w.T * 1e-6) n++;
+      if (n >= w.falls.length) return out;
+      const e = w.falls[n], at = (k) => w.at(e + k * T);
+      const s0 = at(0.5);
+      if (s0.v !== 0) { out.edge ||= s0.edge; after = s0.t; continue; }
+      const samples = [s0];
+      let value = 0, k = 1.5, pe = false;
+      for (let i = 0; i < c.data; i++, k++) { const s = at(k); samples.push(s); value |= s.v << i; }
+      if (c.parity !== 'N') { const s = at(k++); samples.push(s); pe = s.v !== parityBit(value, c.data, c.parity); s.bad = pe; }
+      const stop = at(k); samples.push(stop); stop.bad = stop.v !== 1;
+      out.push({ t: e, value, pe, fe: stop.bad, samples });
+      after = stop.t;
+    }
+  };
+  return { parityBit, frame, wave, receive };
+})();
+</script>
+<script>
+(() => {
+  const C = window.UartCore;
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const col = { idle: '#8fb0b4', start: '#ff9474', data: '#ffd257', parity: '#c9aeff', stop: '#76dcec', ink: '#eaf4f3', soft: '#9dbdc0', line: '#2f5560', grid: 'rgba(130,180,188,.17)', bad: '#ff7a7a', screen: '#08191f', block: '#173c47' };
+  const FONT = 'Barlow,"Noto Sans TC",sans-serif';
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (x) => { x = clamp(x); return x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2; };
+  const part = (x, a, b) => clamp((x - a) / (b - a));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const hex = (v, n = 2) => '0x' + v.toString(16).toUpperCase().padStart(n, '0');
+  const bin = (v) => v.toString(2).padStart(8, '0');
+  const bin4 = (v) => bin(v).slice(0, 4) + ' ' + bin(v).slice(4);
+  const num = (v, d = 2) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  /* ---------- 畫布工具 ---------- */
+  const text = (g, s, x, y, o = {}) => {
+    g.font = `${o.w || 500} ${o.s || 14}px ${FONT}`;
+    g.fillStyle = o.c || col.ink; g.textAlign = o.a || 'center'; g.textBaseline = o.b || 'middle';
+    g.fillText(s, x, y);
+  };
+  const line = (g, pts, c, w = 2, dash = []) => {
+    g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+    g.strokeStyle = c; g.lineWidth = w; g.setLineDash(dash); g.lineJoin = 'round'; g.stroke(); g.setLineDash([]);
+  };
+  const box = (g, x, y, w, h, o = {}) => {
+    g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, o.r ?? 4) : g.rect(x, y, w, h);
+    if (o.f) { g.fillStyle = o.f; g.fill(); }
+    if (o.c) { g.strokeStyle = o.c; g.lineWidth = o.lw || 1.5; g.stroke(); }
+  };
+  const dot = (g, x, y, r, c, ring) => {
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = c; g.fill();
+    if (ring) { g.strokeStyle = ring; g.lineWidth = 2; g.stroke(); }
+  };
+  const cell = (g, x, y, s, v, o = {}) => {
+    box(g, x, y, s, s * 1.12, { f: o.f || (v ? 'rgba(255,210,87,.2)' : '#102f39'), c: o.c || (v ? col.data : col.line) });
+    if (v !== null) text(g, String(v), x + s / 2, y + s * .58, { s: Math.max(13, s * .52), w: 600, c: v ? col.data : col.ink });
+  };
+  const chip = (g, x, y, w, h, name) => {
+    box(g, x, y, w, h, { f: col.block, c: '#4c7885', r: 5 });
+    text(g, name, x + w / 2, y + h / 2, { s: w < 80 ? 13 : 16, w: 600 });
+  };
+  const arrow = (g, x0, x1, y, label, c = col.ink, side = -1) => {
+    line(g, [[x0, y], [x1, y]], c, 1.5);
+    line(g, [[x0, y - 5], [x0, y + 5]], c, 1.5); line(g, [[x1, y - 5], [x1, y + 5]], c, 1.5);
+    text(g, label, (x0 + x1) / 2, y + side * 14, { s: 14, w: 600, c });
+  };
+  /* 波形：segs 為 {k,v,len}，X 把位元座標換成像素，upto 為畫到第幾個位元 */
+  const trace = (g, segs, X, yH, yL, upto, o = {}) => {
+    let t = o.from ?? 0, prev = segs[0].v, i = 0;
+    const Y = (v) => (v ? yH : yL), sl = o.slope || 0;
+    for (const s of segs) {
+      const nx = segs[++i];
+      if (t >= upto) break;
+      const e = Math.min(t + s.len, upto), pts = [];
+      if (prev !== s.v) pts.push([X(t - sl), Y(prev)], [X(t + sl), Y(s.v)]); else pts.push([X(t), Y(s.v)]);
+      pts.push([Math.max(X(e - (e < upto && nx && nx.v !== s.v ? sl : 0)), pts[pts.length - 1][0]), Y(s.v)]);
+      line(g, pts, o.mono || col[s.k], o.w || 3);
+      prev = s.v; t += s.len;
+    }
+  };
+  const withIdle = (f, a = 1.2, b = 1.2) => [{ k: 'idle', v: 1, len: a }, ...f, { k: 'idle', v: 1, len: b }];
+  const total = (segs) => segs.reduce((n, s) => n + s.len, 0);
+
+  /* ---------- 播放器 ---------- */
+  const players = [];
+  const dpr = () => Math.min(2, window.devicePixelRatio || 1);
+
+  class Player {
+    constructor(fig, def) {
+      Object.assign(this, { fig, def, t: 0, playing: false, stopAt: null, seen: false, state: { ...(def.state || {}) } });
+      this.canvas = fig.querySelector('canvas');
+      this.cap = fig.querySelector('.cap');
+      this.ui = fig.querySelector('.keys');
+      this.buildControls();
+      this.setBeats();
+      if (this.beats.length === 1) [this.bPrev, this.bNext, this.pos].forEach((x) => x.remove());
+      this.t = reduce.matches ? this.dur : 0;
+      new ResizeObserver(() => this.render()).observe(this.canvas.parentElement);
+      this.render();
+    }
+    setBeats() {
+      this.beats = this.def.beats(this.state);
+      let a = 0; this.marks = this.beats.map((b) => { const s = a; a += b.d; return s; });
+      this.dur = a; this.range.max = a;
+    }
+    get beat() { let i = 0; while (i + 1 < this.beats.length && this.t > this.marks[i + 1]) i++; return i; }
+    end(i) { return this.marks[i] + this.beats[i].d; }
+    buildControls() {
+      const mk = (label, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.className = 'key ' + cls; b.addEventListener('click', fn); this.ui.append(b); return b; };
+      this.bPrev = mk('上一步', () => this.prev());
+      this.bPlay = mk('播放', () => this.toggle(), 'main');
+      this.bNext = mk('下一步', () => this.next());
+      this.range = Object.assign(document.createElement('input'), { type: 'range', min: 0, step: 10, value: 0 });
+      this.range.setAttribute('aria-label', '動畫進度');
+      this.range.addEventListener('input', () => { const to = +this.range.value; tour.touch(this, true); this.def.onplay?.(this); this.hold = 0; this.pause(); this.userStep(); this.t = to; this.render(); });
+      this.pos = Object.assign(document.createElement('span'), { className: 'pos' });
+      this.ui.append(this.range, this.pos);
+      this.fig.querySelectorAll('[data-set]').forEach((el) => {
+        const ev = el.type === 'range' || el.type === 'text' ? 'input' : 'change';
+        const read = (e) => {
+          if (e && e.isComposing) return;
+          const k = el.dataset.set; let v = el.value;
+          if (k === 'ch') {
+            const ok = /^[\x20-\x7e]$/.test(v); const m = this.fig.querySelector('.msg');
+            if (m) m.textContent = ok ? '' : '請輸入一個半形英文字母、數字、符號或空白。'; el.setAttribute('aria-invalid', String(!ok));
+            if (!ok) return;
+          } else if (el.dataset.num !== undefined) v = +v;
+          this.state[k] = v;
+          if (!e) return;
+          tour.touch(this, true); this.def.onset?.(this, k);
+          this.setBeats(); this.pause(); this.userStep(); this.t = this.def.manual ? this.t : this.dur; this.render();
+        };
+        el.addEventListener(ev, read); if (ev === 'input') el.addEventListener('compositionend', () => read({}));
+        read();
+      });
+    }
+    userStep() { this.seen = true; this.cap.setAttribute('aria-live', 'polite'); }
+    toggle() { if (this.playing) { tour.touch(this, true); this.pause(); this.render(); } else { tour.touch(this, false); this.hold = 0; this.seen = true; if (this.t >= this.dur) this.t = 0; this.play(); } }
+    play(stopAt = null) {
+      players.forEach((p) => p !== this && p.pause());
+      this.def.onplay?.(this);
+      this.cap.setAttribute('aria-live', stopAt === null ? 'off' : 'polite');
+      this.stopAt = stopAt; this.last = performance.now(); this.playing = true; this.render();
+      cancelAnimationFrame(this.raf); this.raf = requestAnimationFrame((n) => this.tick(n));
+    }
+    pause() { if (!this.playing) return; this.playing = false; cancelAnimationFrame(this.raf); this.syncUi(); }
+    tick(now) {
+      if (!this.playing) return;
+      const dt = Math.min(60, now - this.last); this.last = now;
+      const lim = this.stopAt ?? this.dur;
+      let done = false;
+      if (reduce.matches) {
+        /* 減少動態效果：每一步直接顯示結果，停留後換下一步 */
+        const i = this.beat;
+        this.hold = (this.hold || 0) + dt;
+        if (this.t < this.end(i)) { this.t = this.end(i); this.hold = 0; } else if (this.hold > 2800) { this.hold = 0; if (this.t >= lim) done = true; else this.t = this.end(i + 1); }
+      } else { this.t += dt; done = this.t >= lim; }
+      if (done) { this.t = Math.min(lim, this.dur); this.playing = false; this.render(); this.onend?.(); return; }
+      this.render(); this.raf = requestAnimationFrame((n) => this.tick(n));
+    }
+    next() {
+      tour.touch(this, true); this.userStep(); this.def.onplay?.(this); this.hold = 0;
+      if (this.playing && this.t >= this.end(this.beat)) this.pause();
+      if (this.playing) { this.pause(); this.t = this.end(this.beat); this.render(); return; }
+      let i = this.beat; if (this.t >= this.end(i)) i++;
+      if (i >= this.beats.length) return;
+      this.t = Math.max(this.t, this.marks[i] + 1);
+      if (reduce.matches) { this.t = this.end(i); this.render(); } else this.play(this.end(i));
+    }
+    prev() { tour.touch(this, true); this.hold = 0; this.userStep(); this.def.onplay?.(this); this.pause(); const i = this.beat; this.t = i ? this.end(i - 1) : 0; this.render(); }
+    syncUi() {
+      const i = this.beat;
+      this.bPlay.textContent = this.playing ? '暫停' : this.t >= this.dur ? '重播' : '播放';
+      this.bPrev.disabled = this.t <= 0; this.bNext.disabled = this.t >= this.dur;
+      this.range.value = this.t; this.range.style.setProperty('--p', this.t / this.dur * 100 + '%');
+      const c = this.def.caption?.(this) ?? this.beats[i].c;
+      if (this.cap.textContent !== c) this.cap.textContent = c;
+      this.range.setAttribute('aria-valuetext', `第 ${i + 1} 步，共 ${this.beats.length} 步`);
+      this.pos.textContent = `${i + 1} / ${this.beats.length}`;
+      tour.sync(this);
+    }
+    render() {
+      const wrap = this.canvas.parentElement, w = Math.max(this.def.minw?.(this.state) || 0, wrap.clientWidth);
+      if (!w) return;
+      const h = this.def.h(w, this.state), r = Math.min(dpr(), 4096 / w);
+      if (this.canvas.width !== Math.round(w * r) || this.canvas.height !== Math.round(h * r)) {
+        this.canvas.width = Math.round(w * r); this.canvas.height = Math.round(h * r);
+        this.canvas.style.width = w + 'px'; this.canvas.style.height = h + 'px';
+      }
+      const g = this.canvas.getContext('2d'); if (!g) throw new Error('canvas');
+      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h);
+      /* q(i)：第 i 步的完成度 0 到 1 */
+      const q = (i) => (i >= this.beats.length ? 0 : clamp((this.t - this.marks[i]) / this.beats[i].d));
+      this.def.draw(g, w, h, q, this.state, this);
+      this.syncUi();
+    }
+  }
+
+  /* ---------- 場景 ---------- */
+  const A = 0x41, N81 = { data: 8, parity: 'N', stop: 1 };
+  const bitsOf = (v, n = 8) => Array.from({ length: n }, (_, i) => (v >> i) & 1);
+  const scenes = {};
+
+  scenes.ascii = {
+    h: (w) => (w < 560 ? 290 : 320),
+    beats: (s) => {
+      const v = s.ch.charCodeAt(0), name = s.ch === ' ' ? '空白' : s.ch, ones = bitsOf(v).map((b, i) => (b ? 2 ** i : 0)).filter(Boolean).reverse();
+      const H = v.toString(16).toUpperCase().padStart(2, '0');
+      return [
+        { d: 1800, c: `要傳給電腦的字元是 ${name}。` },
+        { d: 2600, c: `MCU 只能處理數值，所以先查 ASCII 對照表。${name} 的號碼是 ${v}，寫成十六進位是 ${hex(v)}。` },
+        { d: 3000, c: `每個十六進位數字展開成四個位元。${H[0]} 是 ${bin(v).slice(0, 4)}，${H[1]} 是 ${bin(v).slice(4)}。` },
+        { d: 3000, c: `位元由右往左編號為 D0 到 D7。是 1 的位元加起來，${ones.join(' + ')} = ${v}。` },
+        { d: 2400, c: `MCU 要做的事，就是把 ${bin4(v)} 這 8 個位元變成高低電位，送到另一個裝置。` }];
+    },
+    draw(g, w, h, q, s) {
+      const v = s.ch.charCodeAt(0), a = ease(q(1)), top = h * .27, sm = w < 560;
+      const gx = lerp(w / 2, w * (sm ? .14 : .2), a), gs = lerp(120, sm ? 62 : 92, a);
+      text(g, s.ch === ' ' ? '空白' : s.ch, gx, lerp(h / 2, top, a), { s: s.ch === ' ' ? gs * .42 : gs, w: 600 });
+      if (a > .5) {
+        g.globalAlpha = part(a, .5, 1);
+        text(g, '十進位', w * (sm ? .42 : .45), top - 30, { s: 14, c: col.soft }); text(g, String(v), w * (sm ? .42 : .45), top + 8, { s: sm ? 34 : 46, w: 600 });
+        text(g, '十六進位', w * (sm ? .76 : .74), top - 30, { s: 14, c: col.soft }); text(g, hex(v), w * (sm ? .76 : .74), top + 8, { s: sm ? 34 : 46, w: 600, c: col.data });
+        g.globalAlpha = 1;
+      }
+      const b = q(2); if (b <= 0) return;
+      const gap = sm ? 4 : 10, mid = sm ? 10 : 26, cs = Math.min(58, (w - 28 - gap * 6 - mid) / 8), tw = cs * 8 + gap * 6 + mid, x0 = (w - tw) / 2, y = h * .56;
+      for (let i = 0; i < 8; i++) {
+        const p = ease(part(b, i * .08, i * .08 + .4)); if (!p) continue;
+        const D = 7 - i, bit = (v >> D) & 1, x = x0 + i * (cs + gap) + (i > 3 ? mid - gap : 0);
+        g.globalAlpha = p; cell(g, x, y + (1 - p) * -24, cs, bit);
+        const z = ease(part(q(3), i * .07, i * .07 + .35));
+        if (z) { g.globalAlpha = z; text(g, 'D' + D, x + cs / 2, y + cs * 1.12 + 15, { s: 14, w: 600, c: bit ? col.data : col.soft }); if (bit) text(g, String(2 ** D), x + cs / 2, y - 14, { s: 14, c: col.data }); }
+        g.globalAlpha = 1;
+      }
+    }
+  };
+
+  const link = (w) => { const sm = w < 560, bw = sm ? 70 : 130; return { bw, xa: sm ? 10 : w * .08, xb: w - (sm ? 10 : w * .08) - bw, sm }; };
+  scenes.parallel = {
+    h: (w) => (w < 560 ? 300 : 330),
+    beats: () => [
+      { d: 2200, c: '每個位元配一條線，八條資料線接到另一個裝置。' },
+      { d: 3000, c: '八條線同時輸出 0 或 1，D0 到 D7 一次送達。' },
+      { d: 2400, c: '速度快，代價是占用 8 支 MCU 腳位，電路板也要拉 8 條走線。' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), y0 = 16, H = h - 62, st = H / 8, hot = q(2) > 0;
+      chip(g, xa, y0, bw, H, 'MCU A'); chip(g, xb, y0, bw, H, 'MCU B');
+      for (let i = 0; i < 8; i++) {
+        const y = y0 + st * (i + .5), x1 = xa + bw, p = ease(part(q(0), i * .06, i * .06 + .5)), bit = (A >> i) & 1;
+        line(g, [[x1, y], [lerp(x1, xb, p), y]], hot ? col.start : '#5d8892', 2);
+        box(g, x1 - 4, y - 5, 8, 10, { f: hot ? col.start : '#b9cdcc', r: 1 }); box(g, xb - 4, y - 5, 8, 10, { f: hot ? col.start : '#b9cdcc', r: 1 });
+        if (bw > 100) { text(g, 'D' + i, x1 - 22, y, { s: 13, c: col.soft }); }
+        const m = ease(part(q(1), .1, .8));
+        if (q(1) > 0) { const x = lerp(x1 + 18, xb - 18, m); dot(g, x, y, 11, bit ? col.data : '#22505c', bit ? '#fff3c4' : '#7fa6ad'); text(g, String(bit), x, y + 1, { s: 14, w: 700, c: bit ? '#1d2b12' : col.ink }); }
+      }
+      text(g, hot ? '8 支腳位，8 條資料線' : q(1) >= 1 ? '花費 1 個位元時間' : '', w / 2, h - 20, { s: 16, w: 600, c: hot ? col.start : col.data });
+    }
+  };
+
+  scenes.serial = {
+    h: (w) => (w < 560 ? 250 : 270),
+    beats: () => [
+      { d: 1800, c: '為了省腳位，資料線只留一條。' },
+      { d: 5600, c: '一條線同一時間只能有一種電壓，所以八個位元要排隊，一個送完再送下一個。' },
+      { d: 2200, c: '八個位元都到齊後，接收端把它們排回同一個位元組。' },
+      { d: 2800, c: 'UART、I²C、SPI、CAN 都屬於序列通訊。接下來用其中最基本的 UART 傳送 A。' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), y = 70, x1 = xa + bw;
+      chip(g, xa, 30, bw, 80, 'MCU A'); chip(g, xb, 30, bw, 80, 'MCU B');
+      line(g, [[x1, y], [lerp(x1, xb, ease(q(0))), y]], '#5d8892', 2.5);
+      box(g, x1 - 4, y - 6, 8, 12, { f: '#b9cdcc', r: 1 }); box(g, xb - 4, y - 6, 8, 12, { f: '#b9cdcc', r: 1 });
+      const n = q(1) * 8, cs = Math.min(34, (w - 34) / 8 - 4), tw = 8 * (cs + 4) - 4, gx = (w - tw) / 2, gy = 150, back = ease(q(2));
+      for (let i = 0; i < 8; i++) {
+        const bit = (A >> i) & 1, got = n >= i + 1, x = lerp(gx + i * (cs + 4), gx + (7 - i) * (cs + 4), back);
+        if (!got) box(g, gx + i * (cs + 4), gy, cs, cs * 1.12, { c: '#24505b' });
+        else { cell(g, x, gy - Math.sin(back * Math.PI) * (i % 2 ? 14 : -14), cs, bit); text(g, 'D' + i, x + cs / 2, gy + cs * 1.12 + 14, { s: 13, c: col.soft }); }
+        if (n > i && n < i + 1) { const x = lerp(x1 + 14, xb - 14, ease(n - i)); dot(g, x, y, 12, bit ? col.data : '#22505c', bit ? '#fff3c4' : '#7fa6ad'); text(g, String(bit), x, y + 1, { s: 14, w: 700, c: bit ? '#1d2b12' : col.ink }); }
+      }
+      const z = q(3); if (z > 0) ['UART', 'I²C', 'SPI', 'CAN'].forEach((n, i) => { const bw = Math.min(120, (w - 40) / 4), x = w / 2 + (i - 1.5) * bw, on = i === 0 && z > .4; g.globalAlpha = ease(part(z, i * .07, i * .07 + .2)); box(g, x - bw / 2 + 4, h - 34, bw - 8, 28, { c: on ? col.data : col.line, f: on ? 'rgba(255,210,87,.18)' : '#102f39' }); text(g, n, x, h - 19, { s: 15, w: 600, c: on ? col.data : col.ink }); g.globalAlpha = 1; });
+      else text(g, q(1) >= 1 ? '1 支腳位，花費 8 個位元時間' : q(1) > 0 ? `已送出 ${Math.floor(n)} 個位元` : '1 支腳位，1 條資料線', w / 2, h - 18, { s: 16, w: 600, c: col.data });
+      if (back >= 1 && w > 420) text(g, '= 0x41', gx + tw + 36, gy + cs * .58, { s: 17, w: 600, c: col.data });
+    }
+  };
+
+  scenes.wiring = {
+    h: () => 310,
+    beats: () => [
+      { d: 3200, c: 'UART 是通用非同步收發器。TX 負責送，會輸出電壓。RX 負責收，只量測電壓。' },
+      { d: 3000, c: 'MCU A 的 TX 接到 MCU B 的 RX，資料由 A 送往 B。' },
+      { d: 3000, c: 'MCU B 的 TX 接到 MCU A 的 RX，資料由 B 送往 A。兩條線因此交叉。' },
+      { d: 2200, c: '電壓是和地線比較出來的。兩端的 GND 接在一起，才有共同的 0 V。' },
+      { d: 3600, c: '三條線裡沒有打拍子的時脈線，這就是「非同步」。接收端得自己判斷資料何時開始、每個位元何時讀取。' }],
+    draw(g, w, h, q) {
+      const { bw, xa, xb } = link(w), x1 = xa + bw, ys = { tx: 84, rx: 148, gnd: 212 }, sm = w < 560, inn = sm ? 16 : 40;
+      for (const [x, n] of [[xa, 'MCU A'], [xb, 'MCU B']]) {
+        box(g, x, 20, bw, 224, { f: col.block, c: '#4c7885', r: 5 }); text(g, n, x + bw / 2, 42, { s: 15, w: 600 });
+      }
+      for (const [k, y] of Object.entries(ys)) for (const x of [x1, xb]) {
+        const c = k === 'tx' ? col.data : k === 'rx' ? col.stop : '#c3d2d1';
+        box(g, x - 5, y - 7, 10, 14, { f: c, r: 1 }); text(g, k.toUpperCase(), x === x1 ? x - 14 : x + 14, y, { s: 15, w: 600, c, a: x === x1 ? 'right' : 'left' });
+      }
+      const path = (p, a, b, c) => { const P = [[x1 + 5, a], [x1 + inn, a], [xb - inn, b], [xb - 5, b]]; return { P, c, p }; };
+      const along = (P, t) => { const L = P.slice(1).map((e, i) => Math.hypot(e[0] - P[i][0], e[1] - P[i][1])); let d = t * L.reduce((a, b) => a + b); for (let i = 0; i < L.length; i++) { if (d <= L[i]) return [lerp(P[i][0], P[i + 1][0], d / L[i]), lerp(P[i][1], P[i + 1][1], d / L[i]), i]; d -= L[i]; } return [...P[P.length - 1], L.length - 1]; };
+      const wire = ({ P, c, p }) => { if (!p) return; const e = along(P, p); line(g, [...P.slice(0, e[2] + 1), e], c, 3); };
+      const w1 = path(ease(part(q(1), 0, .4)), ys.tx, ys.rx, col.data), w2 = path(ease(part(q(2), 0, .4)), ys.rx, ys.tx, col.stop);
+      w2.P.reverse(); wire(w1); wire(w2);
+      const gp = ease(q(3)); if (gp) line(g, [[x1 + 5, ys.gnd], [lerp(x1 + 5, xb - 5, gp), ys.gnd]], '#c3d2d1', 3);
+      const pulse = (W, u) => { for (let i = 0; i < 4; i++) { const t = u - i * .12; if (t > 0 && t < 1) { const [x, y] = along(W.P, t); dot(g, x, y, 6, col.screen, W.c); } } };
+      pulse(w1, part(q(1), .4, 1) * 1.5); pulse(w2, part(q(2), .4, 1) * 1.5);
+      const z = q(4); if (z > 0) { pulse(w1, (z * 2 % 1) * 1.5); pulse(w2, (z * 2 % 1) * 1.5); g.globalAlpha = ease(part(z, 0, .3)); line(g, [[x1 + 5, 270], [xb - 5, 270]], col.start, 2, [6, 7]); box(g, w / 2 - 58, 257, 116, 26, { f: col.screen }); text(g, '沒有時脈線', w / 2, 270, { s: 16, w: 600, c: col.start }); g.globalAlpha = 1; }
+    }
+  };
+
+  const frameLabel = (s, bw) => (s.k === 'data' ? s.n : bw < 30 ? { start: '起', parity: '同', stop: '停' }[s.k] : s.n);
+  const drawFrame = (g, w, yH, yL, f, upto, o = {}) => {
+    const segs = withIdle(f), n = total(segs), pl = o.pl ?? (w < 560 ? 26 : 56), pr = 10, bw = (w - pl - pr) / n, X = (b) => pl + (b + 1.2) * bw;
+    text(g, '高', pl - 8, yH, { a: 'right', s: 14, c: col.soft }); text(g, '低', pl - 8, yL, { a: 'right', s: 14, c: col.soft });
+    let t = 0;
+    for (const s of f) {
+      line(g, [[X(t), yH - 18], [X(t), yL + 12]], col.grid, 1);
+      if (upto > t) {
+        g.globalAlpha = clamp((upto - t) * 2);
+        box(g, X(t) + 1.5, yL + 16, bw * s.len - 3, 26, { f: 'rgba(255,255,255,.04)', c: col[s.k], r: 3 });
+        text(g, frameLabel(s, bw), X(t) + bw * s.len / 2, yL + 30, { s: bw < 22 ? 12 : 14, w: 600, c: col[s.k] });
+        text(g, String(s.v), X(t) + bw * s.len / 2, yH - 22, { s: 17, w: 600, c: col[s.k] });
+        g.globalAlpha = 1;
+      }
+      t += s.len;
+    }
+    line(g, [[X(t), yH - 18], [X(t), yL + 12]], col.grid, 1);
+    trace(g, segs, X, yH, yL, upto, { from: -1.2 });
+    if (upto < n - 1.2) { const at = [...f].reduce((a, s) => (a.t < upto - 1e-9 ? { t: a.t + s.len, v: s.v } : a), { t: 0, v: 1 }); dot(g, X(upto), at.v ? yH : yL, 5, '#fff'); }
+    return { X, bw };
+  };
+
+  scenes.frame = {
+    h: () => 240,
+    beats: (s) => {
+      const n = 1 + s.data + (s.parity !== 'N') + s.stop, b = [
+        { k: 'intro', d: 3200, c: `訊框的順序是起始位元、資料位元、可選的同位位元、停止位元。目前設定寫成 ${s.data}${s.parity}${s.stop}，代表 ${s.data} 個資料位元、${{ N: '無同位', E: '偶同位', O: '奇同位' }[s.parity]}、${s.stop} 個停止位元。` },
+        { k: 'idle', d: 2200, c: '沒有資料要送時，TX 停在高電位，也就是閒置。' },
+        { k: 'start', d: 2600, c: 'D0 是 1，和閒置一樣是高電位，直接送會看不出開頭。所以先拉低一個位元時間，這就是起始位元。' },
+        { k: 'data', d: 480 * s.data, c: `接著送出 ${s.data} 個資料位元，從 D0 開始，到 D${s.data - 1} 結束。` }];
+      if (s.parity !== 'N') b.push({ k: 'parity', d: 2400, c: `資料裡有 ${bitsOf(A, s.data).reduce((x, y) => x + y)} 個 1，${s.parity === 'E' ? '偶同位要讓 1 的總數為偶數' : '奇同位要讓 1 的總數為奇數'}，所以同位位元送 ${C.parityBit(A, s.data, s.parity)}。` });
+      b.push({ k: 'stop', d: 2200, c: s.stop === 1 ? '接著是停止位元，維持高電位一個位元時間。線路先回到高電位，下一個起始位元才能再拉低一次。' : '接著是兩個停止位元，維持高電位兩個位元時間，讓接收端有更多時間準備下一筆。' },
+        { k: 'end', d: 2600, c: `後面沒有新資料，線路維持高電位，回到閒置狀態。送出這個字元總共用了 ${n} 個位元時間。` });
+      return b;
+    },
+    draw(g, w, h, q, s, p) {
+      const f = C.frame(A, s), len = { intro: 0, idle: 1.2, start: 1, data: s.data, parity: 1, stop: s.stop, end: 1.2 };
+      let u = -1.2; const intro = ease(part(q(0), 0, .3)) * (1 - ease(part(q(1), 0, .3)));
+      p.beats.forEach((b, i) => { u += (b.k === 'data' ? q(i) : ease(part(q(i), 0, .7))) * len[b.k]; });
+      const { X } = drawFrame(g, w, 72, 142, f, u);
+      if (intro > 0) { const D = s.data, parts = [['start', 1, '起始'], ['data', D, `資料 ${D} 個`], ...(s.parity !== 'N' ? [['parity', 1, '同位']] : []), ['stop', s.stop, '停止']]; let t = 0; g.globalAlpha = intro; for (const [k, n, lab] of parts) { const x0 = X(t), x1 = X(t + n); box(g, x0 + 1.5, 88, x1 - x0 - 3, 38, { c: col[k], f: '#102f39' }); text(g, x1 - x0 < 30 ? lab[0] : lab, (x0 + x1) / 2, 108, { s: 14, w: 600, c: col[k] }); t += n; } g.globalAlpha = 1; }
+      const e = ease(part(q(p.beats.length - 1), .4, .9)); if (e) { g.globalAlpha = e; arrow(g, X(0), X(total(f)), 208, `${total(f)} 個位元時間`, col.ink, 1); g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.idle = {
+    h: (w) => (w < 560 ? 330 : 340),
+    beats: () => [
+      { d: 2800, c: '沒有資料要送時，線路還是有電壓，得規定停在高電位還是低電位。' },
+      { d: 3000, c: '先假設停在低電位。線路正常，只是沒有資料，電壓是 0 V。' },
+      { d: 3400, c: 'TX 碰到地線後，線路還是 0 V。前後完全一樣，接收端看不出線路壞了。' },
+      { d: 3000, c: '改成停在高電位。沒有資料時，線路維持 3.3 V。' },
+      { d: 3400, c: 'TX 碰到地線後，線路掉到 0 V 而且一直停在那裡，接收端就看得出異常。' },
+      { d: 3400, c: 'UART 的閒置是高電位。要通知對方資料來了，就把線路拉低。' }],
+    draw(g, w, h, q) {
+      const sm = w < 560, x0 = sm ? 46 : 66, x1 = w - 14, cut = x0 + (x1 - x0) * .52, u1 = ease(part(q(0), 0, .4)), last = ease(part(q(5), 0, .3));
+      const row = (y, title, high, a, b) => {
+        const yH = y + 44, yL = y + 100; g.globalAlpha = u1 * (high ? 1 : 1 - last * .65);
+        text(g, title, 14, y + 14, { a: 'left', s: 15, w: 600, c: high ? col.stop : col.soft });
+        text(g, '3.3 V', x0 - 8, yH, { a: 'right', s: 13, c: col.soft }); text(g, '0 V', x0 - 8, yL, { a: 'right', s: 13, c: col.soft });
+        line(g, [[x0, yH], [x1, yH]], col.grid, 1); line(g, [[x0, yL], [x1, yL]], col.grid, 1);
+        const Y = high ? yH : yL; if (a > 0) line(g, [[x0, Y], [lerp(x0, cut, a), Y]], high ? col.stop : col.idle, 3);
+        if (a > .6) text(g, '正常，沒有資料', (x0 + cut) / 2, high ? yH + 26 : yL - 22, { s: 14, w: 600 });
+        if (b > 0) {
+          line(g, [[cut, yH - 12], [cut, yL + 10]], col.start, 1.5, [5, 5]); text(g, 'TX 碰到地線', cut, y + 22, { s: 13, w: 600, c: col.start, a: w < 480 ? 'left' : 'center' });
+          line(g, high ? [[cut, yH], [cut + 3, yL], [lerp(cut + 3, x1, b), yL]] : [[cut, yL], [lerp(cut, x1, b), yL]], high ? col.bad : col.idle, 3);
+          if (b > .6) text(g, high ? '看得出異常' : '和沒有資料一樣', (cut + x1) / 2, yL - 22, { s: 14, w: 600, c: high ? col.bad : col.soft });
+        }
+        g.globalAlpha = 1;
+      };
+      row(8, '假設閒置是低電位', false, ease(part(q(1), .05, .6)), ease(part(q(2), .1, .6)));
+      row(158, 'UART 閒置是高電位', true, ease(part(q(3), .05, .6)), ease(part(q(4), .1, .6)));
+      if (last > 0) { g.globalAlpha = last; text(g, '平常是高電位，要送資料時先拉低', w / 2, 306, { s: sm ? 14 : 16, w: 600, c: col.data }); g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.lsb = {
+    h: (w) => (w < 560 ? 260 : 290),
+    beats: () => [
+      { d: 2200, c: '寫成數值時，最高位元 D7 在最左邊，最低位元 D0 在最右邊。' },
+      { d: 6400, c: 'UART 通常先送 D0，也就是從最右邊開始，依序送到 D7。' },
+      { d: 2600, c: '線上的資料順序是 1 0 0 0 0 0 1 0。前面加起始位元，後面加停止位元，就是完整的訊框。' }],
+    draw(g, w, h, q) {
+      const sm = w < 560, gap = sm ? 3 : 8, cs = Math.min(54, (w - 20 - gap * 9) / 10), tw = cs * 10 + gap * 9, x0 = (w - tw) / 2, X = (i) => x0 + (i + 1) * (cs + gap), y1 = 46, y2 = h - cs * 1.12 - 34, n = q(1) * 8;
+      text(g, '寫成數值 0x41', w / 2, 24, { s: 15, c: col.soft }); text(g, '線上的先後順序', w / 2, y2 - 20, { s: 15, c: n ? col.soft : 'transparent' });
+      for (let i = 0; i < 8; i++) {
+        const D = i, xs = X(7 - D), bit = (A >> D) & 1, on = ease(part(q(0), (7 - D) * .05, (7 - D) * .05 + .4)), m = ease(part(n, i, i + .9));
+        g.globalAlpha = on * (m ? .45 : 1); cell(g, xs, y1, cs, bit); text(g, 'D' + D, xs + cs / 2, y1 + cs * 1.12 + 13, { s: 14, c: col.soft }); g.globalAlpha = 1;
+        if (n) box(g, X(i), y2, cs, cs * 1.12, { c: '#24505b' });
+        if (m) { const x = lerp(xs, X(i), m), y = lerp(y1, y2, m); if (m < 1) line(g, [[xs + cs / 2, y1 + cs * 1.12], [x + cs / 2, y]], 'rgba(255,210,87,.5)', 1.5, [4, 4]); cell(g, x, y, cs, bit, { f: bit ? '#4a4420' : '#102f39' }); if (m === 1) text(g, 'D' + D, x + cs / 2, y2 + cs * 1.12 + 15, { s: 14, w: 600, c: col.data }); }
+      }
+      const z = ease(part(q(2), 0, .5)); if (z) { g.globalAlpha = z; for (const [i, v, k, t] of [[-1, 0, 'start', '起始'], [8, 1, 'stop', '停止']]) { box(g, X(i), y2, cs, cs * 1.12, { c: col[k], f: '#102f39' }); text(g, String(v), X(i) + cs / 2, y2 + cs * .58, { s: Math.max(13, cs * .52), w: 600, c: col[k] }); text(g, t, X(i) + cs / 2, y2 + cs * 1.12 + 15, { s: sm ? 12 : 14, w: 600, c: col[k] }); } g.globalAlpha = 1; }
+    }
+  };
+
+  scenes.baud = {
+    h: () => 330,
+    beats: (s) => [
+      { d: 3000, c: '鮑率是每秒傳送的符號數。UART 的一個符號就是一個位元，9600 鮑等於每秒 9600 個位元。' },
+      { d: 3000, c: '1 秒除以 9600，一個位元約 104.17 µs。兩端設成相同的鮑率，接收端才知道每個位元多長。' },
+      { d: 3000, c: '8N1 的訊框有 10 個位元時間，在 9600 鮑下全長約 1.04 ms。' },
+      { d: 3200, c: `鮑率改成 ${s.baud.toLocaleString('en-US')}，一個位元縮短為 ${num(1e6 / s.baud)} µs，同一個字元只要 ${num(1e7 / s.baud, 1)} µs 就送完。` }],
+    draw(g, w, h, q, s) {
+      const pl = 12, pr = 16, MAX = 1200, X = (us) => pl + (us / MAX) * (w - pl - pr), f = C.frame(A, N81), T = 1e6 / 9600, T2 = 1e6 / s.baud, sm = w < 560;
+      for (let u = 0; u <= MAX; u += 100) { line(g, [[X(u), 30], [X(u), h - 34]], col.grid, 1); if (u % (sm ? 400 : 200) === 0) text(g, u + (u ? '' : ' µs'), X(u), h - 18, { s: 13, c: col.soft, a: u ? (u === MAX ? 'right' : 'center') : 'left' }); }
+      const us1 = ease(part(q(1), 0, .6)) * T + ease(part(q(2), 0, .85)) * (MAX - T), hi = ease(part(q(0), 0, .3)) * (1 - ease(part(q(1), 0, .25)));
+      if (hi > 0) { g.globalAlpha = hi; text(g, '9600 鮑', w / 2, 140, { s: sm ? 34 : 46, w: 600, c: col.data }); text(g, '每秒 9600 個符號 = 每秒 9600 個位元', w / 2, 184, { s: sm ? 15 : 18, w: 600 }); g.globalAlpha = 1; if (q(1) <= 0) return; }
+      const put = (base, Tb, upto, y) => trace(g, [...f, { k: 'idle', v: 1, len: (MAX - 10 * Tb) / Tb }], (b) => X(b * Tb), y, y + 50, upto, { from: 0, w: sm ? 2.5 : 3 });
+      text(g, '9600 鮑', pl, 22, { a: 'left', s: 15, w: 600 });
+      if (us1 > 0) { line(g, [[X(0), 66], [X(0), 116]], col.start, 3); put(0, T, us1 / T, 66); }
+      if (q(1) > .5) { g.globalAlpha = part(q(1), .5, .8); arrow(g, X(0), X(T), 134, '', col.start, 1); text(g, '104.17 µs', X(T) + 8, 135, { a: 'left', s: 14, w: 600, c: col.start }); g.globalAlpha = 1; }
+      if (q(2) > .8) { g.globalAlpha = part(q(2), .8, 1); arrow(g, X(0), X(10 * T), 48, '1,041.67 µs', col.ink); g.globalAlpha = 1; }
+      const z = q(3); if (z > 0) {
+        text(g, `${s.baud.toLocaleString('en-US')} 鮑`, pl, 188, { a: 'left', s: 15, w: 600 });
+        const us2 = ease(part(z, 0, .8)) * MAX; line(g, [[X(0), 210], [X(0), 260]], col.start, 3); put(0, T2, us2 / T2, 210);
+        if (z > .8) arrow(g, X(0), X(10 * T2), 276, '', col.ink);
+        if (z > .8) text(g, `${num(1e7 / s.baud, 1)} µs`, Math.max(X(10 * T2) + 8, pl), 277, { a: 'left', s: 14, w: 600 });
+      }
+    }
+  };
+
+  const regRow = (g, w, y, vals, labels) => {
+    const n = vals.length, cs = Math.min(34, (w - 30) / n - 4), tw = n * (cs + 4) - 4, x0 = (w - tw) / 2;
+    vals.forEach((v, i) => { const x = x0 + i * (cs + 4); if (v === null) box(g, x, y, cs, cs * 1.12, { c: '#24505b' }); else cell(g, x, y, cs, v); text(g, labels[i], x + cs / 2, y + cs * 1.12 + 13, { s: 13, c: col.soft }); });
+    return { x1: x0 + tw, cs };
+  };
+  scenes.sampling = {
+    h: () => 330,
+    beats: () => [
+      { d: 2200, c: '線路由高變低的瞬間，是後面所有位元計時的起點。' },
+      { d: 2400, c: '過半個位元時間（約 52 µs）再看一次。仍是低電位就確認是起始位元，瞬間的雜訊會在這裡排除。' },
+      { d: 3200, c: '起始後約 104 µs 是起始位元與 D0 的交界，電壓可能正在切換，這時讀取容易讀錯。' },
+      { d: 2800, c: 'D0 的中央在 1.5 個位元時間後，也就是約 156 µs。這裡離兩側交界最遠，電壓最穩定，讀到 1。' },
+      { d: 5200, c: '之後每隔一個位元時間讀一次，依序得到 D1 到 D7。' },
+      { d: 2400, c: '最後在第 9.5 個位元時間確認停止位元是高電位，一個訊框接收完成。' },
+      { d: 2600, c: '把 D0 到 D7 排回由高到低的順序，得到 0100 0001，也就是 0x41，字元 A。' }],
+    draw(g, w, h, q) {
+      const f = C.frame(A, N81), segs = withIdle(f, .8, .8), sm = w < 560, pl = 10, bw = (w - 20) / 11.6, X = (b) => pl + (b + .8) * bw, yH = 78, yL = 152;
+      const ed = q(2); if (ed > 0) { for (let i = 0; i <= 10; i++) { g.globalAlpha = ease(part(ed, i === 1 ? 0 : .35, i === 1 ? .3 : .7)) * .9; g.fillStyle = 'rgba(255,122,122,.26)'; g.fillRect(X(i) - bw * .15, yH - 12, bw * .3, yL - yH + 24); } g.globalAlpha = 1; }
+      trace(g, segs, X, yH, yL, 11, { from: -.8, slope: .09, w: 2.5 });
+      f.forEach((s, i) => text(g, frameLabel(s, bw), X(i + .5), yL + 26, { s: bw < 24 ? 12 : 14, w: 600, c: col[s.k] }));
+      const mark = (b, c, lab, a, yy = 26) => { if (a <= 0) return; g.globalAlpha = ease(a); line(g, [[X(b), yy + 12], [X(b), yL + 8]], c, 1.5, [4, 4]); text(g, lab, X(b), yy, { s: 14, w: 600, c, a: b < 1 ? 'left' : 'center' }); g.globalAlpha = 1; };
+      const focus = q(4) > 0 ? 0 : 1, lv = (b) => (f[Math.floor(b)].v ? yH : yL);
+      if (q(1) <= 0) mark(0, col.start, '0 µs 開始計時', part(q(0), .2, .6));
+      if (q(2) <= 0) mark(.5, col.start, '52.08 µs', part(q(1), .1, .5));
+      if (q(1) > .4) dot(g, X(.5), lv(.5), 6, col.screen, col.start);
+      if (q(3) <= 0) mark(1, col.bad, '104.17 µs', part(ed, 0, .3));
+      if (focus) { mark(1.5, col.data, '156.25 µs', part(q(3), .1, .5)); if (q(3) > 0) arrow(g, X(0), X(1.5), yL + 52, '1.5 個位元時間', col.data, 1); }
+      const got = Array(8).fill(null); if (q(3) > .45) got[0] = 1;
+      const m = q(4) * 7; for (let i = 1; i < 8; i++) if (m >= i - .4) got[i] = (A >> i) & 1;
+      got.forEach((v, i) => { if (v !== null) dot(g, X(i + 1.5), lv(i + 1.5), 6, col.screen, col.data); });
+      if (q(4) > 0 && q(5) <= 0) { const b = 1.5 + Math.min(7, Math.round(m)); mark(b, col.data, `${num(b * 1e6 / 9600)} µs`, 1); }
+      if (q(5) > 0) { if (q(6) <= 0) mark(9.5, col.stop, '989.58 µs', part(q(5), .1, .5)); if (q(5) > .4) dot(g, X(9.5), yH, 6, col.screen, col.stop); }
+      if (q(3) > .45) {
+        const k = ease(q(6)), y = 246; const rev = k > .5, vals = rev ? [...got].reverse() : got, lab = vals.map((_, i) => 'D' + (rev ? 7 - i : i));
+        g.globalAlpha = k > 0 && k < 1 ? Math.abs(k - .5) * 2 : 1; const r = regRow(g, w, focus ? y + 10 : y, vals, lab); g.globalAlpha = 1;
+        if (k === 1 && !sm) text(g, '= 0x41 = A', r.x1 + 16, y + r.cs * .58, { s: 18, w: 600, c: col.data, a: 'left' });
+      }
+    }
+  };
+
+  const tolResult = (err) => {
+    const B = 9600, w = C.wave([A, A], N81, B), r = C.receive(w, N81, B * (1 + err / 100))[0];
+    return { r, stop: 9.5 / (1 + err / 100) };
+  };
+  scenes.tolerance = {
+    h: () => 240, manual: true, state: { err: 0, hand: false, baud: 9600 },
+    onset: (p) => { p.state.hand = true; }, onplay: (p) => { p.state.hand = false; },
+    beats: () => [
+      { d: 1800, c: '兩端鮑率相同，每次都讀在位元中央。' },
+      { d: 3600, c: '接收端快 3%，取樣點一個比一個早。到停止位元時偏了約 0.28 個位元，仍讀得到正確的值。' },
+      { d: 3600, c: '接收端快 6%，最後一次取樣提早到 D7，讀到低電位，接收端回報訊框錯誤。' },
+      { d: 4200, c: '接收端慢 6%，兩個 A 緊接著送出時，D7 的取樣落進停止位元，停止位元的取樣落進下一個起始位元，資料和檢查都出錯。' },
+      { d: 5200, c: '同樣快 3%，鮑率改為 3,000,000。假設電壓要 0.1 µs 才穩定，這段時間就占了位元的三成。D6、D7 與停止位元的取樣點都落進紅色區段，讀到的值無法保證。' }],
+    baudAt(p) { return p.state.hand ? p.state.baud : [9600, 115200, 921600, 3e6][Math.floor(part((p.t - p.marks[4]) / p.beats[4].d, .25, .55) * 3 + 1e-9)]; },
+    settle(p) { return .1e-6 * this.baudAt(p); },
+    errAt(p) { if (p.state.hand) return p.state.err; const q = (i) => clamp((p.t - p.marks[i]) / p.beats[i].d); return 3 * ease(part(q(1), 0, .6)) + 3 * ease(part(q(2), 0, .6)) - 12 * ease(part(q(3), 0, .6)) + 9 * ease(part(q(4), 0, .25)); },
+    caption(p) {
+      if (!p.state.hand) { const i = p.beat, pre = [null, '把接收端的鮑率逐漸調快到 +3%，取樣點一個比一個早。', '繼續調快到 +6%，停止位元的取樣點往 D7 靠近。', '改成逐漸調慢到 −6%，取樣點一個比一個晚。', '回到快 3%，再把鮑率從 9600 提高到 3,000,000。紅色是電壓切換後還沒穩定的時間。'][i]; return pre && p.t < p.marks[i] + p.beats[i].d * .6 ? pre : null; }
+      const e = p.state.err, { r, stop } = tolResult(e), off = stop - 9.5;
+      const d = e === 0 ? '兩端鮑率相同' : `接收端${e > 0 ? '快' : '慢'} ${Math.abs(e).toFixed(1)}%`;
+      if (r.samples.some((m) => m.edge)) return `${d}，停止位元的取樣點偏移 ${off >= 0 ? '+' : '−'}${Math.abs(off).toFixed(3)} 個位元，剛好落在位元交界，讀到的值無法保證。`;
+      const sd = this.settle(p), f = [...C.frame(A, N81), { v: 0 }], hit = f.slice(0, 10).some((_, i) => { const b = (i + .5) / (1 + e / 100), k = Math.floor(b); return k > 0 && b - k < sd && f[k].v !== f[k - 1].v; });
+      if (hit) return `${d}，有取樣點落在電壓切換後 0.1 µs 內。在 ${p.state.baud.toLocaleString('en-US')} 鮑下，這段時間占一個位元的 ${num(sd * 100, 1)}%，讀到的值無法保證。`;
+      const val = r.value === A && !r.fe ? '資料正確' : `讀到 ${hex(r.value)}${r.fe ? '，停止位元為低電位，回報訊框錯誤' : ''}`;
+      return `${d}，停止位元的取樣點偏移 ${off >= 0 ? '+' : '−'}${Math.abs(off).toFixed(3)} 個位元。${val}。`;
+    },
+    draw(g, w, h, q, s, p) {
+      const e = this.errAt(p), f = [...C.frame(A, N81), { k: 'start', v: 0, len: 1, n: '起始' }], pl = 10, bw = (w - 20) / 11.8, X = (b) => pl + (b + .6) * bw, yH = 70, yL = 140;
+      for (let i = 0; i <= 11; i++) line(g, [[X(i), yH - 16], [X(i), yL + 14]], col.grid, 1);
+      const sd = this.settle(p); f.forEach((b, i) => { if (b.v !== (i ? f[i - 1].v : 1) && sd > .001) { if (sd * bw < 2) line(g, [[X(i), yH - 12], [X(i), yL + 12]], col.bad, 1.5); else { g.fillStyle = 'rgba(255,122,122,.34)'; g.fillRect(X(i), yH - 8, sd * bw, yL - yH + 16); } } });
+      trace(g, [{ k: 'idle', v: 1, len: .6 }, ...f], X, yH, yL, 11.2, { from: -.6, w: 2.5 });
+      f.forEach((b, i) => text(g, frameLabel(b, bw), X(i + .5), yL + 26, { s: bw < 24 ? 12 : 14, w: 600, c: col[b.k] }));
+      for (let i = 0; i < 10; i++) {
+        const b = (i + .5) / (1 + e / 100), k = clamp(Math.floor(b), 0, 10), v = f[k].v, ok = k === i && !(k && b - k < sd && v !== f[k - 1].v);
+        line(g, [[X(i + .5), 198], [X(b), v ? yH : yL]], ok ? 'rgba(234,244,243,.35)' : col.bad, 1.2);
+        dot(g, X(i + .5), 198, 3, col.soft); dot(g, X(b), v ? yH : yL, 6, ok ? col.screen : col.bad, ok ? col.ink : '#fff');
+      }
+      text(g, '灰點是位元中央，圓圈是實際取樣', w / 2, 218, { s: 14, c: col.soft });
+      const bd = this.baudAt(p); text(g, `發送端 ${bd.toLocaleString('en-US')} 鮑`, X(-.6), 24, { s: 15, w: 600, a: 'left' });
+      text(g, `接收端鮑率誤差 ${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e).toFixed(1)}%`, w - 12, w < 480 ? 46 : 24, { s: 15, w: 600, a: 'right', c: tolResult(e).r.fe || tolResult(e).r.value !== A ? col.bad : col.data });
+      const sl = p.fig.querySelector('[data-set=err]'); if (!s.hand) { sl.value = e; s.err = +sl.value; s.baud = bd; p.fig.querySelector('[data-set=baud]').value = s.baud; } p.fig.querySelector('.errv').textContent = `${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e).toFixed(1)}%`;
+    }
+  };
+
+  scenes.bridge = {
+    h: (w) => (w < 640 ? 380 : 270),
+    beats: () => [
+      { d: 2600, c: 'MCU 用 UART，電腦用 USB。兩者的電壓和資料格式不同，不能直接相連。' },
+      { d: 3000, c: '中間加上 USB 轉 UART 模組，一側接 TX、RX、GND，另一側接 USB。' },
+      { d: 6400, c: 'MCU 持續送出字母 A，電腦的序列埠終端機上就會不斷出現 A。' },
+      { d: 3000, c: '反方向走另一條線。在終端機輸入 U，模組從 TXD 送出，抵達 MCU 的 RX。' }],
+    draw(g, w, h, q) {
+      const v = w < 640, on = ease(part(q(1), 0, .5)), n = q(2) * 8;
+      const B = v ? [[w / 2 - 75, 10, 150, 60], [w / 2 - 75, 130, 150, 60], [14, 250, w - 28, 120]] : [[20, 80, w * .19, 110], [w * .36, 80, w * .2, 110], [w * .72, 40, w * .28 - 20, 190]];
+      chip(g, ...B[0], 'MCU');
+      g.globalAlpha = .18 + on * .82; box(g, ...B[1], { f: '#2b3f2f', c: '#86b58d', r: 5 }); text(g, 'USB 轉 UART', B[1][0] + B[1][2] / 2, B[1][1] + B[1][3] / 2, { s: 15, w: 600 }); g.globalAlpha = 1;
+      const [px, py, pw, ph] = B[2]; box(g, px, py, pw, ph, { f: '#e8eeec', c: '#9db3b3', r: 5 }); box(g, px + 6, py + 28, pw - 12, ph - 34, { f: '#0b1f26', r: 2 }); text(g, 'COM3  9600 8N1', px + 12, py + 15, { s: 14, w: 600, c: '#17323a', a: 'left' });
+      const got = Math.floor(n + .02), per = Math.max(4, Math.floor((pw - 30) / 17)); for (let i = 0; i < got; i++) text(g, 'A', px + 18 + (i % per) * 17, py + 48 + Math.floor(i / per) * 24, { s: 19, w: 600, c: col.data, a: 'left' });
+      const run = (a, b, lab, c, p, u) => {
+        const E = [lerp(a[0], b[0], p), lerp(a[1], b[1], p)]; line(g, [a, E], c, 3);
+        if (p > .9) text(g, lab, v ? a[0] + 14 : (a[0] + b[0]) / 2, v ? (a[1] + b[1]) / 2 : a[1] - 26, { s: 14, w: 600, c, a: v ? 'left' : 'center' });
+        if (u > 0 && u < 1) { const x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u); box(g, x - 13, y - 13, 26, 26, { f: col.screen, c: col.data }); text(g, 'A', x, y + 1, { s: 16, w: 700, c: col.data }); }
+      };
+      const mid = (b, s) => (v ? [b[0] + b[2] / 2, s ? b[1] + b[3] : b[1]] : [s ? b[0] + b[2] : b[0], b[1] + b[3] / 2]), u = n % 1;
+      if (!on) { const a = mid(B[0], 1), b = mid(B[2], 0); line(g, [a, b], col.start, 2, [6, 7]); return; }
+      run(mid(B[0], 1), mid(B[1], 0), 'UART', col.data, on, n < 8 ? part(u, 0, .45) : 0); run(mid(B[1], 1), v ? [w / 2, B[2][1]] : [B[2][0], B[1][1] + B[1][3] / 2], 'USB', col.stop, on, n < 8 ? part(u, .5, .95) : 0);
+      const z = q(3); if (z > .9) { g.globalAlpha = part(z, .9, 1); text(g, 'RX 收到 U', B[0][0] + B[0][2] / 2, B[0][1] + B[0][3] - 14, { s: 14, w: 600, c: col.stop }); g.globalAlpha = 1; }
+      if (z > 0 && z < 1) { const a1 = mid(B[2], 0), b1 = mid(B[1], 1), a2 = mid(B[1], 0), b2 = mid(B[0], 1); if (!v) a1[1] = b1[1]; const back = (s, e, u) => { if (u <= 0 || u >= 1) return; const x = lerp(s[0], e[0], u), y = lerp(s[1], e[1], u); box(g, x - 13, y - 13, 26, 26, { f: col.screen, c: col.stop }); text(g, 'U', x, y + 1, { s: 16, w: 700, c: col.stop }); }; back(a1, b1, part(z, .1, .45)); back(a2, b2, part(z, .55, .9)); }
+    }
+  };
+
+  scenes.scope = {
+    h: (w) => (w < 560 ? 340 : 470), state: { tb: 200, ca: 104.2, cb: 208.4 },
+    beats: () => [
+      { d: 2400, c: '起始位元是由高變低，所以觸發設為下降緣，讓畫面停在訊框開頭。這段波形就是字元 A。' },
+      { d: 2600, c: '訊號在這裡由高變低，這是起始位元，接收端靠這個變化判斷新訊框開始。' },
+      { d: 2600, c: '起始位元之後回到高電位，D0 是 1。' },
+      { d: 3000, c: 'D1 到 D5 連續五個 0，波形停在低電位約 521 µs，中間沒有任何邊緣。' },
+      { d: 2600, c: 'D6 是 1，D7 是 0。八個資料位元與前面推出的順序相同。' },
+      { d: 2400, c: '最後訊號回到高電位，這是停止位元。' },
+      { d: 3400, c: '兩條游標夾住 D0，相距約 104 µs。水平每格 200 µs，D0 占 0.52 格，大約半格，符合 9600 鮑。' }],
+    caption(p) {
+      const s = p.state; if (p.beat === 3 && s.tb === 50) return 'D1 到 D5 連續五個 0，低電位維持約 521 µs。畫面只能顯示 500 µs，調成每格 100 µs 就能看見兩端的邊緣。'; if (p.beat < 6 || (s.tb === 200 && s.ca === 104.2 && s.cb === 208.4)) return null;
+      const d = Math.abs(s.cb - s.ca), T = 1e6 / 9600, off = [s.ca, s.cb].some((x) => x < -2 * s.tb || x > 8 * s.tb);
+      if (d < .05) return `兩條游標重疊，移開其中一條才能量出時間。${off ? '游標目前在畫面外。' : ''}`;
+      const k = d / T, n = Math.round(k), hint = n >= 1 && Math.abs(k - n) < .03 ? `，約為 9600 鮑的 ${n} 個位元` : '';
+      return `兩條游標相距 ${num(d, 1)} µs，在每格 ${s.tb} µs 的畫面上占 ${num(d / s.tb)} 格${hint}。${off ? '有游標在畫面外，請調大水平刻度。' : ''}`;
+    },
+    draw(g, w, h, q, s, p) {
+      const T = 1e6 / 9600, f = C.frame(A, N81), foot = 58, H = h - foot, dx = w / 10, dy = H / 8, seg = [null, [0, 1], [1, 2], [2, 7], [7, 9], [9, 10], null], leftOf = (n) => { const m = seg[n], d = -2 * s.tb; return m && 10 * T > 8 * s.tb ? Math.max(d, (m[0] + m[1]) / 2 * T - 5 * s.tb) : d; }, bi = p.beat, left = bi ? lerp(leftOf(bi - 1), leftOf(bi), ease(part(q(bi), 0, .3))) : leftOf(0), X = (us) => (us - left) / s.tb * dx, Y = (vv) => dy * 6 - vv * dy;
+      for (let i = 0; i <= 10; i++) line(g, [[i * dx, 0], [i * dx, H]], i === 5 ? 'rgba(130,180,188,.34)' : col.grid, 1);
+      for (let i = 0; i <= 8; i++) line(g, [[0, i * dy], [w, i * dy]], i === 4 ? 'rgba(130,180,188,.34)' : col.grid, 1);
+      const hl = seg, i = bi;
+      if (hl[i] && q(i) > 0) { const k = i === 1 ? 'start' : i === 5 ? 'stop' : 'data', a = X(hl[i][0] * T), b = X(hl[i][1] * T); g.globalAlpha = ease(part(q(i), 0, .25)) * .2; g.fillStyle = col[k]; g.fillRect(a, 0, b - a, H); g.globalAlpha = 1; }
+      const sweep = reduce.matches ? w : w * ease(part(q(0), 0, .7)), lv = (us) => { const b = us / T; return b < 0 || b >= 10 ? 1 : f[Math.floor(b)].v; };
+      g.beginPath(); let vv = lv(left) * 3.3; const step = s.tb * 10 / w / 2, tau = 1.2;
+      for (let px = 0; px <= sweep; px += .5) { const us = left + px / dx * s.tb; const tgt = lv(us) * 3.3; vv += (tgt - vv) * (1 - Math.exp(-step / tau)); const nz = Math.sin(px * 12.9898) * 43758.5453; const y = Y(vv + ((nz - Math.floor(nz)) - .5) * .05); px ? g.lineTo(px, y) : g.moveTo(px, y); }
+      g.strokeStyle = col.data; g.lineWidth = 2; g.lineJoin = 'round'; g.stroke();
+      const tx = X(0); g.beginPath(); g.moveTo(tx - 7, 0); g.lineTo(tx + 7, 0); g.lineTo(tx, 10); g.fillStyle = col.start; g.fill(); text(g, 'T', tx + 14, 10, { s: 14, w: 700, c: col.start });
+      const bw = T / s.tb * dx, seen = [0, 1, 2, 7, 9, 10, 10][i] + 0;
+      f.forEach((b, n) => { const a = n < seen || p.t >= p.dur || i === 6 ? 1 : 0; if (a && bw > 13) { box(g, X(n * T) + 1, dy * 6.7, bw - 2, 24, { c: col[b.k], f: '#0c252d', r: 2 }); text(g, String(b.v), X((n + .5) * T), dy * 6.7 + 13, { s: bw < 18 ? 12 : 15, w: 600, c: col[b.k] }); } });
+      const showC = q(6) > 0; if (showC) { g.globalAlpha = ease(part(q(6), 0, .3)); for (const c of [s.ca, s.cb]) line(g, [[X(c), 0], [X(c), H]], '#fff', 1.5, [7, 4]); g.globalAlpha = 1; }
+      g.fillStyle = '#0c252d'; g.fillRect(0, H, w, foot); const d = Math.abs(s.cb - s.ca);
+      text(g, 'CH1 1 V/div', 12, H + 17, { a: 'left', s: 14, w: 600, c: col.data }); text(g, `${s.tb} µs/div`, w / 2, H + 17, { s: 14, w: 600 }); text(g, '觸發 下降緣', w - 12, H + 17, { a: 'right', s: 14, w: 600, c: col.start });
+      text(g, showC ? `Δt ${num(d, 1)} µs` : '', 12, H + 41, { a: 'left', s: 15, w: 600 }); text(g, showC && d ? `1/Δt ${num(1e6 / d, 0)} Hz` : '', w / 2, H + 41, { s: 15, w: 600 }); text(g, showC ? `${num(d / s.tb)} 格` : '', w - 12, H + 41, { a: 'right', s: 15, w: 600 });
+    }
+  };
+
+  /* ---------- 自由模擬 ---------- */
+  const enc = new TextEncoder();
+  const LIMIT = 12;
+  let labKey = '', labVal;
+  const labRun = (s) => {
+    const key = JSON.stringify([s.msg, s.tb, s.rb, s.re, s.td, s.rd, s.tp, s.rp, s.ts]);
+    if (key === labKey) return labVal;
+    const tx = { data: +s.td, parity: s.tp, stop: +s.ts }, rx = { data: +s.rd, parity: s.rp, stop: 1 };
+    const raw = []; let kept = '';
+    for (const ch of s.msg || '') { const b = [...enc.encode(ch)]; if (raw.length + b.length > LIMIT) break; raw.push(...b); kept += ch; }
+    const mask = (1 << tx.data) - 1, bytes = raw.map((b) => b & mask);
+    const w = C.wave(bytes, tx, +s.tb), out = C.receive(w, rx, +s.rb * (1 + (+s.re) / 100));
+    const lastOf = (o) => o.samples[o.samples.length - 1].t / w.T;
+    labKey = key;
+    return (labVal = {
+      raw, bytes, w, out, tx, rx, lastOf, kept, lost: (s.msg || '').slice(kept.length), cut: raw.some((b, i) => b !== bytes[i]),
+      edge: out.edge || out.some((o) => o.samples.some((m) => m.edge)),
+      span: Math.max(w.segs.length, ...out.map(lastOf)) + .7,
+      same: !out.some((o) => o.fe || o.pe) && out.length === raw.length && out.every((o, i) => o.value === raw[i])
+    });
+  };
+  const setText = (id, t) => { const e = document.getElementById(id); if (e.textContent !== t) e.textContent = t; };
+  let labRows = null, labCount = -1;
+  const labTable = (r, shown) => {
+    if (labRows === r && labCount === shown.length) return; labRows = r; labCount = shown.length;
+    document.getElementById('lab-rows').replaceChildren(...shown.map((o, i) => {
+      const tr = document.createElement('tr');
+      for (const t of [i + 1, hex(o.value), num(o.t * 1e6, 1), num(o.samples[o.samples.length - 1].t * 1e6, 1), [o.fe && '訊框錯誤 FE', o.pe && '同位錯誤 PE'].filter(Boolean).join('、') || '無']) { const td = document.createElement('td'); td.textContent = t; tr.append(td); }
+      return tr;
+    }));
+  };
+  scenes.lab = {
+    h: () => 230, minw: (s) => Math.min(4000, labRun(s).span * 20 + 60),
+    beats: (s) => [{ d: Math.ceil(Math.max(1200, labRun(s).span * 90) / 10) * 10, c: '' }],
+    caption(p) {
+      const r = labRun(p.state); if (!r.raw.length) return '輸入要傳送的文字，就會產生波形。';
+      if (p.t < p.dur) { const u = p.t / p.dur * r.span; return `傳送中，接收端已收完 ${r.out.filter((o) => u >= r.lastOf(o)).length} 個位元組。`; }
+      const fe = r.out.filter((x) => x.fe).length, pe = r.out.filter((x) => x.pe).length, msg = [];
+      if (r.lost) msg.push(`超過 ${LIMIT} 個位元組，只送出「${r.kept}」。`);
+      if (r.cut) msg.push('7 個資料位元只能表示 0x00 到 0x7F，較大的值少了最高位元。');
+      if (r.same) msg.push(`送出 ${r.raw.length} 個位元組，接收端全部讀對。`);
+      else { const why = [fe && `${fe} 次訊框錯誤`, pe && `${pe} 次同位錯誤`].filter(Boolean).join('、'); msg.push(`送出 ${r.raw.length} 個位元組，接收端收到 ${r.out.length} 個，${why || '沒有錯誤旗標，但內容與原文不同'}。`); }
+      if (r.edge) msg.push('有取樣點剛好落在位元交界，實際晶片的結果無法保證。');
+      return msg.join('');
+    },
+    draw(g, w, h, q, s, p) {
+      const r = labRun(s), n = r.w.segs.length, pl = 30, bw = Math.min(44, (w - pl - 14) / r.span), X = (b) => pl + b * bw, u = p.t >= p.dur ? r.span : q(0) * r.span, yH = 62, yL = 122, T = r.w.T;
+      if (n) {
+        const segs = r.w.segs; for (let i = 0; i <= n; i++) line(g, [[X(i), yH - 12], [X(i), yL + 8]], col.grid, 1);
+        trace(g, [{ k: 'idle', v: 1, len: .6 }, ...segs, { k: 'idle', v: 1, len: r.span - n }], X, yH, yL, u, { from: -.6, w: 2.5 });
+        segs.forEach((b, i) => u > i && text(g, b.k === 'data' ? String(b.v) : { start: '起', parity: '同', stop: '停' }[b.k], X(i + .5), yL + 20, { s: 13, w: 600, c: col[b.k] }));
+        const per = n / r.raw.length; r.raw.forEach((b, i) => u > i * per && text(g, b === r.bytes[i] ? `送出 ${hex(b)}` : `原值 ${hex(b)} 送出 ${hex(r.bytes[i])}`, X(i * per) + 4, 24, { a: 'left', s: 14, w: 600, c: col.data }));
+        r.out.forEach((o) => {
+          const bad = o.fe || o.pe, tl = r.lastOf(o); o.samples.forEach((m) => { const b = m.t / T; if (u >= b) dot(g, X(b), m.v ? yH : yL, 4, col.screen, m.bad ? col.bad : '#fff'); });
+          if (u >= tl) { const x0 = X(o.t / T), x1 = X(tl); line(g, [[x0, 166], [x0, 172], [x1, 172], [x1, 166]], bad ? col.bad : col.stop, 1.5); if (x1 - x0 > 34) text(g, hex(o.value) + (o.fe && x1 - x0 > 60 ? ' FE' : '') + (o.pe && x1 - x0 > 60 ? ' PE' : ''), (x0 + x1) / 2, 190, { s: 14, w: 600, c: bad ? col.bad : col.stop }); }
+        });
+        text(g, '圓圈是接收端的取樣點，紅圈代表檢查失敗', 12, 216, { a: 'left', s: 13, c: col.soft });
+      }
+      const shown = r.out.filter((o) => u >= r.lastOf(o)), all = shown.length === r.out.length;
+      setText('lab-out', new TextDecoder().decode(new Uint8Array(shown.map((o) => o.value & 255)), { stream: !all }).replace(/[\x00-\x1f\x7f]/g, '·'));
+      setText('lab-hex', shown.map((o) => hex(o.value).slice(2)).join(' '));
+      const N = 1 + r.tx.data + (r.tx.parity !== 'N') + r.tx.stop; setText('lab-rate', `每個訊框 ${N} 個位元時間，${num(N * T * 1e6, 1)} µs，連續傳送時平均每秒最多 ${num(1 / (N * T), 1)} 個訊框。`);
+      labTable(r, shown);
+    }
+  };
+
+  scenes.hero = {
+    h: (w) => (w < 560 ? 210 : 260),
+    beats: (s) => { const v = s.ch.charCodeAt(0); return [{ d: 3600, c: `${s.ch === ' ' ? '空白' : s.ch} = ${hex(v)} = ${bin4(v)}。傳送時從最右邊的位元開始，前後各加一個位元，9600 鮑約 1.04 毫秒送完。` }]; },
+    draw(g, w, h, q, s) { const sm = w < 560; drawFrame(g, w, h * .33, h * (sm ? .68 : .7), C.frame(s.ch.charCodeAt(0), N81), -1.2 + q(0) * 12.4); }
+  };
+
+  /* ---------- 連續導覽 ---------- */
+  const tour = {
+    on: false, i: 0, bar: document.getElementById('tour'), list: [],
+    init() {
+      this.list = players.filter((p) => p.fig.dataset.chapter);
+      const b = this.bar, $ = (s) => b.querySelector(s);
+      $('.t-prev').onclick = () => { const p = this.cur; if (p.t <= 0 && this.i) { this.go(this.i - 1, false); this.cur.t = this.cur.dur; this.cur.render(); } else p.prev(); };
+      $('.t-play').onclick = () => { const p = this.cur; if (p.playing) { this.clear(); this.hold = true; p.pause(); } else if (p.t >= p.dur) this.advance(); else { this.clear(); this.hold = false; p.play(); } };
+      $('.t-next').onclick = () => { const p = this.cur; this.hold = true; if (p.t >= p.dur && !p.playing) { this.clear(); this.hold = false; this.advance(); } else p.next(); };
+      $('.t-exit').onclick = () => this.stop();
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') this.stop(); });
+      new ResizeObserver(() => this.on && root.style.setProperty('--tour', b.offsetHeight + 'px')).observe(b);
+      document.querySelectorAll('[data-tour]').forEach((x) => x.addEventListener('click', () => this.start()));
+    },
+    get cur() { return this.list[this.i]; },
+    clear() { clearTimeout(this.w); clearTimeout(this.n); },
+    /* 使用者直接操作某一章的控制項時，導覽跟著同步 */
+    touch(p, hold) { if (!this.on) return; const k = this.list.indexOf(p); if (k < 0) { this.stop(false); return; } this.clear(); this.hold = hold; if (k !== this.i) { this.cur.onend = null; this.cur.pause(); this.i = k; this.bind(); } },
+    bind() { const p = this.cur; p.onend = () => { if (this.on && !this.hold && p.t >= p.dur) this.n = setTimeout(() => this.advance(), 1500); this.sync(); }; },
+    start() {
+      if (!this.list.length) return;
+      /* 導覽一律用同一組範例：A、9600、8N1、200 µs/div */
+      this.list.forEach((p) => { p.fig.querySelectorAll('[data-set]').forEach((el) => { if (el.tagName === 'SELECT') el.value = ([...el.options].find((o) => o.defaultSelected) || el.options[0]).value; else el.value = el.defaultValue; p.state[el.dataset.set] = el.dataset.num !== undefined ? +el.value : el.value; el.removeAttribute('aria-invalid'); }); const m = p.fig.querySelector('.msg'); if (m) m.textContent = ''; p.pause(); p.state.hand = false; p.hold = 0; p.t = 0; p.setBeats(); p.render(); });
+      this.on = true; this.hold = false; this.bar.hidden = false; root.classList.add('touring'); this.go(0); this.bar.querySelector('.t-play').focus({ preventScroll: true }); },
+    go(i, play = true) {
+      this.clear(); this.i = i; const p = this.cur; players.forEach((x) => { x.pause(); x.onend = null; });
+      p.seen = true; p.t = 0; p.state.hand = false; p.render();
+      const room = innerHeight - this.bar.offsetHeight; (p.fig.offsetHeight > room ? p.canvas.parentElement : p.fig).scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: p.fig.offsetHeight > room ? 'start' : 'center' });
+      this.bind();
+      if (play) this.w = setTimeout(() => this.on && this.cur === p && !this.hold && p.play(), 700); this.sync();
+    },
+    advance() { if (this.i + 1 < this.list.length) this.go(this.i + 1); else this.stop(); },
+    stop(focus = true) { if (!this.on) return; this.on = false; this.clear(); root.style.removeProperty('--tour'); players.forEach((x) => { x.pause(); x.onend = null; }); this.bar.hidden = true; root.classList.remove('touring'); if (focus) this.cur.bPlay.focus({ preventScroll: true }); },
+    sync(from) {
+      if (!this.on || (from && from !== this.cur)) return; const p = this.cur, all = this.list.reduce((n, x) => n + x.beats.length, 0), k = this.list.slice(0, this.i).reduce((n, x) => n + x.beats.length, 0) + p.beat + 1;
+      this.bar.querySelector('.t-where').textContent = `${k} / ${all} 步`; this.bar.querySelector('.t-name').textContent = p.fig.dataset.chapter; const c = this.bar.querySelector('.t-cap'), t = p.cap.textContent; if (c.textContent !== t) c.textContent = t;
+      this.bar.querySelector('.t-play').textContent = p.playing ? '暫停' : '播放'; this.bar.querySelector('.t-fill').style.transform = `scaleX(${k / all})`;
+    }
+  };
+
+  document.querySelectorAll('[data-scene]').forEach((fig) => {
+    let p;
+    try { p = new Player(fig, scenes[fig.dataset.scene]); } catch (err) { fig.classList.add('failed'); console.error(err); return; }
+    players.push(p);
+    if (fig.dataset.scene === 'lab') { p.seen = true; p.t = p.dur; p.render(); }
+  });
+  tour.init();
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const p = players.find((x) => x.canvas.parentElement === e.target); if (!p) return;
+    if (!e.isIntersecting) { if (p.playing && !(tour.on && tour.cur === p)) { p.pause(); } return; }
+    if (e.intersectionRatio > .6 && !p.seen && !tour.on && !reduce.matches) { p.seen = true; p.play(); }
+  }), { threshold: [0, .61] });
+  players.forEach((p) => io.observe(p.canvas.parentElement));
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = players.find((x) => x.fig.dataset.scene === 'lab'); if (!p) return; const v = JSON.parse(b.dataset.preset); tour.touch(p, true);
+    for (const [k, x] of Object.entries({ msg: 'UART', tb: 9600, rb: 9600, re: 0, td: 8, rd: 8, tp: 'N', rp: 'N', ts: 1, ...v })) { const el = p.fig.querySelector(`[data-set=${k}]`); el.value = x; p.state[k] = el.value; }
+    p.setBeats(); p.userStep(); p.t = 0; reduce.matches ? (p.t = p.dur, p.render()) : p.play();
+  }));
+  document.fonts?.ready.then(() => players.forEach((p) => p.render()));
+  window.__uart = { players, scenes, tour };
+})();
+</script>
+
+

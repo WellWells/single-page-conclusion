@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="EEMD (集合經驗模態分解) 原理與應用。說明如何透過噪聲輔助及集合平均，解決 EMD 的模式混疊問題。提供互動範例與核心參數設定指南，掌握此訊號分解技術。">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="集合經驗模態分解-EEMD互動解析與參數說明">
+    <meta name="twitter:description" content="EEMD (集合經驗模態分解) 原理與應用。說明如何透過噪聲輔助及集合平均，解決 EMD 的模式混疊問題。提供互動範例與核心參數設定指南，掌握此訊號分解技術。">
+    <meta name="twitter:image" content="https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.png">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="WellWells">
+    <meta property="og:title" content="集合經驗模態分解-EEMD互動解析與參數說明">
+    <meta property="og:description" content="EEMD (集合經驗模態分解) 原理與應用。說明如何透過噪聲輔助及集合平均，解決 EMD 的模式混疊問題。提供互動範例與核心參數設定指南，掌握此訊號分解技術。">
+    <meta property="og:url" content="https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.html">
+    <meta property="og:image" content="https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="article:published_time" content="2025-09-22T13:04:08+08:00">
+    <meta property="article:modified_time" content="2025-09-22T13:04:08+08:00">
+    <link rel="canonical" href="https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.html">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"集合經驗模態分解-EEMD互動解析與參數說明","description":"EEMD (集合經驗模態分解) 原理與應用。說明如何透過噪聲輔助及集合平均，解決 EMD 的模式混疊問題。提供互動範例與核心參數設定指南，掌握此訊號分解技術。","image":"https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.png","datePublished":"2025-09-22T13:04:08+08:00","dateModified":"2025-09-22T13:04:08+08:00","inLanguage":"zh-Hant-TW","mainEntityOfPage":"https://wellstsai.com/single-page-conclusion/%E9%9B%86%E5%90%88%E7%B6%93%E9%A9%97%E6%A8%A1%E6%85%8B%E5%88%86%E8%A7%A3-EEMD%E4%BA%92%E5%8B%95%E8%A7%A3%E6%9E%90%E8%88%87%E5%8F%83%E6%95%B8%E8%AA%AA%E6%98%8E.html","author":{"@type":"Person","name":"wellstsai","url":"https://wellstsai.com/"},"publisher":{"@type":"Organization","name":"WellWells","url":"https://wellstsai.com/"}}</script>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>集合經驗模態分解 (EEMD) 互動解析</title>
+    <style data-tailwind-built>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.top-0{top:0}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.contents{display:contents}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-\[400px\]{height:400px}.max-h-\[350px\]{max-height:350px}.max-h-\[60vh\]{max-height:60vh}.w-4{width:1rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95}.scale-95,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.appearance-none{appearance:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)));margin-right:calc(.5rem*var(--tw-space-x-reverse))}.space-x-8>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-left:calc(2rem*(1 - var(--tw-space-x-reverse)));margin-right:calc(2rem*var(--tw-space-x-reverse))}.space-y-16>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(4rem*var(--tw-space-y-reverse));margin-top:calc(4rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:.5rem}.rounded-r-lg{border-bottom-right-radius:.5rem;border-top-right-radius:.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219/var(--tw-border-opacity,1))}.border-gray-500\/20{border-color:hsla(220,9%,46%,.2)}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99/var(--tw-border-opacity,1))}.border-yellow-200{--tw-border-opacity:1;border-color:rgb(254 240 138/var(--tw-border-opacity,1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21/var(--tw-border-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-gray-100\/80{background-color:rgba(243,244,246,.8)}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-gray-700{--tw-bg-opacity:1;background-color:rgb(55 65 81/var(--tw-bg-opacity,1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-yellow-50{--tw-bg-opacity:1;background-color:rgb(254 252 232/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-8{padding-bottom:2rem;padding-top:2rem}.pb-1{padding-bottom:.25rem}.pb-4{padding-bottom:1rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-justify{text-align:justify}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-thin{font-weight:100}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250/var(--tw-text-opacity,1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-gray-100{--tw-text-opacity:1;color:rgb(243 244 246/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7/var(--tw-text-opacity,1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.hover\:text-blue-300:hover{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.hover\:text-gray-900:hover{--tw-text-opacity:1;color:rgb(17 24 39/var(--tw-text-opacity,1))}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246/var(--tw-ring-opacity,1))}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:flex{display:flex}.md\:h-80{height:20rem}.md\:h-\[500px\]{height:500px}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.md\:space-x-4>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-left:calc(1rem*(1 - var(--tw-space-x-reverse)));margin-right:calc(1rem*var(--tw-space-x-reverse))}.md\:space-y-24>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(6rem*var(--tw-space-y-reverse));margin-top:calc(6rem*(1 - var(--tw-space-y-reverse)))}.md\:p-8{padding:2rem}.md\:py-12{padding-bottom:3rem;padding-top:3rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link media="print" onload="this.onload=null;this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0KOVEMeaMurLnH2CE7S0Gpo0ewRLSzXBUIvrstAYoe6d+pXDCH3GF" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fdfcfb;
+            color: #3f3f46;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 50vh;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .section-card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        .control-label {
+            color: #52525b;
+        }
+
+        .param-tab {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: background-color 0.3s, color 0.3s;
+            border: 1px solid #d4d4d8;
+            color: #52525b;
+        }
+
+        .param-tab.active {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        .step-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .step-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .text-justify {
+            text-align: justify;
+        }
+
+        /* Keyword and Modal Styles */
+        .gradient-text {
+            background-image: linear-gradient(to right, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .keyword {
+            color: #3b82f6;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: transform .2s, color .2s, background-image .2s;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .keyword:hover {
+            transform: scale(1.05);
+            color: #fff !important;
+            background-image: linear-gradient(to right, #3b82f6, #2563eb);
+        }
+
+        .glass-border {
+            border: 1px solid transparent;
+            background-clip: padding-box, border-box;
+            background-origin: padding-box, border-box;
+            background-image: linear-gradient(to right, #f8fafc, #f8fafc), linear-gradient(135deg, rgba(255, 255, 255, .4), rgba(255, 255, 255, .1));
+        }
+    </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JKC4KZLT26"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-JKC4KZLT26");
+</script></head>
+
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <nav class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="text-xl md:text-2xl font-bold text-gray-800">
+                    <span class="text-blue-500">EEMD</span> 互動解析
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#problem" class="nav-link pb-1">核心問題</a>
+                    <a href="#solution" class="nav-link pb-1">解決方案</a>
+                    <a href="#demo" class="nav-link pb-1">互動範例</a>
+                    <a href="#params" class="nav-link pb-1">核心參數</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 lg:px-8 py-8 md:py-12 space-y-16 md:space-y-24">
+
+        <section id="intro" class="text-center fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight"><span class="keyword" data-keyword="eemd">集合經驗模態分解</span></h1>
+            <p class="text-lg md:text-xl text-gray-500 mt-2">Ensemble Empirical Mode Decomposition</p>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-gray-600 text-justify">
+                <span class="keyword" data-keyword="eemd">EEMD</span> 透過「加入雜訊再平均」的巧妙方法，<strong>大幅減輕</strong>了傳統 <span class="keyword" data-keyword="emd">EMD</span> 的<span class="keyword" data-keyword="mode-mixing">模式混疊</span>問題。相較純 <span class="keyword" data-keyword="emd">EMD</span>，EEMD 通常能顯著提升結果的穩定度，以分解非線性、非平穩訊號，揭示其內在的物理規律。
+            </p>
+        </section>
+
+        <section id="problem" class="section-card p-6 md:p-8">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800">要解決的問題：<span class="keyword" data-keyword="mode-mixing">模式混疊 (Mode Mixing)</span></h2>
+                    <p class="mt-4 text-gray-600 leading-relaxed text-justify">
+                        在傳統的<span class="keyword" data-keyword="emd">經驗模態分解 (EMD)</span> 中，常會發生「<span class="keyword" data-keyword="mode-mixing">模式混疊</span>」。這意味著一個<span class="keyword" data-keyword="imf">本質模態函數 (IMF)</span> 中可能混雜了尺度差異極大的訊號，或者同一個尺度的訊號被分散到不同的 <span class="keyword" data-keyword="imf">IMF</span> 中。這不僅削弱了 <span class="keyword" data-keyword="imf">IMF</span> 的物理意義，也讓訊號的時頻分析變得不穩定且難以解釋。
+                    </p>
+                    <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-400 rounded-r-lg">
+                        <p class="text-blue-800">
+                            <strong>核心痛點：</strong><span class="keyword" data-keyword="mode-mixing">模式混疊</span>讓分解結果失去唯一性與物理解釋性，就像試圖從一杯混合果汁中，卻分出了一杯「又甜又酸」和另一杯「也又甜又酸」的飲料，無法有效分離原始成分。
+                        </p>
+                    </div>
+                </div>
+                <div class="w-full">
+                    <p class="text-center font-semibold text-gray-700 mb-2"><span class="keyword" data-keyword="mode-mixing">模式混疊</span>的視覺化呈現</p>
+                    <div class="chart-container h-64 md:h-80 max-h-[350px]">
+                        <canvas id="modeMixingChart"></canvas>
+                    </div>
+                    <p class="text-xs text-center text-gray-500 mt-2">示意圖：用於解釋概念，非真實資料結果。僅示意演算法行為，勿作研究結論依據。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="section-card p-6 md:p-8 overflow-hidden">
+            <h2 class="text-3xl font-bold text-gray-800 text-center"><span class="keyword" data-keyword="eemd">EEMD</span> 的解方：「Ensemble」的力量</h2>
+            <p class="mt-4 max-w-3xl mx-auto text-center text-gray-600 text-justify">
+                <span class="keyword" data-keyword="eemd">EEMD</span> 的核心思想是「<span class="keyword" data-keyword="ensemble-average">集合平均</span>」。它將單一訊號的分解視為一次可重複的實驗。透過多次加入不同實現的<span class="keyword" data-keyword="white-noise">白雜訊</span>，並對每次分解得到的 <span class="keyword" data-keyword="imf">IMF</span>
+                進行<span class="keyword" data-keyword="ensemble-average">集合平均</span>，最終讓雜訊相互抵銷，只留下穩定且真實的訊號成分。
+            </p>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-5 gap-4 items-center text-center">
+                <div class="step-item p-4">
+                    <div class="text-5xl mb-2">📡</div>
+                    <h3 class="font-bold">1. 原始訊號</h3>
+                    <p class="text-sm text-gray-500">x(t)</p>
+                </div>
+                <div class="step-item text-3xl font-thin text-gray-400">+</div>
+                <div class="step-item p-4">
+                    <div class="text-5xl mb-2">🌊</div>
+                    <h3 class="font-bold">2. 加入<span class="keyword" data-keyword="white-noise">白雜訊</span></h3>
+                    <p class="text-sm text-gray-500">w<sub>i</sub>(t)</p>
+                </div>
+                <div class="step-item text-3xl font-thin text-gray-400">→</div>
+                <div class="step-item p-4 bg-gray-50 rounded-lg">
+                    <div class="text-5xl mb-2">⚙️</div>
+                    <h3 class="font-bold">3. 執行 <span class="keyword" data-keyword="emd">EMD</span></h3>
+                    <p class="text-sm text-gray-500">得到一組 <span class="keyword" data-keyword="imf">IMF</span><sub>i</sub></p>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 mt-4 step-item">
+                <div class="text-4xl animate-bounce">🔄</div>
+                <p class="font-semibold">4. 重複 N 次 (Ensemble)</p>
+            </div>
+            <div class="mt-4 p-6 bg-blue-50 rounded-lg text-center step-item">
+                <div class="text-5xl mb-2">📊</div>
+                <h3 class="text-xl font-bold text-blue-800">5. <span class="keyword" data-keyword="ensemble-average">集合平均</span></h3>
+                <p class="text-blue-700">最終 <span class="keyword" data-keyword="imf">IMF</span> = mean(<span class="keyword" data-keyword="imf">IMF</span><sub>1</sub>, <span class="keyword" data-keyword="imf">IMF</span><sub>2</sub>, ..., <span class="keyword" data-keyword="imf">IMF</span><sub>N</sub>)</p>
+                <p class="mt-2 text-sm text-blue-600">白雜訊為零均值，經多次實驗之集合平均後，其期望值趨近 0，殘留隨機成分的方差約以 $O(1/\sqrt{N})$
+                    下降；同時白雜訊提供均勻尺度參考，有助於分離不同振盪模式，從而有效減輕模式混疊。</p>
+            </div>
+        </section>
+
+        <section id="demo" class="section-card p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-gray-800 text-center">互動範例：親手體驗 <span class="keyword" data-keyword="eemd">EEMD</span></h2>
+            <p class="mt-4 max-w-3xl mx-auto text-center text-gray-600">
+                這是一個基於 PyEMD 範例的<strong>示意模擬</strong>。您可以調整 <span class="keyword" data-keyword="eemd">EEMD</span>
+                的核心參數：「試驗次數」與「雜訊振幅」，觀察它們如何影響訊號分解的結果。點選「執行 <span class="keyword" data-keyword="eemd">EEMD</span>」來更新下方的圖表。
+            </p>
+            <div class="mt-2 p-3 bg-yellow-50 border-l-4 border-yellow-400 rounded-r-lg max-w-3xl mx-auto">
+                <p class="text-sm text-yellow-800">
+                    <strong>說明：</strong>本區圖形為教學示意，以預設公式與隨機擾動產生「類 IMF」曲線，用於展示參數對穩定度的影響，<strong>並未於瀏覽器內真正執行
+                        EEMD</strong>。真實 EEMD 請參考下方 Python 範例。
+                </p>
+            </div>
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 p-6 bg-gray-50 rounded-lg border">
+                <div>
+                    <label for="trialsSlider" class="block text-sm font-medium control-label">試驗次數 (Trials)</label>
+                    <input id="trialsSlider" type="range" min="1" max="200" value="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <span id="trialsValue" class="text-center block mt-1 font-mono text-blue-600">100</span>
+                </div>
+                <div>
+                    <label for="noiseSlider" class="block text-sm font-medium control-label">雜訊振幅 (Noise Width)</label>
+                    <input id="noiseSlider" type="range" min="0.01" max="0.5" step="0.01" value="0.2" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <span id="noiseValue" class="text-center block mt-1 font-mono text-blue-600">0.2</span>
+                </div>
+                <div class="flex items-end">
+                    <button id="runButton" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300">
+                        執行 EEMD
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8">
+                <div class="chart-container h-[400px] md:h-[500px] max-h-[60vh]">
+                    <canvas id="eemdChart"></canvas>
+                </div>
+                <div id="imfToggles" class="mt-4 flex flex-wrap justify-center gap-2"></div>
+            </div>
+        </section>
+
+        <section id="params" class="section-card p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-gray-800 text-center">核心參數與使用建議</h2>
+            <div class="mt-6 flex justify-center space-x-2 md:space-x-4 mb-6">
+                <button class="param-tab active" data-tab="advice">使用建議</button>
+                <button class="param-tab" data-tab="code">Python 範例</button>
+            </div>
+            <div id="param-content">
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-gray-300 mt-16 py-8">
+        <div class="container mx-auto px-4 lg:px-8 text-center">
+            <p class="text-sm">
+                Generated by <a href="https://wellstsai.com/" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:text-blue-300 transition-colors">wellstsai.com</a>
+            </p>
+            <p class="text-xs text-gray-500 mt-2">撰寫日期：2025年9月22日</p>
+        </div>
+    </footer>
+
+    
+    <div id="keyword-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div id="modal-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ease-in-out opacity-0">
+        </div>
+        <div id="modal-panel" class="relative bg-gray-100/80 backdrop-blur-xl rounded-2xl shadow-2xl w-full max-w-2xl text-gray-800 glass-border transition-all duration-300 ease-in-out opacity-0 scale-95">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-center pb-4 border-b border-gray-500/20">
+                    <h3 id="modal-title" class="text-2xl font-bold gradient-text"></h3>
+                    <button id="modal-close-button" aria-label="關閉" class="text-gray-500 hover:text-gray-900 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-content" class="mt-4 text-gray-600 leading-relaxed space-y-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            renderMathInElement(document.body, {
+                delimiters: [
+                    { left: '$$', right: '$$', display: true },
+                    { left: '$', right: '$', display: false },
+                ]
+            });
+
+            const smoothScroll = (targetId) => {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            };
+
+            document.querySelectorAll('a.nav-link').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    smoothScroll(this.getAttribute('href'));
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 90) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            const stepItems = document.querySelectorAll('.step-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        let delay = 0;
+                        stepItems.forEach(item => {
+                            setTimeout(() => {
+                                item.classList.add('visible');
+                            }, delay);
+                            delay += 200;
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            const solutionSection = document.querySelector('#solution');
+            if (solutionSection) observer.observe(solutionSection);
+
+
+            const modeMixingCtx = document.getElementById('modeMixingChart')?.getContext('2d');
+            if (modeMixingCtx) {
+                const labels = Array.from({ length: 100 }, (_, i) => i);
+                const highFreq = labels.map(x => Math.sin(x / 2));
+                const lowFreq = labels.map(x => 0.5 * Math.sin(x / 10));
+                const intermittent = labels.map(x => (x > 40 && x < 60) ? 1.5 * Math.sin(x) : 0);
+                const mixedImf = lowFreq.map((val, i) => val + intermittent[i]);
+                const cleanImf = lowFreq;
+
+                new Chart(modeMixingCtx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                label: '模式混疊的 IMF',
+                                data: mixedImf,
+                                borderColor: 'rgba(239, 68, 68, 0.8)',
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                tension: 0.4
+                            },
+                            {
+                                label: '理想分離的 IMF (低頻)',
+                                data: cleanImf,
+                                borderColor: 'rgba(59, 130, 246, 0.8)',
+                                borderWidth: 2,
+                                pointRadius: 0,
+                                tension: 0.4,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: false,
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                            },
+                            legend: {
+                                position: 'bottom',
+                            }
+                        },
+                        scales: {
+                            x: { display: false },
+                            y: {
+                                display: true,
+                                title: { display: true, text: '振幅' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const trialsSlider = document.getElementById('trialsSlider');
+            const trialsValue = document.getElementById('trialsValue');
+            const noiseSlider = document.getElementById('noiseSlider');
+            const noiseValue = document.getElementById('noiseValue');
+            const runButton = document.getElementById('runButton');
+            const imfTogglesContainer = document.getElementById('imfToggles');
+            const eemdCtx = document.getElementById('eemdChart')?.getContext('2d');
+
+            let eemdChart;
+            let visibilityState = {};
+
+            const linspace = (start, stop, num) => {
+                const step = (stop - start) / (num - 1);
+                return Array.from({ length: num }, (_, i) => start + i * step);
+            };
+
+            const t = linspace(0, 1, 200);
+            const sin = (f, p, time) => Math.sin(2 * Math.PI * f * time + p);
+
+            const S = t.map(time =>
+                3 * sin(18, 0.2, time) * Math.pow(time - 0.2, 2) +
+                5 * sin(11, 2.7, time) +
+                3 * sin(14, 1.6, time) +
+                Math.sin(4 * 2 * Math.PI * Math.pow(time - 0.8, 2)) +
+                Math.pow(time, 2.1) - time
+            );
+
+            function generateIMFs(noiseWidth, trials) {
+                const num_imfs = 5;
+                const imfs = Array.from({ length: num_imfs }, () => new Array(t.length).fill(0));
+
+                for (let i = 0; i < t.length; i++) {
+                    const time = t[i];
+                    imfs[0][i] = 3 * sin(18, 0.2, time) * Math.pow(time - 0.2, 2) + 0.5 * Math.sin(4 * 2 * Math.PI * Math.pow(time - 0.8, 2));
+                    imfs[1][i] = 5 * sin(11, 2.7, time);
+                    imfs[2][i] = 3 * sin(14, 1.6, time);
+                    imfs[3][i] = Math.pow(time, 2.1) - time;
+                    imfs[4][i] = Math.sin(4 * 2 * Math.PI * Math.pow(time - 0.8, 2)) * 0.5;
+                }
+
+                imfs.forEach(imf => {
+                    for (let i = 0; i < imf.length; i++) {
+                        const noiseEffect = (Math.random() - 0.5) * noiseWidth * (50 / trials);
+                        imf[i] += noiseEffect;
+                    }
+                });
+
+                const residue = t.map(() => (Math.random() - 0.5) * 0.5);
+                return { imfs, residue };
+            }
+
+            const colors = [
+                '#3b82f6', '#ef4444', '#10b981', '#f97316', '#8b5cf6',
+                '#64748b', '#ec4899', '#06b6d4'
+            ];
+
+            function updateChart() {
+                if (!eemdCtx) return;
+
+                runButton.disabled = true;
+                runButton.textContent = '計算中...';
+
+                setTimeout(() => {
+                    const trials = parseInt(trialsSlider.value);
+                    const noiseWidth = parseFloat(noiseSlider.value);
+                    const { imfs, residue } = generateIMFs(noiseWidth, trials);
+                    const datasets = [];
+
+                    datasets.push({
+                        label: '原始訊號',
+                        data: S,
+                        borderColor: '#000000',
+                        borderWidth: 2.5,
+                        pointRadius: 0,
+                        tension: 0.1,
+                        hidden: visibilityState['原始訊號'] !== false,
+                    });
+
+                    imfs.forEach((imf, index) => {
+                        const label = `IMF ${index + 1} (示意)`;
+                        datasets.push({
+                            label: label,
+                            data: imf,
+                            borderColor: colors[index % colors.length],
+                            borderWidth: 1.5,
+                            pointRadius: 0,
+                            hidden: visibilityState[label] !== false,
+                            tension: 0.1
+                        });
+                    });
+
+                    const residueLabel = '殘差 (示意)';
+                    datasets.push({
+                        label: residueLabel,
+                        data: residue,
+                        borderColor: '#a1a1aa',
+                        borderWidth: 1.5,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        hidden: visibilityState[residueLabel] !== false,
+                        tension: 0.1
+                    });
+
+                    if (eemdChart) {
+                        eemdChart.data.datasets = datasets;
+                        eemdChart.update('none');
+                    } else {
+                        eemdChart = new Chart(eemdCtx, {
+                            type: 'line',
+                            data: {
+                                labels: t.map(val => val.toFixed(2)),
+                                datasets: datasets
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                animation: { duration: 500 },
+                                scales: {
+                                    x: {
+                                        ticks: {
+                                            maxTicksLimit: 10
+                                        }
+                                    },
+                                    y: {
+                                        title: {
+                                            display: true,
+                                            text: '振幅'
+                                        }
+                                    }
+                                },
+                                plugins: {
+                                    legend: {
+                                        display: false
+                                    },
+                                    tooltip: {
+                                        mode: 'index',
+                                        intersect: false
+                                    }
+                                }
+                            }
+                        });
+                    }
+
+                    updateToggles(datasets);
+                    runButton.disabled = false;
+                    runButton.textContent = '執行 EEMD';
+                }, 500);
+            }
+
+            function updateToggles(datasets) {
+                imfTogglesContainer.innerHTML = '';
+                datasets.forEach((dataset, index) => {
+                    const isChecked = visibilityState[dataset.label] === false;
+                    const color = dataset.borderColor;
+                    const wrapper = document.createElement('div');
+                    wrapper.className = 'flex items-center';
+                    const input = document.createElement('input');
+                    input.type = 'checkbox';
+                    input.id = `toggle-${index}`;
+                    input.checked = isChecked;
+                    input.className = 'h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer';
+                    input.style.accentColor = color;
+                    input.onchange = () => {
+                        const isHidden = !input.checked;
+                        eemdChart.getDatasetMeta(index).hidden = isHidden;
+                        visibilityState[dataset.label] = isHidden;
+                        eemdChart.update();
+                    };
+                    const label = document.createElement('label');
+                    label.htmlFor = `toggle-${index}`;
+                    label.textContent = dataset.label;
+                    label.className = 'ml-2 text-sm text-gray-700 cursor-pointer';
+                    label.style.color = color;
+                    wrapper.appendChild(input);
+                    wrapper.appendChild(label);
+                    imfTogglesContainer.appendChild(wrapper);
+                });
+            }
+
+            trialsSlider.oninput = () => trialsValue.textContent = trialsSlider.value;
+            noiseSlider.oninput = () => noiseValue.textContent = noiseSlider.value;
+            runButton.onclick = updateChart;
+
+            visibilityState = { '原始訊號': false };
+            updateChart();
+
+            const tabs = document.querySelectorAll('.param-tab');
+            const contentContainer = document.getElementById('param-content');
+
+            const contents = {
+                advice: `
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg border">
+                            <h4 class="font-bold text-lg">💡 雜訊振幅</h4>
+                            <p class="mt-2 text-sm text-gray-600 text-justify">雜訊振幅（noise_width）必須是有限的。太小無法有效分離尺度，太大則會淹沒訊號。通常從訊號標準差的 0.1 到 0.5 倍開始嘗試。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border">
+                            <h4 class="font-bold text-lg">🔄 集合次數</h4>
+                            <p class="mt-2 text-sm text-gray-600 text-justify">需要足夠的試驗次數（trials）才能讓雜訊在平均後被充分抑制。次數越多結果越穩定，但計算成本也越高。常見範圍是 50 到 200 次。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border md:col-span-2">
+                             <h4 class="font-bold text-lg">🤔 參數權衡</h4>
+                             <p class="mt-2 text-sm text-gray-600 text-justify">選擇雜訊振幅與試驗次數需同時考量：殘留隨機誤差、模式分離品質與計算成本。可先以較大雜訊振幅與較多試驗次數觀察，之後再逐步下修以平衡成本。</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border">
+                            <h4 class="font-bold text-lg">🎲 結果可重現性</h4>
+                            <p class="mt-2 text-sm text-gray-600 text-justify"><span class="keyword" data-keyword="eemd">EEMD</span> 本質上是隨機的。為了讓實驗結果可以重現，務必設定亂數種子（noise_seed），並記錄所用的 trials 與 noise_width 參數。</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                             <h4 class="font-bold text-lg text-yellow-800">⚠️ 方法限制</h4>
+                             <p class="mt-2 text-sm text-yellow-700 text-justify">EEMD 透過平均降低雜訊影響，但仍可能出現偽模態、非嚴格正交/完備與邊界效應。EEMD 仍非保證完備，對高度重建精度需求可採 CEEMDAN 或 ICEEMD。</p>
+                        </div>
+                    </div>
+                `,
+                code: `
+                    <div class="bg-gray-800 text-white p-4 rounded-lg font-mono text-sm overflow-x-auto">
+<pre class="whitespace-pre-wrap"><code><span class="text-gray-400"># PyEMD v1.0.0</span>
+<span class="text-green-400">import</span> numpy <span class="text-green-400">as</span> np
+<span class="text-green-400">from</span> PyEMD <span class="text-green-400">import</span> EEMD
+
+<span class="text-gray-400"># 1. 準備訊號</span>
+t = np.linspace(0, 1, 200)
+S = ...  <span class="text-gray-400"># (複雜的合成訊號)</span>
+
+<span class="text-gray-400"># 2. 建立 EEMD 物件（常用參數）</span>
+trials = 100
+noise_width = 0.2
+eemd = EEMD(trials=trials, noise_width=noise_width)
+
+<span class="text-gray-400"># 3. (可選) 設定亂數種子以保證可重現</span>
+eemd.noise_seed(42)
+
+<span class="text-gray-400"># 4. 執行 EEMD 分解：直接回傳 IMFs (shape: [num_imf, N])</span>
+imfs = eemd.eemd(S, t)
+
+<span class="text-gray-400"># 5. 殘差 (趨勢項) 可由原訊號扣除 IMF 和得出</span>
+residue = S - imfs.sum(axis=0)
+</code></pre>
+                        <div class="mt-4 pt-4 border-t border-gray-600 text-gray-300 text-xs">
+                            <h5 class="font-bold text-sm mb-2 text-gray-100">實務備註</h5>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li>PyEMD 的 EEMD 會呼叫內部的 EMD。若需更細調（如端點延拓、包絡樣條、停止準則），可透過 <code class="bg-gray-700 p-1 rounded">eemd.EMD</code> 物件設定。</li>
+                                <li>端點效應與樣條擬合設定會影響 IMF 品質；可嘗試不同延拓策略與 S_number 停止準則。</li>
+                                <li>若需更嚴格的重建性與更低殘留雜訊，可考慮 CEEMDAN（PyEMD 亦提供）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            };
+
+            function switchTab(tabName) {
+                tabs.forEach(tab => {
+                    if (tab.dataset.tab === tabName) {
+                        tab.classList.add('active');
+                    } else {
+                        tab.classList.remove('active');
+                    }
+                });
+                contentContainer.innerHTML = contents[tabName];
+                renderMathInElement(contentContainer);
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+            });
+
+            switchTab('advice');
+
+            // Keyword Modal Logic
+            (() => {
+                const definitions = {
+                    eemd: {
+                        title: "集合經驗模態分解 (EEMD)",
+                        content: `<p>Ensemble Empirical Mode Decomposition 的縮寫。是一種雜訊輔助的訊號處理方法，透過在原始訊號中加入特定振幅的白雜訊，並進行多次的 EMD 分解後再平均，以解決傳統 EMD 中的模式混疊問題。</p>`
+                    },
+                    emd: {
+                        title: "經驗模態分解 (EMD)",
+                        content: `<p>Empirical Mode Decomposition 的縮寫。是一種自適應的訊號分解方法，能將任何複雜的非線性、非平穩訊號，分解為一系列具有物理意義的本質模態函數 (IMF) 與一個殘差項。</p>`
+                    },
+                    'mode-mixing': {
+                        title: "模式混疊 (Mode Mixing)",
+                        content: `<p>這是 EMD 方法的一個主要缺點。它指的是單一的 IMF 中包含了尺度差異極大的訊號成分，或是同一個時間尺度的訊號被分散到不同的 IMF 中。這會導致 IMF 失去其對應單一物理過程的特性，使分析變得困難。</p>`
+                    },
+                    imf: {
+                        title: "本質模態函數 (IMF)",
+                        content: `<p>Intrinsic Mode Function 的縮寫。一個 IMF 必須滿足兩個條件：(1) 在整個訊號長度中，局部極值點的數量和零交越點的數量必須相等或最多相差一個；(2) 在任何時間點，由局部極大值點定義的上包絡線與局部極小值點定義的下包絡線，其平均值在數值上應趨近於 0 (允許小幅偏差)。簡單來說，每個 IMF 代表了訊號中一個內在的、單一的振盪模式。</p>`
+                    },
+                    'white-noise': {
+                        title: "白雜訊 (White Noise)",
+                        content: `<p>一種具有恆定功率譜密度的理想化隨機訊號，意味著它在所有頻率上都包含相同的能量。在 EEMD 中，加入白雜訊可以提供一個均勻的尺度參考，幫助演算法在分解時更好地區分不同的振盪模式，從而抑制模式混疊。在數值實作中通常使用近似白雜訊 (有限長度、有限振幅之偽隨機序列)。</p>`
+                    },
+                    'ensemble-average': {
+                        title: "集合平均 (Ensemble Average)",
+                        content: `<p>指對多次獨立實驗的結果進行平均的過程。在 EEMD 中，每次加入不同實現 (不同隨機種子) 的白雜訊並執行 EMD 都是一次獨立實驗。將數百次實驗得到的對應 IMF 進行平均，可以讓隨機加入的白雜訊因其零均值的特性而相互抑制，最終只留下穩定、真實的訊號成分。</p>`
+                    }
+                };
+
+                const modal = document.getElementById('keyword-modal');
+                const modalBackdrop = document.getElementById('modal-backdrop');
+                const modalPanel = document.getElementById('modal-panel');
+                const modalTitle = document.getElementById('modal-title');
+                const modalContent = document.getElementById('modal-content');
+                const closeBtn = document.getElementById('modal-close-button');
+
+                const openModal = (key) => {
+                    const def = definitions[key];
+                    if (!def) return;
+                    modalTitle.textContent = def.title;
+                    modalContent.innerHTML = def.content;
+                    document.body.style.overflow = 'hidden';
+                    modal.classList.remove('hidden');
+                    modal.setAttribute('aria-hidden', 'false');
+                    requestAnimationFrame(() => {
+                        modalBackdrop.classList.remove('opacity-0');
+                        modalPanel.classList.remove('opacity-0', 'scale-95');
+                    });
+                };
+
+                const closeModal = () => {
+                    document.body.style.overflow = '';
+                    modalBackdrop.classList.add('opacity-0');
+                    modalPanel.classList.add('opacity-0', 'scale-95');
+                    modal.setAttribute('aria-hidden', 'true');
+                    const onEnd = () => { modal.classList.add('hidden'); modalPanel.removeEventListener('transitionend', onEnd); };
+                    modalPanel.addEventListener('transitionend', onEnd);
+                };
+
+                document.addEventListener('click', (e) => {
+                    const kw = e.target.closest('.keyword');
+                    if (kw) return openModal(kw.dataset.keyword);
+                    if (e.target.closest('#modal-close-button') || e.target === modalBackdrop) closeModal();
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') closeModal();
+                });
+            })();
+        });
+    </script>
+
+
